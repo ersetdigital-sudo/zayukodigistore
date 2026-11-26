@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { CATEGORIES_DATA, CategoryData, NomItem } from '../data/categoriesData';
 import { TransactionRecord, formatRupiah } from '../types/ppob';
 import type { PaymentSettings } from '../lib/types';
+import { waLink } from '../lib/site';
 
 interface TransactionModalProps {
   isOpen: boolean;
@@ -211,7 +212,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
     const d = new Date();
     const p = (n: number) => String(n).padStart(2, '0');
     const newRef =
-      'HSV' +
+      'ZYK' +
       d.getFullYear() +
       p(d.getMonth() + 1) +
       p(d.getDate()) +
@@ -695,43 +696,21 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     className="h-full w-full rounded-lg bg-white object-contain"
                   />
                 ) : (
-                <svg viewBox="0 0 160 160" className="w-full h-full" fill="#351E28">
-                  <rect x="10" y="10" width="40" height="40" rx="3" fill="#351E28" />
-                  <rect x="16" y="16" width="28" height="28" rx="2" fill="white" />
-                  <rect x="22" y="22" width="16" height="16" rx="1" fill="#351E28" />
-
-                  <rect x="110" y="10" width="40" height="40" rx="3" fill="#351E28" />
-                  <rect x="116" y="16" width="28" height="28" rx="2" fill="white" />
-                  <rect x="122" y="22" width="16" height="16" rx="1" fill="#351E28" />
-
-                  <rect x="10" y="110" width="40" height="40" rx="3" fill="#351E28" />
-                  <rect x="16" y="116" width="28" height="28" rx="2" fill="white" />
-                  <rect x="22" y="122" width="16" height="16" rx="1" fill="#351E28" />
-
-                  <rect x="56" y="22" width="6" height="6" />
-                  <rect x="68" y="22" width="6" height="6" />
-                  <rect x="80" y="22" width="6" height="6" />
-                  <rect x="92" y="22" width="6" height="6" />
-                  <rect x="56" y="56" width="12" height="12" rx="1" />
-                  <rect x="74" y="56" width="6" height="6" />
-                  <rect x="86" y="56" width="18" height="6" />
-                  <rect x="68" y="68" width="12" height="12" rx="1" />
-                  <rect x="86" y="68" width="6" height="6" />
-                  <rect x="98" y="68" width="12" height="18" />
-                  <rect x="116" y="56" width="12" height="6" />
-                  <rect x="56" y="92" width="18" height="6" />
-                  <rect x="80" y="86" width="12" height="12" rx="1" />
-                  <rect x="98" y="92" width="6" height="6" />
-                  <rect x="110" y="80" width="12" height="12" />
-                  <rect x="56" y="110" width="12" height="18" />
-                  <rect x="74" y="110" width="18" height="6" />
-                  <rect x="98" y="116" width="12" height="12" />
-
-                  <rect x="68" y="70" width="24" height="20" rx="3" fill="#C93412" />
-                  <text x="80" y="84" fill="white" fontSize="9" fontWeight="bold" textAnchor="middle">
-                    GPN
-                  </text>
-                </svg>
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-2 text-center">
+                    <span className="material-symbols-outlined text-[34px] text-[#7C6A74]">qr_code_scanner</span>
+                    <p className="text-[12.5px] font-bold leading-snug text-[#351E28]">QRIS belum tersedia</p>
+                    <p className="text-[11px] leading-snug text-[#66525E]">
+                      Hubungi admin lewat WhatsApp untuk menyelesaikan pembayaran.
+                    </p>
+                    <a
+                      href={waLink(`Halo admin Zayukodigistore, saya ingin membayar pesanan ${trxRef}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[12px] font-bold text-[#C93412] underline"
+                    >
+                      Chat WhatsApp
+                    </a>
+                  </div>
                 )}
               </div>
 
@@ -827,7 +806,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 <button
                   type="button"
                   onClick={handleConfirmPay}
-                  disabled={isVerifying}
+                  disabled={isVerifying || (activeMethod.id === 'qris' && !payments?.qris.imageUrl)}
                   className="flex-1 bg-[#1F7A54] hover:bg-[#165a3d] text-white py-3 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer disabled:opacity-50 min-h-[44px]"
                 >
                   {isVerifying ? (

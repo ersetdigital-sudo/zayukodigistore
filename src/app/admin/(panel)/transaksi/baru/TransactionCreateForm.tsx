@@ -57,7 +57,7 @@ export default function TransactionCreateForm({ productLabels = [] }: { productL
             required
           />
           <datalist id="transaction-product-labels">
-            {productLabels.map((label) => (
+            {[...new Set(productLabels)].map((label) => (
               <option key={label} value={label} />
             ))}
           </datalist>

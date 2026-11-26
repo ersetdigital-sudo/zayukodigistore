@@ -61,7 +61,7 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
                   : 'bg-[#d7efff] text-[#4b3641] hover:text-[#261620] hover:bg-[#cde8fa]'
               }`}
             >
-              No. Transaksi (HSV...)
+              No. Transaksi (ZYK...)
             </button>
             <button
               type="button"

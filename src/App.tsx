@@ -75,7 +75,7 @@ export default function App({ publicData = null, payments = null }: AppProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // URL query parameter support: `?trx=HSV...` langsung menarik pesanan asli
+  // URL query parameter support: `?trx=ZYK...` langsung menarik pesanan asli
   // dari Supabase supaya tautan yang dibagikan tetap bisa dibuka di perangkat lain.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

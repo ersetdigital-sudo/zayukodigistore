@@ -24,7 +24,7 @@ export const EmptyTransactionState: React.FC = () => {
 
           <div className="mt-7 pt-6 border-t border-[#D7EFFF] w-full max-w-md grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
             {[
-              { icon: 'receipt_long', label: 'Nomor Transaksi', hint: 'Format HSV...' },
+              { icon: 'receipt_long', label: 'Nomor Transaksi', hint: 'Format ZYK...' },
               { icon: 'smartphone', label: 'Nomor HP', hint: '08xxxxxxxxxx' },
               { icon: 'bolt', label: 'ID Pelanggan', hint: 'Nomor meter / pelanggan' }
             ].map((item) => (

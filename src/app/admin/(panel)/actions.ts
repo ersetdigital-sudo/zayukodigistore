@@ -290,7 +290,7 @@ export async function createTransactionAction(
   const suffix = Math.floor(1000 + Math.random() * 9000);
 
   const payload = {
-    id: `HSV${stamp}-${suffix}`,
+    id: `ZYK${stamp}-${suffix}`,
     customer_id: customerId,
     category_id: text(formData, 'category_id', 'pulsa'),
     product_label: productLabel,

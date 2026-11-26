@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TransactionRecord, formatRupiah } from '../types/ppob';
-import { downloadQrisStandImage } from '../utils/receiptDownloader';
+import { waLink } from '../lib/site';
 import type { PaymentSettings } from '../lib/types';
 
 interface QrisPaymentCardProps {
@@ -39,27 +39,27 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
 
   const handleSimulatePayment = () => {
     setIsVerifying(true);
-    showToast('Mengecek mutasi kliring QRIS ke server perbankan...');
+    showToast('Mengirim konfirmasi pembayaran...');
     setTimeout(() => {
       setIsVerifying(false);
       onPaymentSuccess();
-      showToast('Pembayaran QRIS dikonfirmasi! Pesanan sedang diproses provider.');
+      showToast('Konfirmasi terkirim. Admin akan memverifikasi pembayaran Anda.');
     }, 1200);
   };
 
   const handleDownloadQr = () => {
-    try {
-      downloadQrisStandImage(data);
-      showToast('Gambar QRIS berhasil diunduh ke perangkat Anda!');
-    } catch {
-      showToast('Gagal mengunduh gambar QRIS. Silakan screenshot layar ini.');
+    const url = payments?.qris.imageUrl;
+    if (!url) {
+      showToast('QRIS belum tersedia. Hubungi admin lewat WhatsApp.');
+      return;
     }
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const merchantName =
     data.qrisData?.merchantName || 'Zayukodigistore';
 
-  const nmid = data.qrisData?.nmid || 'ID1020039281920';
+  const nmid = data.qrisData?.nmid || '';
 
   return (
     <div className="bg-white rounded-2xl sm:rounded-3xl border-2 border-[#ff5c34]/40 shadow-sm overflow-hidden p-4 sm:p-7">
@@ -111,9 +111,11 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
               {merchantName}
             </div>
 
-            <div className="text-[10px] text-[#7c6a74] font-mono mt-0.5 mb-2.5">
-              NMID: {nmid}
-            </div>
+            {nmid ? (
+              <div className="text-[10px] text-[#7c6a74] font-mono mt-0.5 mb-2.5">NMID: {nmid}</div>
+            ) : (
+              <div className="mb-2.5" />
+            )}
 
             {/* Generated High-Fidelity SVG QR Matrix */}
             <div
@@ -130,79 +132,22 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
                   className="w-48 h-48 sm:w-52 sm:h-52 rounded-lg bg-white object-contain"
                 />
               ) : (
-              <svg
-                viewBox="0 0 160 160"
-                className="w-48 h-48 sm:w-52 sm:h-52"
-                fill="#261620"
-              >
-                {/* Finder Pattern Top-Left */}
-                <rect x="10" y="10" width="40" height="40" rx="4" fill="#261620" />
-                <rect x="16" y="16" width="28" height="28" rx="2" fill="white" />
-                <rect x="22" y="22" width="16" height="16" rx="1" fill="#261620" />
-
-                {/* Finder Pattern Top-Right */}
-                <rect x="110" y="10" width="40" height="40" rx="4" fill="#261620" />
-                <rect x="116" y="16" width="28" height="28" rx="2" fill="white" />
-                <rect x="122" y="22" width="16" height="16" rx="1" fill="#261620" />
-
-                {/* Finder Pattern Bottom-Left */}
-                <rect x="10" y="110" width="40" height="40" rx="4" fill="#261620" />
-                <rect x="16" y="116" width="28" height="28" rx="2" fill="white" />
-                <rect x="22" y="122" width="16" height="16" rx="1" fill="#261620" />
-
-                {/* Timing patterns & simulated data matrix modules */}
-                <rect x="56" y="22" width="6" height="6" />
-                <rect x="68" y="22" width="6" height="6" />
-                <rect x="80" y="22" width="6" height="6" />
-                <rect x="92" y="22" width="6" height="6" />
-
-                <rect x="22" y="56" width="6" height="6" />
-                <rect x="22" y="68" width="6" height="6" />
-                <rect x="22" y="80" width="6" height="6" />
-                <rect x="22" y="92" width="6" height="6" />
-
-                {/* Center data modules */}
-                <rect x="56" y="56" width="12" height="12" rx="1" />
-                <rect x="74" y="56" width="6" height="6" />
-                <rect x="86" y="56" width="18" height="6" />
-                <rect x="56" y="74" width="6" height="12" />
-                <rect x="68" y="68" width="12" height="12" rx="1" />
-                <rect x="86" y="68" width="6" height="6" />
-                <rect x="98" y="68" width="12" height="18" />
-                <rect x="116" y="56" width="12" height="6" />
-                <rect x="134" y="56" width="16" height="6" />
-
-                <rect x="56" y="92" width="18" height="6" />
-                <rect x="80" y="86" width="12" height="12" rx="1" />
-                <rect x="98" y="92" width="6" height="6" />
-                <rect x="110" y="80" width="12" height="12" />
-                <rect x="128" y="80" width="12" height="12" />
-
-                <rect x="56" y="110" width="12" height="18" />
-                <rect x="74" y="110" width="18" height="6" />
-                <rect x="98" y="116" width="12" height="12" />
-                <rect x="116" y="110" width="18" height="6" />
-                <rect x="140" y="110" width="10" height="18" />
-
-                <rect x="74" y="128" width="6" height="18" />
-                <rect x="86" y="122" width="18" height="6" />
-                <rect x="110" y="134" width="12" height="12" />
-                <rect x="128" y="128" width="12" height="18" />
-
-                {/* GPN Center Icon */}
-                <rect x="68" y="70" width="24" height="20" rx="3" fill="#ba1a1a" />
-                <text
-                  x="80"
-                  y="84"
-                  fill="white"
-                  fontSize="9"
-                  fontWeight="bold"
-                  textAnchor="middle"
-                  fontFamily="sans-serif"
-                >
-                  GPN
-                </text>
-              </svg>
+                <div className="flex w-48 sm:w-52 flex-col items-center justify-center gap-2 px-2 py-8 text-center">
+                  <span className="material-symbols-outlined text-[36px] text-[#7C6A74]">qr_code_scanner</span>
+                  <p className="text-[13px] font-bold text-[#351E28]">QRIS belum tersedia</p>
+                  <p className="text-[11.5px] leading-snug text-[#66525E]">
+                    Hubungi admin lewat WhatsApp untuk menyelesaikan pembayaran.
+                  </p>
+                  <a
+                    href={waLink(`Halo admin Zayukodigistore, saya ingin membayar pesanan ${data.id}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => event.stopPropagation()}
+                    className="text-[12px] font-bold text-[#C93412] underline"
+                  >
+                    Chat WhatsApp
+                  </a>
+                </div>
               )}
 
               {/* Hover Overlay */}
@@ -216,7 +161,7 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
               <span className="material-symbols-outlined text-[14px] text-[#1F7A54]">
                 verified
               </span>
-              <span>Dicetak otomatis oleh Bank Indonesia</span>
+              <span>Pastikan nama merchant dan nominal sesuai</span>
             </div>
           </div>
         </div>
@@ -264,7 +209,7 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
               <li>
                 Pastikan nama merchant adalah <strong>{merchantName}</strong> dan nominal tepat <strong>{formatRupiah(data.total)}</strong>.
               </li>
-              <li>Masukkan PIN transaksi Anda. Mutasi akan terdeteksi otomatis dalam 5-15 detik.</li>
+              <li>Masukkan PIN transaksi Anda, lalu tekan &quot;Saya Sudah Bayar&quot;. Admin akan memverifikasi pembayaran.</li>
             </ol>
           </div>
 
@@ -273,7 +218,7 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
             <button
               type="button"
               onClick={handleSimulatePayment}
-              disabled={isVerifying}
+              disabled={isVerifying || !payments?.qris.imageUrl}
               className="flex-1 bg-[#1F7A54] hover:bg-[#165a3d] text-white py-3.5 px-5 rounded-xl font-['Manrope'] text-[13px] sm:text-[14px] font-bold flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer active:scale-[0.985] disabled:opacity-50 min-h-[48px]"
             >
               {isVerifying ? (

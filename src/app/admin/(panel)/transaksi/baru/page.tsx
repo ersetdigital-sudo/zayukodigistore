@@ -23,7 +23,7 @@ export default async function NewTransactionPage() {
     <div className="mx-auto max-w-3xl">
       <PageHeader
         title="Catat transaksi"
-        description="Untuk transaksi luring yang perlu masuk ledger. ID dibuat otomatis dengan format HSVYYYYMMDD-XXXX."
+        description="Untuk transaksi luring yang perlu masuk ledger. ID dibuat otomatis dengan format ZYKYYYYMMDD-XXXX."
       />
       <div className="rounded-2xl border border-[#dce8f0] bg-white p-5 shadow-[0_1px_2px_rgba(38,22,32,0.04)] sm:p-6">
         <TransactionCreateForm productLabels={productLabels} />

@@ -13,7 +13,6 @@ import { PrintReceiptModal } from './components/PrintReceiptModal';
 import { ResolutionModal } from './components/ResolutionModal';
 import { TransactionModal } from './components/TransactionModal';
 import { ServicesModal } from './components/ServicesModal';
-import { PromoModal } from './components/PromoModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HelpPage } from './components/HelpPage';
 import { EmptyTransactionState } from './components/EmptyTransactionState';
@@ -21,7 +20,6 @@ import { AboutPage } from './components/AboutPage';
 import { TermsPage } from './components/TermsPage';
 import { PrivacyPage } from './components/PrivacyPage';
 import { resolvePublicData } from './lib/publicCatalog';
-import { detectProductKind } from './utils/timelineHelper';
 import type { PublicData } from './lib/publicTypes';
 import type { PaymentSettings } from './lib/types';
 import {
@@ -56,7 +54,6 @@ export default function App({ publicData = null, payments = null }: AppProps) {
   const [selectedItemLabel, setSelectedItemLabel] = useState<string | null>(null);
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [isServicesModalOpen, setIsServicesModalOpen] = useState(false);
-  const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
 
   // Toast state
   const [toastMessage, setToastMessage] = useState('');
@@ -216,16 +213,16 @@ export default function App({ publicData = null, payments = null }: AppProps) {
   const handlePaymentSuccess = () => {
     if (!currentTrx) return;
     // Konfirmasi dari pelanggan ("Saya Sudah Bayar") baru menandai pembayaran
-    // diterima. Transaksi BELUM selesai — status masuk "processing" dulu dan
-    // baru menjadi "success" setelah disinkronkan ke server provider.
+    // diterima. Transaksi BELUM selesai — status masuk "processing" dan baru
+    // menjadi "success" setelah admin memprosesnya dari panel.
     const updatedTrx: TransactionRecord = {
       ...currentTrx,
       status: 'processing',
-      statusLabel: 'Diproses Provider',
+      statusLabel: 'Menunggu Verifikasi Admin',
       badgeBg: 'bg-[#FFE6DF]',
       badgeColor: 'text-[#C93412]',
       accentBg: 'bg-[#C93412]',
-      clearedAt: 'Pembayaran diterima, menunggu provider',
+      clearedAt: 'Pembayaran diterima, menunggu verifikasi admin',
       durationText: 'Sedang Diproses',
       stepActive: 3,
       stepProgressText: 'Sedang Diproses (3 dari 4 Tahapan)',
@@ -234,7 +231,7 @@ export default function App({ publicData = null, payments = null }: AppProps) {
         status: i < 2 ? ('completed' as const) : i === 2 ? ('active' as const) : ('waiting' as const)
       })),
       processingMessage:
-        'Pembayaran QRIS telah dikonfirmasi. Sistem sedang meminta penyelesaian pesanan ke server provider — status diperbarui otomatis.'
+        'Konfirmasi pembayaran diterima. Admin akan memverifikasi pembayaranmu lalu memproses pesanan. Tekan Cek Status Sekarang untuk melihat perkembangannya.'
     };
     setTransactions((prev) => ({
       ...prev,
@@ -244,64 +241,26 @@ export default function App({ publicData = null, payments = null }: AppProps) {
     void setPublicTransactionStatusAction(currentTrx.id, 'processing').catch(() => {});
   };
 
-  const handleSyncMutasi = () => {
+  /** Ambil status terbaru dari server. Status & token/SN hanya berubah kalau admin yang mengubahnya. */
+  const handleSyncMutasi = async () => {
     if (!currentTrx) return;
-    if (currentTrx.status !== 'success') {
-      // Terbitkan SN / token sesuai jenis layanan supaya hasil akhirnya realistis.
-      const kind = detectProductKind(currentTrx);
-      const isPln = kind === 'pln';
-      const isPulsa = kind === 'pulsa' || kind === 'data';
-      const isPdam = kind === 'pdam';
-
-      let tokenLabel = 'Kode Verifikasi Mutasi';
-      let tokenCode = `TRX-OK-${Math.floor(10000000 + Math.random() * 90000000)}`;
-      let tokenSub = 'Kliring dana telah rampung dan layanan telah sah aktif.';
-
-      if (isPln) {
-        const t = () => Math.floor(1000 + Math.random() * 9000);
-        tokenLabel = '20 Digit Token Listrik PLN';
-        tokenCode = `${t()} ${t()} ${t()} ${t()} ${t()}`;
-        tokenSub = `Token listrik telah diterbitkan untuk meteran ${currentTrx.custId}. Masukkan 20 digit angka ini ke meteran prabayar Anda.`;
-      } else if (isPulsa) {
-        tokenLabel = 'Nomor Seri Operator (SN)';
-        tokenCode = `SN-${Math.floor(1000000000 + Math.random() * 9000000000)}`;
-        tokenSub = `Pulsa / paket data telah berhasil diisikan ke nomor ${currentTrx.custId}.`;
-      } else if (isPdam) {
-        tokenLabel = 'Nomor Referensi Pelunasan PDAM Sah';
-        tokenCode = `LUNAS-PDAM-${Math.floor(1000000 + Math.random() * 9000000)}`;
-        tokenSub = 'Tagihan air PDAM telah terbayar lunas ke kas daerah.';
+    try {
+      const result = await lookupTransactionAction(currentTrx.id);
+      const fresh = result.ok ? result.records.find((row) => row.id === currentTrx.id) : undefined;
+      if (!fresh) {
+        showToast(result.message || 'Gagal memuat status terbaru. Coba lagi sebentar.');
+        return;
       }
-
-      const updatedTrx: TransactionRecord = {
-        ...currentTrx,
-        status: 'success',
-        statusLabel: 'Berhasil / Selesai',
-        badgeBg: 'bg-[#E4F3EC]',
-        badgeColor: 'text-[#1F7A54]',
-        accentBg: 'bg-[#1F7A54]',
-        clearedAt: 'Sinkronisasi Berhasil',
-        durationText: 'Selesai',
-        stepActive: 4,
-        stepProgressText: 'Selesai • 4 dari 4 tahap',
-        steps: currentTrx.steps.map((s) => ({ ...s, status: 'completed' as const })),
-        tokenLabel,
-        tokenCode,
-        tokenSub,
-        hasCopyToken: isPln
-      };
-      setTransactions((prev) => ({
-        ...prev,
-        [currentTrx.id]: updatedTrx
-      }));
-      // Tandai selesai + simpan token yang baru diterbitkan ke pesanan asli Supabase.
-      void setPublicTransactionStatusAction(currentTrx.id, 'success', {
-        label: tokenLabel,
-        code: tokenCode,
-        sub: tokenSub
-      }).catch(() => {});
-      showToast('Status mutasi berhasil disinkronkan ke server provider!');
-    } else {
-      showToast('Status transaksi sudah terkonfirmasi selesai.');
+      setTransactions((prev) => ({ ...prev, [fresh.id]: { ...currentTrx, ...fresh } }));
+      showToast(
+        fresh.status === 'success'
+          ? 'Pesanan sudah selesai.'
+          : fresh.status === 'failed'
+            ? 'Pesanan dibatalkan atau gagal. Hubungi admin kalau dana sudah terpotong.'
+            : 'Status terbaru diambil. Pesanan masih menunggu verifikasi admin.'
+      );
+    } catch {
+      showToast('Gagal memuat status terbaru. Coba lagi sebentar.');
     }
   };
 
@@ -357,9 +316,7 @@ export default function App({ publicData = null, payments = null }: AppProps) {
         activeTab={activeTab}
         setActiveTab={(tab) => {
           setActiveTab(tab);
-          if (tab === 'promo') {
-            setIsPromoModalOpen(true);
-          } else if (tab === 'kategori') {
+          if (tab === 'kategori') {
             if (activeTab === 'beranda') {
               document.getElementById('kategori-section')?.scrollIntoView({ behavior: 'smooth' });
             } else {
@@ -369,7 +326,6 @@ export default function App({ publicData = null, payments = null }: AppProps) {
         }}
         onOpenSearchServices={() => setIsServicesModalOpen(true)}
         onOpenNewTransaction={() => openTransaction('pulsa')}
-        onOpenPromo={() => setIsPromoModalOpen(true)}
         onOpenHelp={() => {
           setActiveTab('bantuan');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -519,15 +475,6 @@ export default function App({ publicData = null, payments = null }: AppProps) {
         isOpen={isServicesModalOpen}
         onClose={() => setIsServicesModalOpen(false)}
         onSelectService={(_svcName, catId) => openTransaction(catId || 'pulsa')}
-      />
-
-      <PromoModal
-        isOpen={isPromoModalOpen}
-        onClose={() => setIsPromoModalOpen(false)}
-        onApplyPromo={(code) => {
-          showToast(`Kupon ${code} telah aktif!`);
-        }}
-        showToast={showToast}
       />
 
       {/* Mobile Sticky Bottom Navigation Bar */}

@@ -2,6 +2,7 @@
 
 import { describeDbError, supabaseAdmin } from '@/lib/supabase';
 import { toDbPayload, toPublicRecord } from '@/lib/publicTransactions';
+import { CATEGORIES_DATA } from '@/data/categoriesData';
 import type { TransactionRow } from '@/lib/types';
 import type { TransactionRecord } from '@/types/ppob';
 
@@ -51,7 +52,17 @@ export async function lookupTransactionAction(rawQuery: string): Promise<PublicL
   }
 }
 
-/** Simpan pesanan hasil checkout pelanggan supaya jadi data asli & bisa dikelola admin. */
+/** Batas wajar nominal tagihan variabel yang diketik pelanggan. */
+const VARIABLE_MIN = 10_000;
+const VARIABLE_MAX = 50_000_000;
+
+/**
+ * Simpan pesanan hasil checkout pelanggan supaya jadi data asli & bisa dikelola admin.
+ *
+ * Data dari browser TIDAK dipercaya: harga dihitung ulang dari tabel `products`
+ * (atau harga Flash Sale aktif yang cocok), status dipaksa "processing", token/SN
+ * tidak pernah diterima dari klien, dan pesanan yang sudah ada tidak bisa ditimpa.
+ */
 export async function savePublicTransactionAction(record: TransactionRecord): Promise<PublicWriteResult> {
   if (!record || typeof record.id !== 'string' || !record.id.trim()) {
     return { ok: false, message: 'Transaksi tidak valid.' };
@@ -59,9 +70,69 @@ export async function savePublicTransactionAction(record: TransactionRecord): Pr
 
   const payload = toDbPayload(record);
   if (!payload.id) return { ok: false, message: 'ID transaksi kosong.' };
+  if (!String(payload.customer_id)) return { ok: false, message: 'Nomor pelanggan wajib diisi.' };
+
+  const categoryId = String(payload.category_id);
+  const label = String(payload.product_label);
+  const category = CATEGORIES_DATA.find((c) => c.id === categoryId);
+  if (!category || !label) return { ok: false, message: 'Produk tidak dikenal.' };
+  const adminFee = category.admin;
 
   try {
-    const { error } = await supabaseAdmin().from('transactions').upsert(payload, { onConflict: 'id' });
+    const db = supabaseAdmin();
+    const { data: rows, error: productError } = await db
+      .from('products')
+      .select('price, promo_price, is_variable')
+      .eq('category_id', categoryId)
+      .eq('label', label)
+      .eq('status', 'active');
+    if (productError) return { ok: false, message: describeDbError(productError) };
+    if (!rows || rows.length === 0) return { ok: false, message: 'Produk tidak ditemukan di katalog.' };
+
+    const variable = rows.some((row) => row.is_variable);
+    let unitPrice: number;
+    let total: number;
+
+    if (variable) {
+      // Tagihan variabel: nominal diketik pelanggan, dibatasi rentang wajar.
+      unitPrice = Math.min(VARIABLE_MAX, Math.max(VARIABLE_MIN, Number(payload.unit_price) || 0));
+      total = unitPrice + adminFee;
+    } else {
+      // Harga resmi: harga katalog, atau promo yang memang aktif untuk produk ini.
+      const allowed = new Set<number>();
+      rows.forEach((row) => {
+        allowed.add(Number(row.price));
+        if (row.promo_price != null) allowed.add(Number(row.promo_price));
+      });
+      const { data: flash } = await db
+        .from('flash_sales')
+        .select('promo_price')
+        .eq('category_id', categoryId)
+        .eq('status', 'active')
+        .eq('target_label', label);
+      (flash ?? []).forEach((row) => allowed.add(Number(row.promo_price)));
+
+      const claimed = Number(payload.total);
+      total = allowed.has(claimed) ? claimed : Number(rows[0].price);
+      unitPrice = Math.max(0, total - adminFee);
+    }
+
+    const safe = {
+      id: payload.id,
+      customer_id: payload.customer_id,
+      category_id: categoryId,
+      product_label: label,
+      status: 'processing',
+      qty: 1,
+      unit_price: unitPrice,
+      admin_fee: adminFee,
+      discount: 0,
+      total,
+      method: payload.method
+    };
+
+    // ignoreDuplicates: pesanan dengan ID yang sama tidak pernah ditimpa dari browser.
+    const { error } = await db.from('transactions').upsert(safe, { onConflict: 'id', ignoreDuplicates: true });
     if (error) return { ok: false, message: describeDbError(error) };
   } catch (error) {
     return { ok: false, message: describeDbError(error) };
@@ -70,52 +141,25 @@ export async function savePublicTransactionAction(record: TransactionRecord): Pr
   return { ok: true };
 }
 
-export interface PublicTokenPayload {
-  label: string;
-  code: string;
-  sub: string;
-}
-
 /**
- * Ubah status pesanan dari sisi pelanggan.
- * Sengaja hanya mengizinkan transisi "processing" (konfirmasi bayar) dan
- * "success" (penyelesaian provider) — bukan sembarang nilai.
- *
- * Saat menjadi `success`, token/SN yang diterbitkan ikut disimpan supaya tetap
- * tampil setelah halaman di-refresh.
+ * Konfirmasi bayar dari sisi pelanggan: hanya boleh memindahkan pesanan dari
+ * "pending" ke "processing". Status "success" / "failed" dan token/SN hanya
+ * bisa diisi admin dari panel.
  */
 export async function setPublicTransactionStatusAction(
   id: string,
-  status: 'processing' | 'success',
-  token?: PublicTokenPayload
+  status: 'processing'
 ): Promise<PublicWriteResult> {
   const trxId = typeof id === 'string' ? id.trim() : '';
   if (!trxId) return { ok: false, message: 'ID transaksi kosong.' };
-  if (status !== 'processing' && status !== 'success') {
-    return { ok: false, message: 'Status tidak dikenal.' };
-  }
-
-  const base: Record<string, string> = { status };
-  const code = typeof token?.code === 'string' ? token.code.trim().slice(0, 64) : '';
-  const withToken: Record<string, string> = code
-    ? {
-        ...base,
-        token_code: code,
-        token_label: (token?.label ?? '').trim().slice(0, 80),
-        token_sub: (token?.sub ?? '').trim().slice(0, 200)
-      }
-    : base;
+  if (status !== 'processing') return { ok: false, message: 'Status tidak diizinkan.' };
 
   try {
-    let { error } = await supabaseAdmin().from('transactions').update(withToken).eq('id', trxId);
-
-    // Migrasi kolom token (0006) belum diterapkan: status tetap disimpan,
-    // penyimpanan token dilewati supaya pelanggan tidak terkunci di "diproses".
-    if (error && withToken !== base) {
-      const fallback = await supabaseAdmin().from('transactions').update(base).eq('id', trxId);
-      error = fallback.error;
-    }
-
+    const { error } = await supabaseAdmin()
+      .from('transactions')
+      .update({ status: 'processing' })
+      .eq('id', trxId)
+      .eq('status', 'pending');
     if (error) return { ok: false, message: describeDbError(error) };
   } catch (error) {
     return { ok: false, message: describeDbError(error) };

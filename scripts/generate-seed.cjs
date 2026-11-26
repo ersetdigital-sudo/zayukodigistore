@@ -5,8 +5,8 @@
  *   node scripts/generate-seed.cjs
  * Hasil: supabase/seed.sql
  *
- * Script ini menyusun data awal (katalog PPOB, entri Flash Sale, transaksi
- * contoh 24 bulan, artikel, promo, pengaturan situs) dengan mengambil sumber
+ * Script ini menyusun data awal (katalog PPOB, entri Flash Sale, artikel,
+ * FAQ, pengaturan situs). Tanpa transaksi contoh: ledger harus berisi transaksi nyata) dengan mengambil sumber
  * kebenaran dari src/data/categoriesData.ts dan src/data/flashSaleData.ts,
  * sehingga isi database dijamin sama dengan yang dipakai aplikasi.
  */
@@ -94,11 +94,14 @@ const fsRows = FLASH_SALE_PRODUCTS.map((p, i) => {
     ')'
   );
 });
-out.push(
-  'insert into public.flash_sales (name, provider, category_id, target_label, normal_price, promo_price, discount_percent, quota, sold, session_id, session_start, session_end, image_url, status, sort_order) values\n' +
-    fsRows.join(',\n') +
-    '\non conflict (session_id, name, provider) do nothing;'
-);
+// Tanpa entri Flash Sale contoh: pernyataan INSERT kosong tidak valid, jadi dilewati.
+if (fsRows.length > 0) {
+  out.push(
+    'insert into public.flash_sales (name, provider, category_id, target_label, normal_price, promo_price, discount_percent, quota, sold, session_id, session_start, session_end, image_url, status, sort_order) values\n' +
+      fsRows.join(',\n') +
+      '\non conflict (session_id, name, provider) do nothing;'
+  );
+}
 
 /* ---------------- site_settings ---------------- */
 const brand = {
@@ -133,125 +136,6 @@ out.push(
 
 fs.writeFileSync(path.join(TMP, 'seed_core.sql'), out.join('\n'), 'utf8');
 console.log('products:', productRows.length, '| flash_sales:', fsRows.length);
-
-/* ---------------- transactions (12 bulan terakhir) ---------------- */
-const customers = [
-  ['081288294910', 'Salung Prastyo'],
-  ['081377120045', 'Dewi Anggraini'],
-  ['085611203987', 'Rizky Ramadhan'],
-  ['081234567890', 'Budi Santoso'],
-  ['087755412309', 'Siti Nurhaliza'],
-  ['081955330021', 'Andi Wijaya'],
-  ['089612774455', 'Rina Kartika'],
-  ['082144778899', 'Joko Susilo'],
-  ['085312009876', 'Maya Sari'],
-  ['081700556644', 'Fajar Nugroho'],
-  ['087822334411', 'Indah Permata'],
-  ['081533667788', 'Hendra Gunawan'],
-  ['089522110033', 'Lestari Widodo'],
-  ['082299887766', 'Bayu Pratama'],
-  ['081399445566', 'Nadia Safira'],
-  ['085800112233', 'Agus Setiawan'],
-  ['087744556677', 'Putri Amelia'],
-  ['081277889900', 'Eko Kurniawan'],
-  ['089633445577', 'Wulan Sari'],
-  ['082155667788', 'Doni Hermawan']
-];
-
-const allItems = [];
-CATEGORIES_DATA.forEach((c) =>
-  c.groups.forEach((g) => g.items.forEach((it) => allItems.push({ cat: c.id, admin: c.admin, label: it.l, price: it.p })))
-);
-const variableItems = allItems.filter((i) => i.price === 0);
-const fixedItems = allItems.filter((i) => i.price > 0);
-const methods = ['QRIS', 'Transfer Bank', 'Tunai Agen'];
-const TOTAL_MONTHS = 24;
-
-let rs = 20260101;
-const rnd = () => {
-  rs = (rs * 1103515245 + 12345) & 0x7fffffff;
-  return rs / 0x7fffffff;
-};
-
-// Sebar pelanggan supaya masuk bertahap, bukan semuanya di bulan pertama.
-// Tanpa ini, grafik "Baru vs Existing" selalu nol di periode terbaru.
-const joined = customers.map((c) => ({ id: c[0], name: c[1], joinIndex: 0 }));
-for (let i = 0; i < joined.length; i++) {
-  const j = i + Math.floor(rnd() * (joined.length - i));
-  [joined[i], joined[j]] = [joined[j], joined[i]];
-}
-joined.forEach((c, i) => {
-  c.joinIndex = Math.min(TOTAL_MONTHS - 1, Math.round((i * (TOTAL_MONTHS - 2)) / Math.max(joined.length - 1, 1)));
-});
-
-const NOW = new Date('2026-09-26T10:00:00Z');
-const txRows = [];
-let seedNum = 1;
-
-for (let m = TOTAL_MONTHS - 1; m >= 0; m--) {
-  const monthIndex = TOTAL_MONTHS - 1 - m;
-  const activeCustomers = joined.filter((c) => c.joinIndex <= monthIndex);
-  const monthStart = new Date(Date.UTC(2026, 8 - m, 1));
-  const daysInMonth = new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + 1, 0)).getUTCDate();
-  const volume = 26 + Math.floor(rnd() * 34);
-  for (let k = 0; k < volume; k++) {
-    const day = 1 + Math.floor(rnd() * daysInMonth);
-    const hour = 7 + Math.floor(rnd() * 14);
-    const created = new Date(
-      Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth(), Math.min(day, daysInMonth), hour, Math.floor(rnd() * 60))
-    );
-    if (created > NOW) continue;
-
-    const picked = activeCustomers[Math.floor(rnd() * activeCustomers.length)];
-    const cid = picked.id;
-    const cname = picked.name;
-    const useVar = rnd() < 0.12;
-    const item = useVar
-      ? variableItems[Math.floor(rnd() * variableItems.length)]
-      : fixedItems[Math.floor(rnd() * fixedItems.length)];
-    const unit = useVar ? 35000 + Math.floor(rnd() * 400) * 1000 : item.price;
-    const qty = rnd() < 0.88 ? 1 : 1 + Math.floor(rnd() * 3);
-    const fee = item.admin;
-    const disc = rnd() < 0.22 ? Math.floor(rnd() * 5) * 500 : 0;
-    const total = unit * qty + fee - disc;
-    const r = rnd();
-    const status = r < 0.86 ? 'success' : r < 0.93 ? 'pending' : r < 0.97 ? 'processing' : 'failed';
-
-    const stamp = `${created.getUTCFullYear()}${String(created.getUTCMonth() + 1).padStart(2, '0')}${String(
-      created.getUTCDate()
-    ).padStart(2, '0')}`;
-    const id = `ZYK${stamp}-${String(seedNum++).padStart(4, '0')}`;
-
-    txRows.push(
-      '(' +
-        [
-          q(id),
-          q(cname),
-          q(cid),
-          q(item.cat),
-          q(item.label),
-          q(status),
-          n(qty),
-          n(unit),
-          n(fee),
-          n(disc),
-          n(total),
-          q(methods[Math.floor(rnd() * methods.length)]),
-          q(created.toISOString())
-        ].join(', ') +
-        ')'
-    );
-  }
-}
-
-fs.writeFileSync(
-  path.join(TMP, 'seed_tx.sql'),
-  'insert into public.transactions (id, customer_name, customer_id, category_id, product_label, status, qty, unit_price, admin_fee, discount, total, method, created_at) values\n' +
-    txRows.join(',\n') +
-    '\non conflict (id) do nothing;',
-  'utf8'
-);
-console.log('transactions:', txRows.length);
 
 /* ---------------- articles & promos ---------------- */
 const articles = [
@@ -313,7 +197,7 @@ fs.writeFileSync(
 console.log('articles:', aRows.length, '| faqs:', fRows.length);
 
 /* ---------------- gabungkan jadi supabase/seed.sql ---------------- */
-const parts = ['seed_core.sql', 'seed_tx.sql', 'seed_content.sql'].map((f) =>
+const parts = ['seed_core.sql', 'seed_content.sql'].map((f) =>
   fs.readFileSync(path.join(TMP, f), 'utf8')
 );
 const banner = [

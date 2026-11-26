@@ -84,20 +84,6 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (onNavigate) onNavigate('beranda');
-                    setTimeout(() => {
-                      document.getElementById('promo-section')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }}
-                  className="text-[#66525E] hover:text-[#C93412] transition-colors cursor-pointer"
-                >
-                  Promo
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => onNavigate && onNavigate('cek-transaksi')}
                   className="text-[#66525E] hover:text-[#C93412] transition-colors cursor-pointer font-semibold"
                 >
@@ -181,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li className="pt-1">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#EEF8FF] rounded-full text-[12px] font-bold text-[#1F7A54]">
                   <span className="w-2 h-2 rounded-full bg-[#1F7A54] animate-pulse" />
-                  Layanan Bantuan 24 Jam
+                  Bantuan via WhatsApp
                 </span>
               </li>
             </ul>
@@ -194,24 +180,6 @@ export const Footer: React.FC<FooterProps> = ({
             © {new Date().getFullYear()} Zayukodigistore. Semua hak dilindungi undang-undang.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#66525E] bg-[#EEF8FF] px-3 py-1.5 rounded-lg border border-[#C3DFF3]">
-              <span className="material-symbols-outlined text-[15px] text-[#1F7A54]">
-                verified_user
-              </span>
-              Server Resmi
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#66525E] bg-[#EEF8FF] px-3 py-1.5 rounded-lg border border-[#C3DFF3]">
-              <span className="material-symbols-outlined text-[15px] text-[#1F7A54]">
-                qr_code_2
-              </span>
-              QRIS Verified
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#66525E] bg-[#EEF8FF] px-3 py-1.5 rounded-lg border border-[#C3DFF3]">
-              <span className="material-symbols-outlined text-[15px] text-[#1F7A54]">lock</span>
-              SSL Secure
-            </span>
-          </div>
         </div>
       </div>
     </footer>

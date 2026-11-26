@@ -43,7 +43,7 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
           Lacak Transaksi PPOB Anda
         </h1>
         <p className="font-['Manrope'] text-[14px] sm:text-[16px] text-[#4b3641] max-w-2xl leading-relaxed mb-6 sm:mb-8 px-2">
-          Cek status pulsa, token PLN, PDAM, paket data, dan e-wallet Anda secara real-time dalam satu tempat.
+          Cek status pulsa, token PLN, PDAM, paket data, dan e-wallet Anda langsung dari server dalam satu tempat.
         </p>
 
         {/* Prominent Search Console Box - High End Mobile Styling */}

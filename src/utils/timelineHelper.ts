@@ -293,7 +293,7 @@ export function buildDynamicTimeline(data: TransactionRecord) {
   }
 
   // Header status text (replacing "Status Mutasi" with "Status Transaksi")
-  let statusDetailText = `Berhasil diproses dalam ${data.durationText || '17 detik'}`;
+  let statusDetailText = 'Pesanan telah selesai diproses';
   if (data.status === 'processing') {
     statusDetailText = 'Sedang diproses oleh provider';
   } else if (data.status === 'pending') {

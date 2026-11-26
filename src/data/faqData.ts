@@ -34,36 +34,36 @@ export const FAQS_DATA: FaqEntry[] = [
     category: 'pembayaran',
     question: 'Berapa lama transaksi diproses setelah pembayaran berhasil?',
     answer:
-      'Sebagian besar transaksi diproses secara instan dalam 5 hingga 30 detik setelah pembayaran terverifikasi. Untuk beberapa layanan atau saat server operator mengalami antrean, proses dapat memerlukan waktu 1-5 menit.'
+      'Pesanan diproses admin setelah pembayaranmu terverifikasi. Lamanya bergantung pada antrean dan penyedia layanan. Status terbaru bisa kamu cek kapan saja di menu Lacak Transaksi.'
   },
   {
     category: 'pulsa',
     question: 'Pulsa atau paket data belum masuk, apa yang harus dilakukan?',
     answer:
-      'Pastikan nomor tujuan sudah benar dan masa aktif kartu masih berlaku. Coba tunggu 1-3 menit, lalu cek kembali saldo pulsa atau kuota Anda. Jika belum masuk, periksa status transaksi di halaman Lacak Transaksi atau hubungi Customer Care kami dengan melampirkan nomor transaksi.'
+      'Pastikan nomor tujuan sudah benar dan masa aktif kartu masih berlaku. Tunggu beberapa menit setelah admin memproses pesanan, lalu cek kembali saldo atau kuota. Jika belum masuk, periksa status di menu Lacak Transaksi atau hubungi admin lewat WhatsApp dengan menyertakan nomor transaksi.'
   },
   {
     category: 'token',
     question: 'Token listrik PLN belum diterima setelah pembayaran, bagaimana?',
     answer:
-      'Nomor token PLN 20 digit otomatis tampil di rincian transaksi setelah pembayaran berhasil. Jika halaman sempat tertutup, Anda dapat melihatnya kembali di menu Lacak Transaksi atau mengunduh struk resmi. Jika status masih diproses, tunggu 1-2 menit atau sampaikan melalui formulir pengaduan.'
+      'Token PLN 20 digit diisi admin setelah pesanan selesai diproses, lalu tampil di rincian transaksi pada menu Lacak Transaksi. Jika status masih menunggu verifikasi atau diproses, tunggu sebentar atau hubungi admin lewat WhatsApp dengan nomor transaksi.'
   },
   {
     category: 'pembayaran',
     question: 'Saldo sudah terpotong, tetapi transaksi masih diproses. Apa yang harus dilakukan?',
     answer:
-      'Hal ini terjadi ketika pembayaran Anda telah berhasil diverifikasi oleh bank, namun sistem sedang menunggu konfirmasi akhir dari penyedia layanan (PLN/Operator). Anda dapat menekan tombol "Cek Status Sekarang" pada halaman transaksi atau menunggu beberapa menit agar sistem menyelesaikan sinkronisasi secara otomatis.'
+      'Pembayaran QRIS dicek manual oleh admin, jadi status bisa tetap "menunggu verifikasi" sampai admin memeriksa pembayaranmu. Tekan "Cek Status Sekarang" untuk memuat status terbaru, atau kirim bukti bayar ke admin lewat WhatsApp bersama nomor transaksi.'
   },
   {
     category: 'refund',
     question: 'Bagaimana jika transaksi gagal tetapi saldo sudah terpotong?',
     answer:
-      'Jangan khawatir, saldo dan dana Anda dijamin aman. Jika transaksi dinyatakan gagal oleh sistem atau nomor tujuan tidak valid, dana pembayaran akan dikembalikan secara penuh (100% refund) sesuai metode pembayaran yang digunakan tanpa potongan biaya admin.'
+      'Jika transaksi dinyatakan gagal dan pembayaranmu sudah masuk, hubungi admin lewat WhatsApp dengan nomor transaksi dan bukti bayar. Admin akan memeriksanya dan mengembalikan dana sesuai hasil pemeriksaan.'
   },
   {
     category: 'riwayat',
     question: 'Bagaimana cara melihat kembali riwayat transaksi?',
     answer:
-      'Buka menu "Lacak Transaksi" pada navigasi. Masukkan Nomor Transaksi atau nomor HP/ID Pelanggan Anda untuk melihat kembali rincian pembayaran, nomor token PLN, serta mencetak atau mengunduh struk bukti transaksi sah.'
+      'Buka menu "Lacak Transaksi", lalu masukkan Nomor Transaksi atau nomor HP/ID Pelanggan untuk melihat kembali rincian pembayaran, token atau SN (jika sudah diisi admin), dan mengunduh struk.'
   }
 ];

@@ -44,13 +44,20 @@ export const CATEGORIES_DATA: CategoryData[] = [
       {
         name: 'Nominal Pulsa',
         items: [
-          { l: 'Pulsa 5.000', d: 'Masa aktif +7 hari', p: 6500 },
-          { l: 'Pulsa 10.000', d: 'Masa aktif +14 hari', p: 11500 },
-          { l: 'Pulsa 15.000', d: 'Masa aktif +14 hari', p: 16500 },
-          { l: 'Pulsa 20.000', d: 'Masa aktif +30 hari', p: 21000 },
-          { l: 'Pulsa 25.000', d: 'Masa aktif +30 hari', p: 26000 },
-          { l: 'Pulsa 50.000', d: 'Masa aktif +45 hari', p: 50500 },
-          { l: 'Pulsa 100.000', d: 'Masa aktif +60 hari', p: 99500 }
+          { l: 'Pulsa 5.000', d: 'Semua operator', p: 7000 },
+          { l: 'Pulsa 10.000', d: 'Semua operator', p: 12000 },
+          { l: 'Pulsa 15.000', d: 'Semua operator', p: 16300 },
+          { l: 'Pulsa 20.000', d: 'Semua operator', p: 21000 },
+          { l: 'Pulsa 25.000', d: 'Semua operator', p: 26300 },
+          { l: 'Pulsa 30.000', d: 'Semua operator', p: 31000 },
+          { l: 'Pulsa 50.000', d: 'Semua operator', p: 51000 },
+          { l: 'Pulsa 75.000', d: 'Semua operator', p: 76000 },
+          { l: 'Pulsa 100.000', d: 'Semua operator', p: 100500 },
+          { l: 'Pulsa 150.000', d: 'Semua operator', p: 151000 },
+          { l: 'Pulsa 200.000', d: 'Semua operator', p: 201000 },
+          { l: 'Pulsa 300.000', d: 'Semua operator', p: 301500 },
+          { l: 'Pulsa 500.000', d: 'Semua operator', p: 502000 },
+          { l: 'Pulsa 1.000.000', d: 'Semua operator', p: 1003000 }
         ]
       }
     ]
@@ -58,33 +65,104 @@ export const CATEGORIES_DATA: CategoryData[] = [
   {
     id: 'data',
     name: 'Paket Data',
-    desc: 'Internet lebih hemat, proses instan',
+    desc: 'Internet lebih hemat',
     iconName: 'signal_cellular_alt',
     iconBg: '#E3F4FC',
     iconColor: '#0891B2',
     field: {
       label: 'Nomor Handphone',
       ph: '08xxxxxxxxxx',
-      hint: 'Paket aktif maksimal 5 menit setelah mutasi terverifikasi.'
+      hint: 'Pilih operator, lalu paket yang sesuai. Paket aktif setelah pembayaran diverifikasi admin.'
     },
     admin: 0,
     groups: [
       {
-        name: 'Kuota Harian',
+        name: 'Telkomsel',
         items: [
-          { l: '1 GB / 3 Hari', d: 'Kuota utama 24 jam', p: 12000 },
-          { l: '2 GB / 7 Hari', d: 'Kuota utama 24 jam', p: 19000 }
+          { l: 'Data Nasional 2 GB · 3 hari', d: 'Paket Telkomsel', p: 13400 },
+          { l: 'Data Nasional 2 GB · 5 hari', d: 'Paket Telkomsel', p: 13600 },
+          { l: 'Data Nasional 3 GB · 5 hari', d: 'Paket Telkomsel', p: 15400 },
+          { l: 'by.U 13 GB · 5 hari', d: 'Paket Telkomsel', p: 19900 },
+          { l: 'Data Nasional 2 GB · 7 hari', d: 'Paket Telkomsel', p: 21200 },
+          { l: 'by.U 12 GB · 14 hari', d: 'Paket Telkomsel', p: 28800 },
+          { l: 'Tsel Data 7 GB · 7 hari', d: 'Paket Telkomsel', p: 29200 },
+          { l: 'Data Nasional 5 GB · 30 hari', d: 'Paket Telkomsel', p: 48000 },
+          { l: 'All Net 6 GB · 30 hari', d: 'Paket Telkomsel', p: 64700 },
+          { l: 'All Net 8 GB · 30 hari', d: 'Paket Telkomsel', p: 71500 }
         ]
       },
       {
-        name: 'Kuota Bulanan',
+        name: 'Indosat',
         items: [
-          { l: '5 GB / 30 Hari', d: 'Kuota utama 24 jam', p: 40000 },
-          { l: '10 GB / 30 Hari', d: 'Kuota utama 24 jam', p: 65000 },
-          { l: '15 GB / 30 Hari', d: 'Kuota utama + aplikasi', p: 80000 },
-          { l: '25 GB / 30 Hari', d: 'Kuota utama 24 jam', p: 95000 },
-          { l: '50 GB / 30 Hari', d: 'Kuota utama 24 jam', p: 135000 },
-          { l: 'Unlimited 30 Hari', d: 'FUP 2 GB/hari', p: 120000 }
+          { l: 'Freedom Internet 6 GB · 2 hari', d: 'Paket Indosat', p: 12800 },
+          { l: 'Freedom Internet 7 GB · 14 hari', d: 'Paket Indosat', p: 25800 },
+          { l: 'Gift Data 5 GB · 14 hari', d: 'Paket Indosat', p: 30000 },
+          { l: 'Freedom Internet 14 GB · 28 hari', d: 'Paket Indosat', p: 52400 },
+          { l: 'Freedom Spesial 30 GB · 30 hari', d: 'Paket Indosat', p: 56300 },
+          { l: 'Freedom Spesial 60 GB · 30 hari', d: 'Paket Indosat', p: 96800 },
+          { l: 'Gift Data 17 GB · 14 hari', d: 'Paket Indosat', p: 97600 },
+          { l: 'Istimewa 100 GB · 30 hari', d: 'Paket Indosat', p: 103000 },
+          { l: 'Freedom Internet 50 GB · 28 hari', d: 'Paket Indosat', p: 124000 },
+          { l: 'Istimewa 160 GB · 30 hari', d: 'Paket Indosat', p: 127200 },
+          { l: 'Istimewa 240 GB · 30 hari', d: 'Paket Indosat', p: 150000 }
+        ]
+      },
+      {
+        name: 'XL',
+        items: [
+          { l: 'Data Flex Mini 6 GB · 3 hari', d: 'Paket XL', p: 15700 },
+          { l: 'Data Flex Mini 6 GB · 7 hari', d: 'Paket XL', p: 20800 },
+          { l: 'Data Flex Mini 10 GB · 7 hari', d: 'Paket XL', p: 25700 },
+          { l: 'Data Flex 5 GB · 14 hari', d: 'Paket XL', p: 34500 },
+          { l: 'Data Flex 7 GB · 28 hari', d: 'Paket XL', p: 35400 },
+          { l: 'Data Flex 10 GB · 28 hari', d: 'Paket XL', p: 39500 },
+          { l: 'Data Flex 13 GB · 28 hari', d: 'Paket XL', p: 48600 },
+          { l: 'Data Flex 23 GB · 28 hari', d: 'Paket XL', p: 57400 },
+          { l: 'Data Flex 26 GB · 28 hari', d: 'Paket XL', p: 66700 },
+          { l: 'Data Flex 34 GB · 28 hari', d: 'Paket XL', p: 75400 }
+        ]
+      },
+      {
+        name: 'Axis',
+        items: [
+          { l: 'AIGO Mini 5 GB + Lokal · 1 hari', d: 'Paket Axis', p: 9000 },
+          { l: 'AIGO Mini 5 GB + Lokal · 2 hari', d: 'Paket Axis', p: 10400 },
+          { l: 'AIGO Mini 3 GB + Lokal · 3 hari', d: 'Paket Axis', p: 11100 },
+          { l: 'AIGO Mini 8,5 GB + Lokal · 3 hari', d: 'Paket Axis', p: 14500 },
+          { l: 'AIGO Mini 9,5 GB + Lokal · 3 hari', d: 'Paket Axis', p: 17800 },
+          { l: 'Paket Harian 5,5 GB + Lokal · 5 hari', d: 'Paket Axis', p: 17800 },
+          { l: 'Paket Harian 10 GB + Lokal · 5 hari', d: 'Paket Axis', p: 23700 },
+          { l: 'AIGO Mini 5 GB + Lokal · 14 hari', d: 'Paket Axis', p: 25500 }
+        ]
+      },
+      {
+        name: 'Tri',
+        items: [
+          { l: 'Gift Data 1 GB · 14 hari', d: 'Paket Tri', p: 7300 },
+          { l: 'Data Happy 6 GB · 1 hari', d: 'Paket Tri', p: 8600 },
+          { l: 'Gift Data 2 GB · 14 hari', d: 'Paket Tri', p: 12900 },
+          { l: 'Happy Harian 3 GB + 1 GB Lokal · 3 hari', d: 'Paket Tri', p: 13500 },
+          { l: 'Gift Data 3 GB · 7 hari', d: 'Paket Tri', p: 18900 },
+          { l: 'Gift Data 3 GB · 14 hari', d: 'Paket Tri', p: 18900 },
+          { l: 'Gift Data 3,5 GB · 30 hari', d: 'Paket Tri', p: 21700 },
+          { l: 'Gift Data 4 GB · 14 hari', d: 'Paket Tri', p: 24500 },
+          { l: 'Gift Data 5 GB · 14 hari', d: 'Paket Tri', p: 30000 },
+          { l: 'Gift Data 17 GB · 14 hari', d: 'Paket Tri', p: 97600 }
+        ]
+      },
+      {
+        name: 'Smartfren',
+        items: [
+          { l: 'Smart Data 8 GB + Unlimited Nonstop · 1 hari', d: 'Paket Smartfren', p: 9400 },
+          { l: 'Smart Data 1 GB · 7 hari', d: 'Paket Smartfren', p: 10500 },
+          { l: 'Smart Data 1 GB · 1 hari', d: 'Paket Smartfren', p: 11000 },
+          { l: 'Smart Data 4 GB · 3 hari', d: 'Paket Smartfren', p: 12000 },
+          { l: 'Unlimited Nonstop 2 GB · 10 hari', d: 'Paket Smartfren', p: 14000 },
+          { l: 'Smart Data 6 GB · 7 hari', d: 'Paket Smartfren', p: 19000 },
+          { l: 'Smart Data 3 GB · 7 hari', d: 'Paket Smartfren', p: 22400 },
+          { l: 'Smart Data 3 GB + Unlimited Nonstop · 14 hari', d: 'Paket Smartfren', p: 22500 },
+          { l: 'Smart Data 5 GB · 14 hari', d: 'Paket Smartfren', p: 23500 },
+          { l: 'Smart Data 7 GB + Unlimited · 30 hari', d: 'Paket Smartfren', p: 34900 }
         ]
       }
     ]
@@ -163,11 +241,29 @@ export const CATEGORIES_DATA: CategoryData[] = [
         name: 'BPJS Kesehatan',
         items: [
           { l: 'Kelas I - 1 Bulan', d: 'Rp150.000 / jiwa', p: 152500 },
-          { l: 'Kelas II - 1 Bulan', d: 'Rp100.000 / jiwa', p: 102500 },
-          { l: 'Kelas III - 1 Bulan', d: 'Rp35.000 / jiwa', p: 37500 },
+          { l: 'Kelas I - 2 Bulan', d: 'Rp300.000 / jiwa', p: 302500 },
           { l: 'Kelas I - 3 Bulan', d: 'Rp450.000 / jiwa', p: 452500 },
+          { l: 'Kelas I - 4 Bulan', d: 'Rp600.000 / jiwa', p: 602500 },
+          { l: 'Kelas I - 5 Bulan', d: 'Rp750.000 / jiwa', p: 752500 },
+          { l: 'Kelas I - 6 Bulan', d: 'Rp900.000 / jiwa', p: 902500 },
+          { l: 'Kelas I - 9 Bulan', d: 'Rp1.350.000 / jiwa', p: 1352500 },
+          { l: 'Kelas I - 12 Bulan', d: 'Rp1.800.000 / jiwa', p: 1802500 },
+          { l: 'Kelas II - 1 Bulan', d: 'Rp100.000 / jiwa', p: 102500 },
+          { l: 'Kelas II - 2 Bulan', d: 'Rp200.000 / jiwa', p: 202500 },
           { l: 'Kelas II - 3 Bulan', d: 'Rp300.000 / jiwa', p: 302500 },
-          { l: 'Kelas III - 3 Bulan', d: 'Rp105.000 / jiwa', p: 107500 }
+          { l: 'Kelas II - 4 Bulan', d: 'Rp400.000 / jiwa', p: 402500 },
+          { l: 'Kelas II - 5 Bulan', d: 'Rp500.000 / jiwa', p: 502500 },
+          { l: 'Kelas II - 6 Bulan', d: 'Rp600.000 / jiwa', p: 602500 },
+          { l: 'Kelas II - 9 Bulan', d: 'Rp900.000 / jiwa', p: 902500 },
+          { l: 'Kelas II - 12 Bulan', d: 'Rp1.200.000 / jiwa', p: 1202500 },
+          { l: 'Kelas III - 1 Bulan', d: 'Rp35.000 / jiwa', p: 37500 },
+          { l: 'Kelas III - 2 Bulan', d: 'Rp70.000 / jiwa', p: 72500 },
+          { l: 'Kelas III - 3 Bulan', d: 'Rp105.000 / jiwa', p: 107500 },
+          { l: 'Kelas III - 4 Bulan', d: 'Rp140.000 / jiwa', p: 142500 },
+          { l: 'Kelas III - 5 Bulan', d: 'Rp175.000 / jiwa', p: 177500 },
+          { l: 'Kelas III - 6 Bulan', d: 'Rp210.000 / jiwa', p: 212500 },
+          { l: 'Kelas III - 9 Bulan', d: 'Rp315.000 / jiwa', p: 317500 },
+          { l: 'Kelas III - 12 Bulan', d: 'Rp420.000 / jiwa', p: 422500 }
         ]
       },
       {
@@ -226,64 +322,94 @@ export const CATEGORIES_DATA: CategoryData[] = [
       ph: '08xxxxxxxxxx',
       hint: 'Gunakan nomor HP terdaftar di aplikasi e-wallet; untuk e-Toll isi 16 digit nomor kartu.'
     },
-    admin: 1000,
+    admin: 1500,
     groups: [
       {
         name: 'GoPay',
         items: [
-          { l: 'Top Up 20.000', d: 'GoPay', p: 21000 },
-          { l: 'Top Up 50.000', d: 'GoPay', p: 51000 },
-          { l: 'Top Up 100.000', d: 'GoPay', p: 101000 },
-          { l: 'Top Up 200.000', d: 'GoPay', p: 201000 },
-          { l: 'Top Up 500.000', d: 'GoPay', p: 501000 }
+          { l: 'Top Up 10.000', d: 'GoPay', p: 11500 },
+          { l: 'Top Up 20.000', d: 'GoPay', p: 21500 },
+          { l: 'Top Up 25.000', d: 'GoPay', p: 26500 },
+          { l: 'Top Up 50.000', d: 'GoPay', p: 51500 },
+          { l: 'Top Up 75.000', d: 'GoPay', p: 76500 },
+          { l: 'Top Up 100.000', d: 'GoPay', p: 101500 },
+          { l: 'Top Up 150.000', d: 'GoPay', p: 151500 },
+          { l: 'Top Up 200.000', d: 'GoPay', p: 201500 },
+          { l: 'Top Up 300.000', d: 'GoPay', p: 301500 },
+          { l: 'Top Up 500.000', d: 'GoPay', p: 501500 },
+          { l: 'Top Up 1.000.000', d: 'GoPay', p: 1001500 }
         ]
       },
       {
         name: 'OVO',
         items: [
-          { l: 'Top Up 20.000', d: 'OVO', p: 21000 },
-          { l: 'Top Up 50.000', d: 'OVO', p: 51000 },
-          { l: 'Top Up 100.000', d: 'OVO', p: 101000 },
-          { l: 'Top Up 200.000', d: 'OVO', p: 201000 },
-          { l: 'Top Up 500.000', d: 'OVO', p: 501000 }
+          { l: 'Top Up 10.000', d: 'OVO', p: 11500 },
+          { l: 'Top Up 20.000', d: 'OVO', p: 21500 },
+          { l: 'Top Up 25.000', d: 'OVO', p: 26500 },
+          { l: 'Top Up 50.000', d: 'OVO', p: 51500 },
+          { l: 'Top Up 75.000', d: 'OVO', p: 76500 },
+          { l: 'Top Up 100.000', d: 'OVO', p: 101500 },
+          { l: 'Top Up 150.000', d: 'OVO', p: 151500 },
+          { l: 'Top Up 200.000', d: 'OVO', p: 201500 },
+          { l: 'Top Up 300.000', d: 'OVO', p: 301500 },
+          { l: 'Top Up 500.000', d: 'OVO', p: 501500 },
+          { l: 'Top Up 1.000.000', d: 'OVO', p: 1001500 }
         ]
       },
       {
         name: 'DANA',
         items: [
-          { l: 'Top Up 20.000', d: 'DANA', p: 21000 },
-          { l: 'Top Up 50.000', d: 'DANA', p: 51000 },
-          { l: 'Top Up 100.000', d: 'DANA', p: 101000 },
-          { l: 'Top Up 200.000', d: 'DANA', p: 201000 },
-          { l: 'Top Up 500.000', d: 'DANA', p: 501000 }
+          { l: 'Top Up 10.000', d: 'DANA', p: 11500 },
+          { l: 'Top Up 20.000', d: 'DANA', p: 21500 },
+          { l: 'Top Up 25.000', d: 'DANA', p: 26500 },
+          { l: 'Top Up 50.000', d: 'DANA', p: 51500 },
+          { l: 'Top Up 75.000', d: 'DANA', p: 76500 },
+          { l: 'Top Up 100.000', d: 'DANA', p: 101500 },
+          { l: 'Top Up 150.000', d: 'DANA', p: 151500 },
+          { l: 'Top Up 200.000', d: 'DANA', p: 201500 },
+          { l: 'Top Up 300.000', d: 'DANA', p: 301500 },
+          { l: 'Top Up 500.000', d: 'DANA', p: 501500 },
+          { l: 'Top Up 1.000.000', d: 'DANA', p: 1001500 }
         ]
       },
       {
         name: 'ShopeePay',
         items: [
-          { l: 'Top Up 20.000', d: 'ShopeePay', p: 21000 },
-          { l: 'Top Up 50.000', d: 'ShopeePay', p: 51000 },
-          { l: 'Top Up 100.000', d: 'ShopeePay', p: 101000 },
-          { l: 'Top Up 200.000', d: 'ShopeePay', p: 201000 },
-          { l: 'Top Up 500.000', d: 'ShopeePay', p: 501000 }
+          { l: 'Top Up 10.000', d: 'ShopeePay', p: 11500 },
+          { l: 'Top Up 20.000', d: 'ShopeePay', p: 21500 },
+          { l: 'Top Up 25.000', d: 'ShopeePay', p: 26500 },
+          { l: 'Top Up 50.000', d: 'ShopeePay', p: 51500 },
+          { l: 'Top Up 75.000', d: 'ShopeePay', p: 76500 },
+          { l: 'Top Up 100.000', d: 'ShopeePay', p: 101500 },
+          { l: 'Top Up 150.000', d: 'ShopeePay', p: 151500 },
+          { l: 'Top Up 200.000', d: 'ShopeePay', p: 201500 },
+          { l: 'Top Up 300.000', d: 'ShopeePay', p: 301500 },
+          { l: 'Top Up 500.000', d: 'ShopeePay', p: 501500 },
+          { l: 'Top Up 1.000.000', d: 'ShopeePay', p: 1001500 }
         ]
       },
       {
         name: 'LinkAja',
         items: [
-          { l: 'Top Up 20.000', d: 'LinkAja', p: 21000 },
-          { l: 'Top Up 50.000', d: 'LinkAja', p: 51000 },
-          { l: 'Top Up 100.000', d: 'LinkAja', p: 101000 },
-          { l: 'Top Up 200.000', d: 'LinkAja', p: 201000 },
-          { l: 'Top Up 500.000', d: 'LinkAja', p: 501000 }
+          { l: 'Top Up 10.000', d: 'LinkAja', p: 11500 },
+          { l: 'Top Up 20.000', d: 'LinkAja', p: 21500 },
+          { l: 'Top Up 25.000', d: 'LinkAja', p: 26500 },
+          { l: 'Top Up 50.000', d: 'LinkAja', p: 51500 },
+          { l: 'Top Up 75.000', d: 'LinkAja', p: 76500 },
+          { l: 'Top Up 100.000', d: 'LinkAja', p: 101500 },
+          { l: 'Top Up 150.000', d: 'LinkAja', p: 151500 },
+          { l: 'Top Up 200.000', d: 'LinkAja', p: 201500 },
+          { l: 'Top Up 300.000', d: 'LinkAja', p: 301500 },
+          { l: 'Top Up 500.000', d: 'LinkAja', p: 501500 },
+          { l: 'Top Up 1.000.000', d: 'LinkAja', p: 1001500 }
         ]
       },
       {
         name: 'e-Toll',
         items: [
-          { l: 'e-Toll 50.000', d: 'Mandiri e-Money / TapCash / Flazz', p: 51000 },
-          { l: 'e-Toll 100.000', d: 'Mandiri e-Money / TapCash / Flazz', p: 101000 },
-          { l: 'e-Toll 200.000', d: 'Mandiri e-Money / TapCash / Flazz', p: 201000 }
+          { l: 'e-Toll 50.000', d: 'Mandiri e-Money / TapCash / Flazz', p: 51500 },
+          { l: 'e-Toll 100.000', d: 'Mandiri e-Money / TapCash / Flazz', p: 101500 },
+          { l: 'e-Toll 200.000', d: 'Mandiri e-Money / TapCash / Flazz', p: 201500 }
         ]
       }
     ]

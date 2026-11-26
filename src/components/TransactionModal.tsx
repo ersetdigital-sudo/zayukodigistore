@@ -247,7 +247,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
       const newRecord: TransactionRecord = {
         id: trxRef,
         status: 'processing',
-        statusLabel: 'Diproses Provider',
+        statusLabel: 'Menunggu Verifikasi Admin',
         badgeBg: 'bg-[#FFE6DF]',
         badgeColor: 'text-[#C93412]',
         accentBg: 'bg-[#C93412]',
@@ -259,14 +259,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         steps: [
           { step: 1, title: 'Pesanan Dibuat', subtitle: 'ID Transaksi tervalidasi', time: timeStr, status: 'completed', icon: 'receipt_long' },
           { step: 2, title: `Pembayaran ${activeMethod.label} Diterima`, subtitle: 'Konfirmasi pembayaran diterima', time: 'Baru saja', status: 'completed', icon: activeMethod.icon },
-          { step: 3, title: `Routing Biller ${currentCategory.name}`, subtitle: 'Menunggu penyelesaian server provider', time: 'Sedang Berjalan', status: 'active', icon: 'hub' },
+          { step: 3, title: 'Diproses Admin', subtitle: 'Menunggu verifikasi dan proses admin', time: 'Sedang Berjalan', status: 'active', icon: 'hub' },
           { step: 4, title: 'SN / Token Terbit', subtitle: 'Menunggu transaksi selesai', time: '-', status: 'waiting', icon: 'verified' },
         ],
         processingMessage:
           activeMethod.id === 'qris'
-            ? 'Pembayaran QRIS diterima. Sistem sedang meminta penyelesaian pesanan ke server provider — status diperbarui otomatis.'
+            ? 'Konfirmasi pembayaran QRIS diterima. Admin akan memverifikasi pembayaranmu lalu memproses pesanan.'
             : activeMethod.id === 'transfer'
-            ? 'Konfirmasi transfer diterima. Admin sedang memverifikasi mutasi masuk sebelum pesanan diteruskan ke provider.'
+            ? 'Konfirmasi transfer diterima. Admin sedang memverifikasi mutasi masuk sebelum pesanan diproses.'
             : 'Pembayaran tunai sedang diverifikasi kasir agen. Pesanan diproses setelah konfirmasi diterima.',
         category: currentCategory.name,
         categoryCode: currentCategory.id.toUpperCase(),
@@ -281,16 +281,16 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         total: totalOf(),
         method:
           activeMethod.id === 'qris'
-            ? 'QRIS Dinamis 24 Jam'
+            ? 'QRIS'
             : activeMethod.id === 'transfer'
             ? 'Transfer Bank Manual'
             : 'Tunai di Agen Zayukodigistore',
         reconcileId: `#RC-${Math.floor(1000 + Math.random() * 9000)}-X`,
-        billerName: 'Mitra Switching Nasional Host-to-Host'
+        billerName: 'Admin Zayukodigistore'
       };
 
       onTransactionCreated(newRecord);
-      showToast('Pembayaran diterima! Transaksi sedang diproses provider.');
+      showToast('Konfirmasi pembayaran diterima. Admin akan memverifikasi pesananmu.');
     }, 1200);
   };
 
@@ -600,7 +600,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               )}
 
               <div className="text-[11.5px] text-[#66525E] text-center">
-                Periksa kembali data nomor tujuan Anda. Pembayaran diverifikasi otomatis oleh sistem.
+                Periksa kembali data nomor tujuan Anda. Pembayaran diverifikasi oleh admin.
               </div>
 
               <div className="flex gap-2.5 pt-2">
@@ -839,8 +839,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                   Pembayaran Diterima!
                 </h4>
                 <p className="text-[13px] text-[#66525E] mt-1 max-w-sm mx-auto">
-                  Pesanan Anda sedang diproses oleh server provider. Status akan diperbarui otomatis —
-                  cek halaman Cek Transaksi untuk melihat hasil akhirnya.
+                  Pembayaranmu akan diverifikasi admin, lalu pesanan diproses.
+                  Cek halaman Cek Transaksi untuk melihat statusnya.
                 </p>
               </div>
 

@@ -16,7 +16,7 @@ export const ServicesModal: React.FC<ServicesModalProps> = ({
   if (!isOpen) return null;
 
   const services = [
-    { id: 'pln-token', categoryId: 'pln', name: 'PLN Prabayar (Token)', cat: 'Kelistrikan', icon: 'bolt', desc: 'Beli token listrik resmi 20 digit instan kliring' },
+    { id: 'pln-token', categoryId: 'pln', name: 'PLN Prabayar (Token)', cat: 'Kelistrikan', icon: 'bolt', desc: 'Beli token listrik prabayar 20 digit' },
     { id: 'pln-post', categoryId: 'pln', name: 'PLN Pascabayar (Tagihan)', cat: 'Kelistrikan', icon: 'electric_meter', desc: 'Bayar tagihan listrik bulanan resmi PLN' },
     { id: 'pulsa-tsel', categoryId: 'pulsa', name: 'Pulsa Telkomsel / Halo', cat: 'Pulsa & Data', icon: 'cell_tower', desc: 'Isi pulsa & kuota internet Telkomsel' },
     { id: 'pulsa-isat', categoryId: 'pulsa', name: 'Indosat Ooredoo Hutchison', cat: 'Pulsa & Data', icon: 'signal_cellular_alt', desc: 'Paket Freedom Combo & pulsa reguler' },

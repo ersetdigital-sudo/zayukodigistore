@@ -9,9 +9,9 @@ interface AboutPageProps {
 export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransaksi }) => {
   const stats = [
     { value: '8', label: 'Kategori Layanan', icon: 'grid_view' },
-    { value: '24/7', label: 'Layanan Customer Care', icon: 'support_agent' },
-    { value: '99.98%', label: 'Uptime Sistem', icon: 'sensors' },
-    { value: '11 dtk', label: 'Rata-rata Terbit Token', icon: 'bolt' }
+    { value: 'QRIS', label: 'Metode Bayar Utama', icon: 'qr_code_2' },
+    { value: 'Lacak', label: 'Status via Kode Transaksi', icon: 'search_check' },
+    { value: 'WhatsApp', label: 'Bantuan Langsung dari Admin', icon: 'support_agent' }
   ];
 
   const values = [
@@ -24,21 +24,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
     },
     {
       title: 'Aman',
-      desc: 'Kanal pembayaran terverifikasi, data terenkripsi, dan setiap transaksi tercatat pada jejak audit.',
+      desc: 'Setiap transaksi tercatat dengan kode unik dan bisa dilacak kapan saja.',
       icon: 'verified_user',
       bg: '#E8F5E9',
       color: '#16A34A'
     },
     {
-      title: 'Cepat',
-      desc: 'Pemrosesan otomatis lewat mitra switching nasional agar tagihan dan token segera diterbitkan.',
+      title: 'Responsif',
+      desc: 'Pesanan diproses admin setelah pembayaran terverifikasi, dan statusnya bisa kamu cek kapan saja.',
       icon: 'speed',
       bg: '#E3F4FC',
       color: '#0891B2'
     },
     {
       title: 'Merakyat',
-      desc: 'Harga kompetitif dengan promo rutin, supaya layanan pembayaran digital terjangkau siapa saja.',
+      desc: 'Harga jelas dan terjangkau, supaya layanan pembayaran digital bisa dipakai siapa saja.',
       icon: 'volunteer_activism',
       bg: '#FFE6DF',
       color: '#C93412'
@@ -52,9 +52,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
       desc: 'Zayukodigistore tumbuh dari kebutuhan sederhana: satu tempat untuk membayar semua tagihan tanpa antre dan tanpa ribet registrasi berlapis.'
     },
     {
-      year: 'Jaringan',
-      title: 'Terhubung ke jaringan biller',
-      desc: 'Kami menjalin kerja sama dengan operator telekomunikasi, PLN, PDAM, BPJS, penyedia internet, dan mitra switching nasional.'
+      year: 'Cara kerja',
+      title: 'Dicek langsung oleh admin',
+      desc: 'Setiap pesanan tercatat dengan kode transaksi, pembayaran dicek admin, lalu pesanan diproses dan statusnya bisa kamu lacak.'
     },
     {
       year: 'Hari ini',
@@ -148,7 +148,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
                   </div>
                   <div className="flex justify-between items-center gap-3 p-2.5 bg-[#EEF8FF] rounded-xl">
                     <span className="text-[#66525E]">Metode Pembayaran</span>
-                    <span className="font-bold text-[#1F7A54]">QRIS Otomatis 24 Jam</span>
+                    <span className="font-bold text-[#1F7A54]">Pembayaran via QRIS</span>
                   </div>
                   <div className="flex justify-between items-center gap-3 p-2.5 bg-[#EEF8FF] rounded-xl">
                     <span className="text-[#66525E]">Kanal Dukungan</span>

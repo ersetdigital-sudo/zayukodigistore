@@ -29,11 +29,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       ? categories
       : categories.filter((c) => c.id === activeFilter);
 
-  const handleCopyPromo = (code: string) => {
-    navigator.clipboard.writeText(code);
-    showToast(`Kode promo ${code} berhasil disalin ke papan klip!`);
-  };
-
   return (
     <div className="w-full flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
       {/* ========== HERO SECTION ========== */}
@@ -141,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="mt-auto p-2 bg-[#EEF8FF] rounded-xl text-center border border-[#C3DFF3]">
                   <div className="text-[9px] text-[#8E7B86]">Metode Pembayaran</div>
-                  <div className="text-[10px] font-bold text-[#1F7A54] mt-0.5">QRIS Otomatis 24 Jam</div>
+                  <div className="text-[10px] font-bold text-[#1F7A54] mt-0.5">Pembayaran via QRIS</div>
                 </div>
               </div>
 
@@ -269,67 +264,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ========== PROMO BANNER SECTION ========== */}
-      <section className="py-4 sm:py-8 bg-[#EEF8FF]" id="promo-section">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
-          <div className="bg-gradient-to-br from-[#C93412] to-[#FF5C34] rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            {/* Ambient decorative circles */}
-            <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-xl pointer-events-none" />
-            <div className="absolute -left-16 -bottom-20 w-72 h-72 rounded-full bg-white/5 blur-xl pointer-events-none" />
-
-            <div className="relative z-10 space-y-3">
-              <div className="text-[12px] font-bold uppercase tracking-widest text-white/80">
-                Promo Spesial Zayukodigistore
-              </div>
-              <h3 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.8px] leading-tight text-white">
-                Biaya Admin <span className="text-[#FFE082]">Lebih Hemat</span>
-              </h3>
-              <p className="text-[15px] text-white/90 leading-relaxed max-w-md">
-                Nikmati berbagai promo menarik untuk semua layanan PPOB di Zayukodigistore. Hemat hingga 50% biaya admin!
-              </p>
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenCategory('pln')}
-                  className="bg-white hover:bg-[#EEF8FF] text-[#C93412] font-bold text-[14px] px-6 py-3 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer inline-flex items-center gap-2"
-                >
-                  <span>Gunakan Promo</span>
-                  <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Visual Voucher Card */}
-            <div className="relative z-10 flex justify-center lg:justify-end">
-              <div className="bg-white rounded-2xl p-6 shadow-2xl text-[#351E28] w-full max-w-[280px] -rotate-2 hover:rotate-0 transition-transform">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#FFE6DF] text-[#FF5C34] flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[24px]">redeem</span>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-[#8E7B86]">Diskon Admin</div>
-                    <div className="text-[18px] font-extrabold tracking-tight text-[#351E28]">
-                      Hingga 50%
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  onClick={() => handleCopyPromo('ZAYUKOHEMAT')}
-                  className="bg-[#EEF8FF] border-2 border-dashed border-[#FF5C34] rounded-xl p-3 text-center cursor-pointer hover:bg-[#FFE6DF] transition-colors"
-                  title="Klik untuk salin kode"
-                >
-                  <div className="text-[10px] text-[#8E7B86] mb-0.5">KODE KUPON:</div>
-                  <div className="text-[15px] font-extrabold text-[#C93412] tracking-widest font-mono">
-                    ZAYUKOHEMAT
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ========== WHY CHOOSE SECTION ========== */}
       <section className="py-14 sm:py-20 bg-[#EEF8FF]">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
@@ -345,29 +279,29 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                title: 'Proses Instan',
-                desc: 'Transaksi diproses otomatis dalam hitungan detik.',
+                title: 'Dicatat Langsung',
+                desc: 'Pesananmu langsung tercatat dengan kode transaksi, lalu diproses admin setelah pembayaran terverifikasi.',
                 icon: 'bolt',
                 bg: '#FFF8E1',
                 color: '#F59E0B'
               },
               {
                 title: 'Aman & Terpercaya',
-                desc: 'Transaksi dijamin aman dengan sistem terenkripsi.',
+                desc: 'Setiap transaksi tercatat di server dan bisa dilacak kapan saja dengan kode transaksi.',
                 icon: 'verified_user',
                 bg: '#E8F5E9',
                 color: '#16A34A'
               },
               {
-                title: 'Harga Terbaik',
-                desc: 'Nikmati harga kompetitif dengan promo menarik.',
+                title: 'Harga Jelas',
+                desc: 'Harga tampil sebelum kamu membayar, tanpa biaya tersembunyi.',
                 icon: 'sell',
                 bg: '#FFF3E0',
                 color: '#EA580C'
               },
               {
-                title: 'Layanan 24/7',
-                desc: 'Customer service siap membantu kapan saja.',
+                title: 'Bantuan Admin',
+                desc: 'Hubungi admin lewat WhatsApp untuk bantuan soal transaksimu.',
                 icon: 'support_agent',
                 bg: '#E3F4FC',
                 color: '#0891B2'

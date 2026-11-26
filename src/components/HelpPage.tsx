@@ -154,36 +154,13 @@ export const HelpPage: React.FC<HelpPageProps> = ({
             {/* Right Health Node Card */}
             <div className="lg:col-span-4">
               <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#C3DFF3] shadow-[0_8px_30px_rgba(53,30,40,0.06)] space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#C3DFF3]">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[#1F7A54] text-[20px]">
-                      sensors
-                    </span>
-                    <span className="text-[13px] font-bold text-[#351E28]">Status Sistem Live</span>
-                  </div>
-                  <span className="text-[11px] font-bold text-[#1F7A54] bg-[#E4F3EC] px-2.5 py-0.5 rounded-full">
-                    99.98% Normal
-                  </span>
+                <div className="flex items-center gap-2 pb-3 border-b border-[#C3DFF3]">
+                  <span className="material-symbols-outlined text-[#1F7A54] text-[20px]">support_agent</span>
+                  <span className="text-[13px] font-bold text-[#351E28]">Hubungi Admin</span>
                 </div>
-
-                <div className="space-y-2.5 text-[12px]">
-                  <div className="flex justify-between items-center p-2.5 bg-[#EEF8FF] rounded-xl">
-                    <span className="text-[#66525E]">Biller Switching PLN &amp; Telco</span>
-                    <span className="font-bold text-[#1F7A54] flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A54]" /> Normal (14ms)
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center p-2.5 bg-[#EEF8FF] rounded-xl">
-                    <span className="text-[#66525E]">Kliring Bank QRIS &amp; Transfer Bank</span>
-                    <span className="font-bold text-[#1F7A54] flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A54]" /> Terhubung
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center p-2.5 bg-[#EEF8FF] rounded-xl">
-                    <span className="text-[#66525E]">Kecepatan Terbit Token</span>
-                    <span className="font-bold text-[#351E28]">Rata-rata 11 Detik</span>
-                  </div>
-                </div>
+                <p className="text-[12.5px] leading-relaxed text-[#66525E]">
+                  Sertakan nomor transaksi saat menghubungi admin supaya pesananmu bisa segera dicek.
+                </p>
 
                 <div className="pt-1">
                   <a
@@ -566,7 +543,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({
               Butuh Transaksi PPOB Baru?
             </h3>
             <p className="text-[13px] sm:text-[14px] text-white/80 max-w-lg leading-relaxed">
-              Nikmati pengisian pulsa, paket data hemat, token PLN, serta pembayaran tagihan dengan harga grosir dan jaminan mutasi instan.
+              Nikmati pengisian pulsa, paket data hemat, token PLN, serta pembayaran tagihan dengan harga yang tampil jelas sebelum kamu membayar.
             </p>
           </div>
 

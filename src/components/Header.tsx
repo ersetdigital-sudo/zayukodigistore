@@ -6,7 +6,6 @@ interface HeaderProps {
   setActiveTab: (tab: string) => void;
   onOpenSearchServices: () => void;
   onOpenNewTransaction: () => void;
-  onOpenPromo: () => void;
   onOpenHelp: () => void;
 }
 
@@ -15,7 +14,6 @@ export const Header: React.FC<HeaderProps> = ({
   setActiveTab,
   onOpenSearchServices,
   onOpenNewTransaction,
-  onOpenPromo,
   onOpenHelp
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -37,15 +35,6 @@ export const Header: React.FC<HeaderProps> = ({
         }, 120);
       } else {
         document.getElementById('kategori-section')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else if (target === 'promo') {
-      if (activeTab !== 'beranda') {
-        setActiveTab('beranda');
-        setTimeout(() => {
-          document.getElementById('promo-section')?.scrollIntoView({ behavior: 'smooth' });
-        }, 120);
-      } else {
-        document.getElementById('promo-section')?.scrollIntoView({ behavior: 'smooth' });
       }
     } else if (target === 'bantuan') {
       setActiveTab('bantuan');
@@ -94,13 +83,6 @@ export const Header: React.FC<HeaderProps> = ({
                 className="text-[14px] px-3.5 py-2 rounded-xl font-semibold text-[#66525E] hover:text-[#351E28] hover:bg-[#EEF8FF] transition-all cursor-pointer"
               >
                 Kategori
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick('promo')}
-                className="text-[14px] px-3.5 py-2 rounded-xl font-semibold text-[#66525E] hover:text-[#351E28] hover:bg-[#EEF8FF] transition-all cursor-pointer"
-              >
-                Promo
               </button>
               <button
                 type="button"
@@ -249,25 +231,10 @@ export const Header: React.FC<HeaderProps> = ({
                     <span>Lacak Transaksi</span>
                   </div>
                   <span className="text-[11px] font-bold text-[#FF5C34] bg-[#FFE6DF] px-2 py-0.5 rounded-full">
-                    Real-Time
+                    Lacak
                   </span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('promo')}
-                  className="w-full flex items-center justify-between p-3 rounded-xl text-left font-semibold text-[14px] text-[#351E28] hover:bg-[#EEF8FF] transition-all cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[20px] text-[#EA580C]">
-                      redeem
-                    </span>
-                    <span>Promo &amp; Diskon</span>
-                  </div>
-                  <span className="text-[11px] font-bold text-[#C93412] bg-[#FFE6DF] px-2 py-0.5 rounded-full">
-                    ZAYUKOHEMAT
-                  </span>
-                </button>
 
                 <button
                   type="button"
@@ -285,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <span>Pusat Bantuan CS</span>
                   </div>
                   <span className="text-[11px] font-bold text-[#1F7A54] bg-[#E4F3EC] px-2 py-0.5 rounded-full">
-                    24 Jam
+                    WhatsApp
                   </span>
                 </button>
               </div>
@@ -337,7 +304,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <div className="flex items-center gap-2 text-[12px] font-bold">
                     <span className="material-symbols-outlined text-[18px]">chat</span>
-                    <span>Chat WhatsApp CS 24 Jam</span>
+                    <span>Chat WhatsApp Admin</span>
                   </div>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </a>

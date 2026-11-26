@@ -165,7 +165,7 @@ export function downloadReceiptImage(data: TransactionRecord) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#66525E';
   ctx.font = '10px sans-serif';
-  ctx.fillText('Struk ini merupakan bukti pelunasan sah elektronik yang diterbitkan otomatis.', width / 2, y);
+  ctx.fillText('Struk ini adalah bukti transaksi elektronik dari Zayukodigistore.', width / 2, y);
 
   y += 16;
   ctx.fillStyle = '#8E7B86';
@@ -174,7 +174,7 @@ export function downloadReceiptImage(data: TransactionRecord) {
 
   y += 16;
   ctx.font = '10px sans-serif';
-  ctx.fillText(`Layanan CS 24 Jam WhatsApp: ${WA_DISPLAY} · www.zayukodigistore.com`, width / 2, y);
+  ctx.fillText(`Layanan CS WhatsApp: ${WA_DISPLAY} · www.zayukodigistore.com`, width / 2, y);
 
   // Trigger Download
   canvas.toBlob((blob) => {
@@ -381,7 +381,7 @@ export function printReceipt(data: TransactionRecord, onDone?: () => void) {
           <div class="footer">
             <p>STRUK INI MERUPAKAN BUKTI PEMBAYARAN SAH</p>
             <p>Kanal: ${data.method}</p>
-            <p>Layanan CS 24 Jam WhatsApp: ${WA_DISPLAY}</p>
+            <p>Layanan CS WhatsApp: ${WA_DISPLAY}</p>
             <p>Terima kasih atas transaksi Anda di Zayukodigistore</p>
           </div>
         </div>

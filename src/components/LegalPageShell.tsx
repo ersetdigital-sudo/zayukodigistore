@@ -152,7 +152,7 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
                   Ada pertanyaan tentang dokumen ini?
                 </div>
                 <p className="text-[12.5px] text-[#66525E] leading-relaxed">
-                  Hubungi Customer Care Zayukodigistore, kami siap membantu 24 jam.
+                  Hubungi admin Zayukodigistore lewat WhatsApp, kami siap membantu.
                 </p>
               </div>
               <a

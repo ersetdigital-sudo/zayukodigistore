@@ -345,7 +345,11 @@ export async function updateTransactionAction(
     admin_fee: adminFee,
     discount,
     total: unitPrice * qty + adminFee - discount,
-    method: text(formData, 'method', 'QRIS')
+    method: text(formData, 'method', 'QRIS'),
+    // Token / SN hanya bisa diisi admin; pelanggan tidak pernah bisa menulisnya.
+    token_code: text(formData, 'token_code').slice(0, 64),
+    token_label: text(formData, 'token_label').slice(0, 80),
+    token_sub: text(formData, 'token_sub').slice(0, 200)
   };
 
   try {

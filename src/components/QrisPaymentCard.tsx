@@ -172,7 +172,7 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
           <div className="bg-[#eef8ff] p-4 sm:p-5 rounded-2xl border border-[#b7d3e6]/60 space-y-2">
             <div className="flex items-center justify-between text-[11px] sm:text-[12px] text-[#4b3641] font-semibold">
               <span>TOTAL PEMBAYARAN TEPAT</span>
-              <span className="text-[#9C6114] font-bold">Harus Sesuai Angka Unik</span>
+              <span className="text-[#9C6114] font-bold">Harus Sesuai Nominal</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
@@ -181,7 +181,7 @@ export const QrisPaymentCard: React.FC<QrisPaymentCardProps> = ({
                   {formatRupiah(data.total)}
                 </div>
                 <div className="text-[11px] sm:text-[12px] text-[#7c6a74] mt-0.5">
-                  Termasuk kode unik verifikasi otomatis.
+                  Bayar sesuai nominal yang tertera.
                 </div>
               </div>
 

@@ -17,7 +17,7 @@ export const SITE_TAGLINE = 'Loket Digital Terpadu';
 export const SITE_TITLE = 'Zayukodigistore — Loket Digital PPOB & Lacak Transaksi';
 
 export const SITE_DESCRIPTION =
-  'Loket digital PPOB untuk isi pulsa, paket data, token PLN, bayar PDAM, BPJS, internet, dan top up e-wallet. Lacak transaksi real-time dengan struk digital.';
+  'Loket digital PPOB untuk isi pulsa, paket data, token PLN, bayar PDAM, BPJS, internet, dan top up e-wallet. Lacak transaksi dan unduh struk digital.';
 
 export const SITE_KEYWORDS = [
   'PPOB',

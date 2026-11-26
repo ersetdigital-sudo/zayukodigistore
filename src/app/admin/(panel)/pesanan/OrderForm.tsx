@@ -11,7 +11,7 @@ import type { ActionState, TransactionRow } from '@/lib/types';
 const METHODS = ['QRIS', 'Transfer Bank', 'Tunai Agen'];
 const STATUSES = [
   { value: 'pending', label: 'Menunggu pembayaran' },
-  { value: 'processing', label: 'Diproses provider' },
+  { value: 'processing', label: 'Diproses admin' },
   { value: 'success', label: 'Berhasil / selesai' },
   { value: 'failed', label: 'Gagal / batal' }
 ];
@@ -63,16 +63,6 @@ export default function OrderForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {row.token_code && (
-        <div className="rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-[#166534]">
-            {row.token_label || 'Token / Serial Number'}
-          </p>
-          <p className="mt-1 font-mono text-[15px] font-bold tracking-wider text-[#166534]">{row.token_code}</p>
-          {row.token_sub && <p className="mt-1 text-[12px] text-[#54474e]">{row.token_sub}</p>}
-        </div>
-      )}
-
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label="Status" htmlFor={`status-${row.id}`}>
           <Select id={`status-${row.id}`} name="status" defaultValue={row.status}>
@@ -159,6 +149,45 @@ export default function OrderForm({
             min={0}
             defaultValue={row.discount}
             onChange={(event) => setDiscount(number(event.target.value))}
+          />
+        </Field>
+      </div>
+
+      <div className="space-y-4 rounded-xl border border-[#c3dff3] bg-[#f6fbff] p-4">
+        <div>
+          <p className="text-[12.5px] font-bold text-[#351e28]">Token / Serial Number</p>
+          <p className="mt-0.5 text-[11.5px] leading-relaxed text-[#7c6a74]">
+            Isi setelah pesanan selesai diproses. Pelanggan melihatnya di halaman Lacak Transaksi saat statusnya Berhasil.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Field label="Jenis" htmlFor={`token-label-${row.id}`} optional>
+            <TextInput
+              id={`token-label-${row.id}`}
+              name="token_label"
+              list={`token-label-list-${row.id}`}
+              defaultValue={row.token_label}
+              placeholder="Nomor Seri Operator (SN)"
+            />
+            <datalist id={`token-label-list-${row.id}`}>
+              <option value="Nomor Seri Operator (SN)" />
+              <option value="20 Digit Token Listrik PLN" />
+              <option value="Nomor Referensi Pelunasan" />
+              <option value="Kode Verifikasi" />
+            </datalist>
+          </Field>
+          <div className="sm:col-span-2">
+            <Field label="Token / SN" htmlFor={`token-code-${row.id}`} optional>
+              <TextInput id={`token-code-${row.id}`} name="token_code" defaultValue={row.token_code} placeholder="Kosongkan kalau belum ada" />
+            </Field>
+          </div>
+        </div>
+        <Field label="Keterangan untuk pelanggan" htmlFor={`token-sub-${row.id}`} optional>
+          <TextInput
+            id={`token-sub-${row.id}`}
+            name="token_sub"
+            defaultValue={row.token_sub}
+            placeholder="Mis. Masukkan 20 digit angka ini ke meteran prabayar."
           />
         </Field>
       </div>

@@ -37,7 +37,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
 
   const handleWhatsAppContact = () => {
     const text = encodeURIComponent(
-      `Halo Layanan 24/7 Agent Desk Zayukodigistore,\n\nSaya ingin menanyakan resolusi status transaksi:\nNo. Transaksi: ${data.id}\nLayanan: ${data.category} (${data.product})\nID Pelanggan: ${data.custId}\nStatus Saat Ini: ${data.statusLabel}\n\nMohon bantuannya untuk pengecekan rekonsiliasi server. Terima kasih.`
+      `Halo admin Zayukodigistore,\n\nSaya ingin menanyakan resolusi status transaksi:\nNo. Transaksi: ${data.id}\nLayanan: ${data.category} (${data.product})\nID Pelanggan: ${data.custId}\nStatus Saat Ini: ${data.statusLabel}\n\nMohon bantuannya untuk pengecekan rekonsiliasi server. Terima kasih.`
     );
     window.open(`${waLink()}?text=${text}`, '_blank');
   };
@@ -80,37 +80,22 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
                 Semua Node Online
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 pt-1 text-[11px]">
-              <div className="p-2 bg-white rounded-lg border border-[#cde8fa] text-center">
-                <div className="text-[#4b3641]">Gateway Hash</div>
-                <div className="font-bold text-[#1F7A54] mt-0.5">VALID (SHA256)</div>
-              </div>
-              <div className="p-2 bg-white rounded-lg border border-[#cde8fa] text-center">
-                <div className="text-[#4b3641]">Biller Ping</div>
-                <div className="font-bold text-[#1F7A54] mt-0.5">14ms Respon</div>
-              </div>
-              <div className="p-2 bg-white rounded-lg border border-[#cde8fa] text-center">
-                <div className="text-[#4b3641]">Bank Kliring</div>
-                <div className="font-bold text-[#1F7A54] mt-0.5">TERHUBUNG</div>
-              </div>
-            </div>
           </div>
 
           {/* Quick Resync Mutasi Button */}
           <div className="p-4 bg-[#e5f3ff] rounded-2xl border border-[#cde8fa] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               <h4 className="font-['Manrope'] text-[13px] font-bold text-[#261620]">
-                Sinkronisasi Mutasi Ulang
+                Perbarui Status
               </h4>
               <p className="font-['Manrope'] text-[11px] text-[#4b3641]">
-                Panggil callback server provider untuk memeriksa status SN terkini.
+                Ambil status terbaru pesananmu dari server.
               </p>
             </div>
             <button
               type="button"
               onClick={() => {
                 onSyncMutasi();
-                showToast('Sinkronisasi mutasi ledger ke provider sukses!');
               }}
               className="bg-[#4f2d3d] hover:bg-[#351e28] text-white px-4 py-2 rounded-xl font-['Manrope'] text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer shadow-xs"
             >
@@ -200,7 +185,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
                   className="bg-[#25D366] hover:bg-[#1EBE5B] text-white py-2.5 px-4 rounded-xl font-['Manrope'] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer shrink-0"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>
-                  <span>WhatsApp CS 24/7</span>
+                  <span>Chat WhatsApp Admin</span>
                 </button>
               </div>
             </form>

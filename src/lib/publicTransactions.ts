@@ -36,7 +36,7 @@ const STATUS_META: Record<
     progress: 'Menunggu Pembayaran'
   },
   processing: {
-    label: 'Diproses Provider',
+    label: 'Menunggu Verifikasi Admin',
     badgeBg: 'bg-[#FFE6DF]',
     badgeColor: 'text-[#C93412]',
     accentBg: 'bg-[#C93412]',
@@ -78,7 +78,7 @@ function buildSteps(status: TransactionStatus, activeStep: number, createdTime: 
   const defs = [
     { step: 1, title: 'Pesanan Dibuat', subtitle: 'ID transaksi tercatat di sistem', icon: 'receipt_long' },
     { step: 2, title: 'Pembayaran Dikonfirmasi', subtitle: 'Pembayaran diterima loket', icon: 'payments' },
-    { step: 3, title: 'Diproses Provider', subtitle: 'Routing ke server biller', icon: 'hub' },
+    { step: 3, title: 'Diproses Admin', subtitle: 'Admin memverifikasi dan memproses pesanan', icon: 'hub' },
     { step: 4, title: 'Selesai', subtitle: 'Layanan / token diterbitkan', icon: 'verified' }
   ];
 
@@ -149,7 +149,7 @@ export function toPublicRecord(row: TransactionRow): TransactionRecord {
     total: row.total,
     method: row.method || 'QRIS',
     reconcileId: `#RC-${row.id.slice(-4)}-X`,
-    billerName: 'Mitra Switching Nasional Host-to-Host'
+    billerName: 'Admin Zayukodigistore'
   };
 }
 
@@ -187,14 +187,7 @@ export function toDbPayload(record: Partial<TransactionRecord> | null) {
     method: cleanText(record?.method, 60, 'QRIS')
   };
 
-  // Token hanya ditulis kalau memang ada; kalau tidak, kolomnya dibiarkan
-  // apa adanya supaya menyimpan ulang pesanan lama tidak menghapus token.
-  const tokenCode = cleanText(record?.tokenCode, 64);
-  if (tokenCode) {
-    payload.token_code = tokenCode;
-    payload.token_label = cleanText(record?.tokenLabel, 80);
-    payload.token_sub = cleanText(record?.tokenSub, 200);
-  }
+  // Token / SN sengaja tidak pernah diambil dari browser: hanya admin yang boleh mengisinya.
 
   return payload;
 }

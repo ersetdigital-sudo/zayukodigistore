@@ -368,11 +368,11 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
                   </div>
                   <div>
                     <h3 className="font-['Newsreader'] text-xl font-bold text-[#351E28]">
-                      Sedang Diproses Server Provider
+                      Menunggu Verifikasi Admin
                     </h3>
                     <p className="text-[13px] text-[#66525E] mt-0.5 max-w-xl">
                       {data.processingMessage ||
-                        'Pembayaran telah diverifikasi. Sistem sedang meminta penyelesaian transaksi ke server provider.'}
+                        'Pembayaranmu sedang dicek admin. Tekan Cek Status Sekarang untuk melihat perkembangan terbaru.'}
                     </p>
                   </div>
                 </div>
@@ -389,11 +389,11 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
 
               <div className="pt-2 border-t border-[#b7d3e6]/40 flex items-center justify-between text-[11px] text-[#66525E]">
                 <span>
-                  Antrean Provider: <strong>{data.billerName}</strong>
+                  Diproses oleh: <strong>{data.billerName}</strong>
                 </span>
                 <span className="text-[#1F7A54] font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A54] animate-ping" />
-                  Pengecekan callback aktif otomatis
+                  Status berubah saat admin memprosesnya
                 </span>
               </div>
             </div>

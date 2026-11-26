@@ -1,4 +1,4 @@
-# Hesolvian PPOB Ledger - Lacak Transaksi
+# Zayukodigistore - Lacak Transaksi
 
 Platform loket pembayaran multiaset dan PPOB terpadu dengan pelacakan status transaksi real-time.
 

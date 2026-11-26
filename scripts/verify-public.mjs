@@ -15,7 +15,7 @@ const nodeRequire = createRequire(import.meta.url);
 const DEBUG = 'http://localhost:9224';
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 const TOKEN = process.env.SUPABASE_TOKEN;
-const SUPA = 'https://api.supabase.com/v1/projects/khwmdxprniextbuzmpxp';
+const SUPA = `https://api.supabase.com/v1/projects/${process.env.SUPABASE_PROJECT ?? ''}`;
 
 let seq = 0;
 const pending = new Map();
@@ -78,7 +78,7 @@ console.log('Tab kategori dari DOM:', JSON.stringify(dom.tabs));
 console.log('Panjang teks beranda:', dom.textLen);
 
 /* ---------- 2. kumpulkan katalog dari data statis ---------- */
-const GEN = path.join(os.tmpdir(), 'hesolvian-cmp');
+const GEN = path.join(os.tmpdir(), 'zayukodigistore-cmp');
 fs.rmSync(GEN, { recursive: true, force: true });
 fs.mkdirSync(GEN, { recursive: true });
 execSync(

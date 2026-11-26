@@ -7,7 +7,7 @@ import { bucketLabel, deltaPercent, formatDate, formatNumber, formatPercent, for
 import { getDashboardData, getSalesSeries } from '@/lib/queries';
 
 export const metadata: Metadata = {
-  title: 'Dasbor — Panel Admin Hesolvian',
+  title: 'Dasbor — Panel Admin Zayukodigistore',
   robots: { index: false, follow: false }
 };
 
@@ -75,24 +75,24 @@ export default async function AdminDashboardPage() {
       {/* ---------- Sapaan + kontrol periode ---------- */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[24px] font-bold leading-tight tracking-[-0.02em] text-[#1d1c18]">
+          <h1 className="text-[24px] font-bold leading-tight tracking-[-0.02em] text-[#261620]">
             Selamat datang kembali, Admin
           </h1>
-          <p className="mt-1 text-[13px] text-[#78716c]">
+          <p className="mt-1 text-[13px] text-[#75686f]">
             Ringkasan operasional ledger PPOB per {formatDate(new Date().toISOString())}.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="hidden items-center gap-2 rounded-lg border border-[#e7e5e4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#57534e] sm:inline-flex">
-            <span className="material-symbols-outlined text-[17px] text-[#a8a29e]">calendar_today</span>
+          <span className="hidden items-center gap-2 rounded-lg border border-[#dce8f0] bg-white px-3 py-2 text-[12.5px] font-medium text-[#54474e] sm:inline-flex">
+            <span className="material-symbols-outlined text-[17px] text-[#a39aa0]">calendar_today</span>
             12 bulan terakhir
           </span>
 
           <a
             href="/api/admin/export/transactions"
             download
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1d1c18] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#32302c]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#261620] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#2d1c25]"
           >
             <span className="material-symbols-outlined text-[17px]">download</span>
             Ekspor CSV
@@ -142,9 +142,9 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* ---------- Catatan sumber data ---------- */}
-      <p className="mt-6 text-[11.5px] leading-relaxed text-[#a8a29e]">
+      <p className="mt-6 text-[11.5px] leading-relaxed text-[#a39aa0]">
         Angka di atas dihitung langsung dari tabel <code className="font-mono">transactions</code> pada Supabase
-        project <code className="font-mono">Hesolvian</code>. Bucket grafik:{' '}
+        project <code className="font-mono">Zayukodigistore</code>. Bucket grafik:{' '}
         {trendTabs.map((tab) => `${tab.label} (${bucketLabel(tab.points.at(-1)?.bucket ?? '', tab.variant)})`).join(' • ')}
       </p>
     </div>

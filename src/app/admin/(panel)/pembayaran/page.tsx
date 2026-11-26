@@ -5,7 +5,7 @@ import { getPaymentSettings } from '@/lib/queries';
 import { DEFAULT_PAYMENT_SETTINGS, type PaymentSettings } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Metode Pembayaran — Panel Admin Hesolvian',
+  title: 'Metode Pembayaran — Panel Admin Zayukodigistore',
   robots: { index: false, follow: false }
 };
 

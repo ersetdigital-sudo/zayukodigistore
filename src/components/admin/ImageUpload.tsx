@@ -176,8 +176,8 @@ export default function ImageUpload({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <label className="text-[13px] font-semibold text-[#1d1c18]">{label}</label>
-        <span className="text-[11px] font-medium text-[#8a716c]">
+        <label className="text-[13px] font-semibold text-[#261620]">{label}</label>
+        <span className="text-[11px] font-medium text-[#7c6a74]">
           JPG/PNG/WEBP • maks {formatFileSize(MAX_IMAGE_BYTES)}
         </span>
       </div>
@@ -188,7 +188,7 @@ export default function ImageUpload({
 
       <div
         className={`relative overflow-hidden rounded-xl border border-dashed ${
-          status === 'error' ? 'border-[#ba1a1a] bg-[#ffdad6]/40' : 'border-[#dec0ba] bg-[#f8f3ec]'
+          status === 'error' ? 'border-[#ba1a1a] bg-[#ffdad6]/40' : 'border-[#b7d3e6] bg-[#e5f3ff]'
         }`}
       >
         <div className={`${RATIO_CLASS[ratio]} w-full`}>
@@ -202,14 +202,14 @@ export default function ImageUpload({
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center">
-              <span className="material-symbols-outlined text-[34px] text-[#c9a79f]">image</span>
-              <p className="text-[12px] font-medium text-[#8a716c]">Belum ada gambar</p>
+              <span className="material-symbols-outlined text-[34px] text-[#b9a1ae]">image</span>
+              <p className="text-[12px] font-medium text-[#7c6a74]">Belum ada gambar</p>
             </div>
           )}
         </div>
 
         {status === 'uploading' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#1d1c18]/65 backdrop-blur-[2px]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#261620]/65 backdrop-blur-[2px]">
             <p className="text-[12px] font-semibold text-white">Mengunggah… {progress}%</p>
             <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-[#ffd839] transition-[width] duration-200" style={{ width: `${progress}%` }} />
@@ -230,7 +230,7 @@ export default function ImageUpload({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={status === 'uploading'}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#dec0ba] bg-white px-3 py-2 text-[12px] font-semibold text-[#7e210e] transition hover:bg-[#f8f3ec] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#b7d3e6] bg-white px-3 py-2 text-[12px] font-semibold text-[#351e28] transition hover:bg-[#e5f3ff] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className="material-symbols-outlined text-[17px]">{shown ? 'swap_horiz' : 'upload'}</span>
           {status === 'uploading' ? 'Mengunggah…' : shown ? 'Ganti gambar' : 'Pilih gambar'}
@@ -259,7 +259,7 @@ export default function ImageUpload({
         }}
       />
 
-      {hint && !error && !info && <p className="text-[11px] leading-relaxed text-[#8a716c]">{hint}</p>}
+      {hint && !error && !info && <p className="text-[11px] leading-relaxed text-[#7c6a74]">{hint}</p>}
       {info && !error && (
         <p className="text-[11px] font-medium leading-relaxed text-[#166534]">{info}</p>
       )}

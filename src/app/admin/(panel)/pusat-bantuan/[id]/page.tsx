@@ -6,7 +6,7 @@ import { formatDateTime } from '@/lib/format';
 import { getFaq } from '@/lib/queries';
 
 export const metadata: Metadata = {
-  title: 'Ubah FAQ — Panel Admin Hesolvian',
+  title: 'Ubah FAQ — Panel Admin Zayukodigistore',
   robots: { index: false, follow: false }
 };
 
@@ -23,7 +23,7 @@ export default async function EditFaqPage({ params }: { params: Promise<{ id: st
         title="Ubah FAQ"
         description={`Terakhir disimpan ${formatDateTime(faq.updated_at)}`}
       />
-      <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5 shadow-[0_1px_2px_rgba(29,28,24,0.04)] sm:p-6">
+      <div className="rounded-2xl border border-[#dce8f0] bg-white p-5 shadow-[0_1px_2px_rgba(38,22,32,0.04)] sm:p-6">
         <FaqForm faq={faq} />
       </div>
     </div>

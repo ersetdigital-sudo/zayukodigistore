@@ -202,8 +202,8 @@ export default function App({ publicData = null, payments = null }: AppProps) {
     if (navigator.share) {
       navigator
         .share({
-          title: `Bukti Transaksi Hesolvian - ${currentTrx.id}`,
-          text: `Berikut status transaksi PPOB sah pada platform Hesolvian (${currentTrx.product} - ${currentTrx.statusLabel}).`,
+          title: `Bukti Transaksi Zayukodigistore - ${currentTrx.id}`,
+          text: `Berikut status transaksi PPOB sah pada platform Zayukodigistore (${currentTrx.product} - ${currentTrx.statusLabel}).`,
           url: shareUrl
         })
         .catch(() => {});
@@ -222,9 +222,9 @@ export default function App({ publicData = null, payments = null }: AppProps) {
       ...currentTrx,
       status: 'processing',
       statusLabel: 'Diproses Provider',
-      badgeBg: 'bg-[#FCEAE5]',
-      badgeColor: 'text-[#B4432C]',
-      accentBg: 'bg-[#B4432C]',
+      badgeBg: 'bg-[#FFE6DF]',
+      badgeColor: 'text-[#C93412]',
+      accentBg: 'bg-[#C93412]',
       clearedAt: 'Pembayaran diterima, menunggu provider',
       durationText: 'Sedang Diproses',
       stepActive: 3,
@@ -348,7 +348,7 @@ export default function App({ publicData = null, payments = null }: AppProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF6EF] text-[#2C211D] font-['Plus_Jakarta_Sans',sans-serif] pb-16 lg:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#EEF8FF] text-[#351E28] font-['Plus_Jakarta_Sans',sans-serif] pb-16 lg:pb-0">
       {/* Toast Notification */}
       <Toast message={toastMessage} isVisible={isToastVisible} />
 
@@ -413,7 +413,7 @@ export default function App({ publicData = null, payments = null }: AppProps) {
           />
         ) : activeTab === 'tentang' ? (
           /* ======================================================== */
-          /* TENTANG HESOLVIAN PAGE (Non-popup)                      */
+          /* TENTANG ZAYUKODIGISTORE PAGE (Non-popup)                      */
           /* ======================================================== */
           <AboutPage
             onGoHome={goHome}

@@ -9,7 +9,7 @@ export default function LoginForm() {
   return (
     <form action={formAction} className="space-y-4">
       <div className="space-y-1.5">
-        <label htmlFor="password" className="block text-[12.5px] font-semibold text-[#1d1c18]">
+        <label htmlFor="password" className="block text-[12.5px] font-semibold text-[#261620]">
           Password admin
         </label>
         <input
@@ -20,7 +20,7 @@ export default function LoginForm() {
           autoFocus
           required
           placeholder="••••••••"
-          className="w-full rounded-lg border border-[#e7e5e4] bg-white px-3.5 py-3 text-[14px] text-[#1d1c18] outline-none transition placeholder:text-[#a8a29e] focus:border-[#E2694A] focus:ring-2 focus:ring-[#E2694A]/20"
+          className="w-full rounded-lg border border-[#dce8f0] bg-white px-3.5 py-3 text-[14px] text-[#261620] outline-none transition placeholder:text-[#a39aa0] focus:border-[#FF5C34] focus:ring-2 focus:ring-[#FF5C34]/20"
         />
       </div>
 
@@ -33,7 +33,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1d1c18] px-4 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#32302c] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#261620] px-4 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#2d1c25] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? (
           <>

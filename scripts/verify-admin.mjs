@@ -13,8 +13,8 @@ import path from 'node:path';
 
 const DEBUG = 'http://localhost:9224';
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
-const PASSWORD = process.env.ADMIN_PASSWORD ?? 'hesolvian-admin';
-const OUT = path.join(os.tmpdir(), 'hesolvian-admin-shots');
+const PASSWORD = process.env.ADMIN_PASSWORD ?? 'zayukodigistore-admin';
+const OUT = path.join(os.tmpdir(), 'zayukodigistore-admin-shots');
 
 fs.mkdirSync(OUT, { recursive: true });
 

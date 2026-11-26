@@ -57,7 +57,7 @@ export default function DeleteButton({
         disabled={pending}
         title={`Hapus ${name}`}
         aria-label={`Hapus ${name}`}
-        className="flex h-8 w-8 items-center justify-center rounded-lg text-[#78716c] transition hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-8 w-8 items-center justify-center rounded-lg text-[#75686f] transition hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span className="material-symbols-outlined text-[18px]">{pending ? 'hourglass_top' : 'delete'}</span>
       </button>
@@ -74,15 +74,15 @@ export default function DeleteButton({
               if (event.target === event.currentTarget && !pending) setOpen(false);
             }}
           >
-            <div className="w-full max-w-sm rounded-2xl border border-[#e7e5e4] bg-white p-5 shadow-2xl sm:p-6">
+            <div className="w-full max-w-sm rounded-2xl border border-[#dce8f0] bg-white p-5 shadow-2xl sm:p-6">
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fef2f2] text-[#b91c1c]">
                   <span className="material-symbols-outlined text-[22px]">delete</span>
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-bold text-[#1d1c18]">Hapus data ini?</p>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#57534e]">
-                    <span className="font-mono font-semibold text-[#1d1c18]">{name}</span> akan dihapus permanen dan
+                  <p className="text-[15px] font-bold text-[#261620]">Hapus data ini?</p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#54474e]">
+                    <span className="font-mono font-semibold text-[#261620]">{name}</span> akan dihapus permanen dan
                     tidak bisa dibatalkan.
                   </p>
                 </div>

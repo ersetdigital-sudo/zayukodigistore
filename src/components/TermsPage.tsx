@@ -10,8 +10,8 @@ const SECTIONS: LegalSection[] = [
     id: 'tk-definisi',
     title: 'Definisi',
     paragraphs: [
-      'Istilah "Hesolvian", "kami", atau "Platform" merujuk pada layanan loket pembayaran PPOB dan multiaset yang diselenggarakan oleh PT Hesolvian Pembayaran Nusantara.',
-      '"Pengguna" adalah setiap orang yang mengakses atau menggunakan layanan Hesolvian, baik sebagai pembeli maupun sebagai mitra agen.',
+      'Istilah "Zayukodigistore", "kami", atau "Platform" merujuk pada layanan loket pembayaran PPOB dan multiaset yang diselenggarakan oleh Zayukodigistore.',
+      '"Pengguna" adalah setiap orang yang mengakses atau menggunakan layanan Zayukodigistore, baik sebagai pembeli maupun sebagai mitra agen.',
       '"Transaksi" adalah setiap perintah pembelian produk atau pembayaran tagihan yang dikirimkan Pengguna melalui Platform dan diproses oleh mitra switching serta biller terkait.'
     ]
   },
@@ -19,8 +19,8 @@ const SECTIONS: LegalSection[] = [
     id: 'tk-penerimaan',
     title: 'Penerimaan Ketentuan',
     paragraphs: [
-      'Dengan mengakses, mendaftar, atau menggunakan layanan Hesolvian, Pengguna menyatakan telah membaca, memahami, dan menyetujui seluruh isi Syarat & Ketentuan ini.',
-      'Apabila Pengguna tidak menyetujui sebagian atau seluruh ketentuan di sini, Pengguna diminta untuk tidak menggunakan layanan Hesolvian.'
+      'Dengan mengakses, mendaftar, atau menggunakan layanan Zayukodigistore, Pengguna menyatakan telah membaca, memahami, dan menyetujui seluruh isi Syarat & Ketentuan ini.',
+      'Apabila Pengguna tidak menyetujui sebagian atau seluruh ketentuan di sini, Pengguna diminta untuk tidak menggunakan layanan Zayukodigistore.'
     ]
   },
   {
@@ -36,8 +36,8 @@ const SECTIONS: LegalSection[] = [
     id: 'tk-layanan',
     title: 'Lingkup Layanan',
     paragraphs: [
-      'Hesolvian menyediakan layanan pembelian pulsa, paket data, token listrik, serta pembayaran tagihan seperti PDAM, BPJS, internet, multifinance, dan pengisian saldo dompet digital.',
-      'Ketersediaan produk dapat berubah sewaktu-waktu menyesuaikan kebijakan operator, biller, dan mitra switching. Hesolvian berhak menambah, mengubah, atau menghentikan produk tertentu tanpa pemberitahuan terlebih dahulu.'
+      'Zayukodigistore menyediakan layanan pembelian pulsa, paket data, token listrik, serta pembayaran tagihan seperti PDAM, BPJS, internet, multifinance, dan pengisian saldo dompet digital.',
+      'Ketersediaan produk dapat berubah sewaktu-waktu menyesuaikan kebijakan operator, biller, dan mitra switching. Zayukodigistore berhak menambah, mengubah, atau menghentikan produk tertentu tanpa pemberitahuan terlebih dahulu.'
     ]
   },
   {
@@ -46,7 +46,7 @@ const SECTIONS: LegalSection[] = [
     bullets: [
       'Seluruh nominal Transaksi, biaya admin, dan potongan lainnya ditampilkan sebelum Pengguna mengonfirmasi pembayaran.',
       'Transaksi dinyatakan sah setelah pembayaran berhasil diverifikasi oleh sistem kliring kami.',
-      'Hesolvian dapat mengubah besaran biaya admin dan harga produk dari waktu ke waktu sesuai kebijakan mitra penyedia layanan.',
+      'Zayukodigistore dapat mengubah besaran biaya admin dan harga produk dari waktu ke waktu sesuai kebijakan mitra penyedia layanan.',
       'Bukti pembayaran resmi berupa struk digital diterbitkan setelah Transaksi berhasil dan dapat diunduh atau dicetak dari halaman Lacak Transaksi.'
     ]
   },
@@ -63,7 +63,7 @@ const SECTIONS: LegalSection[] = [
     id: 'tk-kewajiban',
     title: 'Kewajiban dan Larangan Pengguna',
     bullets: [
-      'Pengguna dilarang menggunakan layanan Hesolvian untuk aktivitas pencucian uang, penipuan, perjudian, atau tindak pidana lainnya.',
+      'Pengguna dilarang menggunakan layanan Zayukodigistore untuk aktivitas pencucian uang, penipuan, perjudian, atau tindak pidana lainnya.',
       'Pengguna dilarang melakukan manipulasi data, eksploitasi celah keamanan, maupun penggunaan sistem otomatis yang membebani layanan secara tidak wajar.',
       'Pelanggaran terhadap ketentuan ini dapat mengakibatkan penangguhan Transaksi hingga penutupan akses secara permanen.'
     ]
@@ -72,23 +72,23 @@ const SECTIONS: LegalSection[] = [
     id: 'tk-hki',
     title: 'Hak Kekayaan Intelektual',
     paragraphs: [
-      'Seluruh merek, logo, desain antarmuka, kode program, dan konten yang terdapat pada Platform merupakan milik Hesolvian atau pemberi lisensinya dan dilindungi oleh peraturan perundang-undangan yang berlaku.',
-      'Pengguna dilarang memperbanyak, memodifikasi, atau menggunakan materi tersebut untuk kepentingan komersial tanpa izin tertulis dari Hesolvian.'
+      'Seluruh merek, logo, desain antarmuka, kode program, dan konten yang terdapat pada Platform merupakan milik Zayukodigistore atau pemberi lisensinya dan dilindungi oleh peraturan perundang-undangan yang berlaku.',
+      'Pengguna dilarang memperbanyak, memodifikasi, atau menggunakan materi tersebut untuk kepentingan komersial tanpa izin tertulis dari Zayukodigistore.'
     ]
   },
   {
     id: 'tk-tanggung-jawab',
     title: 'Batasan Tanggung Jawab',
     paragraphs: [
-      'Hesolvian berupaya menjaga layanan tetap tersedia dan akurat. Namun kami tidak menjamin layanan bebas dari gangguan teknis, keterlambatan, atau kegagalan yang berasal dari jaringan operator dan biller pihak ketiga.',
-      'Sepanjang diizinkan hukum, Hesolvian tidak bertanggung jawab atas kerugian tidak langsung, kehilangan keuntungan, atau kerusakan yang timbul akibat penggunaan layanan di luar kendali kami.'
+      'Zayukodigistore berupaya menjaga layanan tetap tersedia dan akurat. Namun kami tidak menjamin layanan bebas dari gangguan teknis, keterlambatan, atau kegagalan yang berasal dari jaringan operator dan biller pihak ketiga.',
+      'Sepanjang diizinkan hukum, Zayukodigistore tidak bertanggung jawab atas kerugian tidak langsung, kehilangan keuntungan, atau kerusakan yang timbul akibat penggunaan layanan di luar kendali kami.'
     ]
   },
   {
     id: 'tk-perubahan',
     title: 'Perubahan Ketentuan dan Hukum yang Berlaku',
     paragraphs: [
-      'Hesolvian dapat memperbarui Syarat & Ketentuan ini sewaktu-waktu. Versi terbaru akan dipublikasikan pada halaman ini beserta keterangan tanggal pembaruan.',
+      'Zayukodigistore dapat memperbarui Syarat & Ketentuan ini sewaktu-waktu. Versi terbaru akan dipublikasikan pada halaman ini beserta keterangan tanggal pembaruan.',
       'Dengan tetap menggunakan layanan setelah perubahan dipublikasikan, Pengguna dianggap menyetujui ketentuan yang telah diperbarui.',
       'Syarat & Ketentuan ini diatur dan ditafsirkan berdasarkan hukum yang berlaku di Republik Indonesia.'
     ]
@@ -101,7 +101,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onGoHome }) => {
       eyebrow="Ketentuan Penggunaan Layanan"
       icon="gavel"
       title="Syarat & Ketentuan"
-      description="Aturan yang mengatur penggunaan layanan loket pembayaran PPOB dan multiaset di platform Hesolvian. Mohon dibaca dengan saksama sebelum bertransaksi."
+      description="Aturan yang mengatur penggunaan layanan loket pembayaran PPOB dan multiaset di platform Zayukodigistore. Mohon dibaca dengan saksama sebelum bertransaksi."
       updatedAt="1 Mei 2025"
       sections={SECTIONS}
       onGoHome={onGoHome}

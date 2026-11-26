@@ -10,7 +10,7 @@ import { env } from './env';
  * per akun, tidak ada rotasi sesi). Cocok untuk panel internal satu admin.
  */
 
-export const ADMIN_COOKIE = 'hesolvian_admin_session';
+export const ADMIN_COOKIE = 'zayukodigistore_admin_session';
 export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 8; // 8 jam
 
 function hmac(payload: string): string {

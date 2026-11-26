@@ -31,40 +31,40 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
   };
 
   return (
-    <div className="w-full font-['Plus_Jakarta_Sans',sans-serif] text-[#2C211D] animate-in fade-in duration-200">
+    <div className="w-full font-['Plus_Jakarta_Sans',sans-serif] text-[#351E28] animate-in fade-in duration-200">
       {/* ======================================================== */}
       {/* HERO HEADER */}
       {/* ======================================================== */}
-      <section className="bg-gradient-to-b from-[#F3EADF] via-[#FBF6EF] to-[#FBF6EF] border-b border-[#E8DDD2] pt-8 pb-12 px-4 sm:px-6 lg:px-12">
+      <section className="bg-gradient-to-b from-[#DDF0FF] via-[#EEF8FF] to-[#EEF8FF] border-b border-[#C3DFF3] pt-8 pb-12 px-4 sm:px-6 lg:px-12">
         <div className="max-w-[1200px] mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[12px] text-[#8a716c] font-medium mb-4">
+          <div className="flex items-center gap-2 text-[12px] text-[#7c6a74] font-medium mb-4">
             <button
               type="button"
               onClick={onGoHome}
-              className="hover:text-[#B4432C] transition-colors cursor-pointer"
+              className="hover:text-[#C93412] transition-colors cursor-pointer"
             >
               Beranda
             </button>
             <span>/</span>
-            <span className="text-[#2C211D] font-bold">{title}</span>
+            <span className="text-[#351E28] font-bold">{title}</span>
           </div>
 
           <div className="max-w-3xl space-y-3.5">
-            <div className="inline-flex items-center gap-2 bg-[#FCEAE5] text-[#B4432C] px-3.5 py-1.5 rounded-full text-[12px] font-bold border border-[#F5A896]/40 shadow-xs">
+            <div className="inline-flex items-center gap-2 bg-[#FFE6DF] text-[#C93412] px-3.5 py-1.5 rounded-full text-[12px] font-bold border border-[#FF9D85]/40 shadow-xs">
               <span className="material-symbols-outlined text-[16px]">{icon}</span>
               <span>{eyebrow}</span>
             </div>
 
-            <h1 className="font-['Newsreader'] text-3xl sm:text-5xl font-extrabold text-[#2C211D] tracking-tight leading-[1.15]">
+            <h1 className="font-['Newsreader'] text-3xl sm:text-5xl font-extrabold text-[#351E28] tracking-tight leading-[1.15]">
               {title}
             </h1>
 
-            <p className="text-[14px] sm:text-[16px] text-[#6B5A53] leading-relaxed font-['Manrope']">
+            <p className="text-[14px] sm:text-[16px] text-[#66525E] leading-relaxed font-['Manrope']">
               {description}
             </p>
 
-            <div className="inline-flex items-center gap-2 text-[11.5px] font-bold text-[#6B5A53] bg-white px-3 py-1.5 rounded-full border border-[#E8DDD2]">
+            <div className="inline-flex items-center gap-2 text-[11.5px] font-bold text-[#66525E] bg-white px-3 py-1.5 rounded-full border border-[#C3DFF3]">
               <span className="material-symbols-outlined text-[15px] text-[#1F7A54]">schedule</span>
               <span>Terakhir diperbarui: {updatedAt}</span>
             </div>
@@ -79,8 +79,8 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Table of Contents */}
           <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-28">
-            <div className="bg-white rounded-2xl border border-[#E8DDD2] p-5 shadow-xs">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#9B8A82] mb-3.5">
+            <div className="bg-white rounded-2xl border border-[#C3DFF3] p-5 shadow-xs">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#8E7B86] mb-3.5">
                 Daftar Isi
               </div>
               <ol className="space-y-1">
@@ -89,9 +89,9 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
                     <button
                       type="button"
                       onClick={() => scrollToSection(s.id)}
-                      className="w-full text-left flex items-start gap-2.5 px-2.5 py-2 rounded-xl text-[12.5px] text-[#6B5A53] hover:text-[#B4432C] hover:bg-[#FBF6EF] transition-colors cursor-pointer"
+                      className="w-full text-left flex items-start gap-2.5 px-2.5 py-2 rounded-xl text-[12.5px] text-[#66525E] hover:text-[#C93412] hover:bg-[#EEF8FF] transition-colors cursor-pointer"
                     >
-                      <span className="font-mono text-[11px] font-bold text-[#B4432C] shrink-0 mt-0.5">
+                      <span className="font-mono text-[11px] font-bold text-[#C93412] shrink-0 mt-0.5">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="leading-snug">{s.title}</span>
@@ -108,13 +108,13 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
               <article
                 key={s.id}
                 id={s.id}
-                className="bg-white rounded-2xl border border-[#E8DDD2] p-5 sm:p-7 shadow-xs scroll-mt-28"
+                className="bg-white rounded-2xl border border-[#C3DFF3] p-5 sm:p-7 shadow-xs scroll-mt-28"
               >
                 <div className="flex items-start gap-3.5 mb-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#FCEAE5] text-[#B4432C] flex items-center justify-center font-mono font-extrabold text-[13px] shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FFE6DF] text-[#C93412] flex items-center justify-center font-mono font-extrabold text-[13px] shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </div>
-                  <h2 className="font-['Newsreader'] text-xl sm:text-2xl font-bold text-[#2C211D] leading-snug pt-1">
+                  <h2 className="font-['Newsreader'] text-xl sm:text-2xl font-bold text-[#351E28] leading-snug pt-1">
                     {s.title}
                   </h2>
                 </div>
@@ -122,7 +122,7 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
                 {s.paragraphs?.map((p) => (
                   <p
                     key={p.slice(0, 40)}
-                    className="text-[13px] sm:text-[13.5px] text-[#6B5A53] leading-relaxed font-['Manrope'] mb-3"
+                    className="text-[13px] sm:text-[13.5px] text-[#66525E] leading-relaxed font-['Manrope'] mb-3"
                   >
                     {p}
                   </p>
@@ -135,7 +135,7 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
                         <span className="material-symbols-outlined text-[17px] text-[#1F7A54] shrink-0 mt-0.5">
                           check_circle
                         </span>
-                        <span className="text-[13px] sm:text-[13.5px] text-[#6B5A53] leading-relaxed font-['Manrope']">
+                        <span className="text-[13px] sm:text-[13.5px] text-[#66525E] leading-relaxed font-['Manrope']">
                           {b}
                         </span>
                       </li>
@@ -146,18 +146,18 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
             ))}
 
             {/* Contact strip */}
-            <div className="bg-[#FBF6EF] rounded-2xl border border-[#E8DDD2] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#EEF8FF] rounded-2xl border border-[#C3DFF3] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-[13.5px] font-bold text-[#2C211D]">
+                <div className="text-[13.5px] font-bold text-[#351E28]">
                   Ada pertanyaan tentang dokumen ini?
                 </div>
-                <p className="text-[12.5px] text-[#6B5A53] leading-relaxed">
-                  Hubungi Customer Care Hesolvian, kami siap membantu 24 jam.
+                <p className="text-[12.5px] text-[#66525E] leading-relaxed">
+                  Hubungi Customer Care Zayukodigistore, kami siap membantu 24 jam.
                 </p>
               </div>
               <a
-                href="mailto:cs@hesolvian.com"
-                className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#B4432C] hover:bg-[#8E3220] text-white px-5 py-2.5 rounded-xl font-bold text-[13px] transition-all active:scale-95 shadow-xs"
+                href="mailto:cs@zayukodigistore.com"
+                className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#C93412] hover:bg-[#A52A0C] text-white px-5 py-2.5 rounded-xl font-bold text-[13px] transition-all active:scale-95 shadow-xs"
               >
                 <span className="material-symbols-outlined text-[17px]">mail</span>
                 <span>Hubungi Kami</span>

@@ -1,7 +1,7 @@
 -- ============================================================
 -- 0001_admin_schema.sql
--- Skema panel admin Hesolvian PPOB Ledger
--- Project: Hesolvian (khwmdxprniextbuzmpxp)
+-- Skema panel admin Zayukodigistore
+-- Project: Zayukodigistore
 -- ============================================================
 --
 -- Catatan keamanan:

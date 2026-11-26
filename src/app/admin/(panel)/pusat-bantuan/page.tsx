@@ -8,7 +8,7 @@ import { listFaqs } from '@/lib/queries';
 import type { FaqRow } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Pusat Bantuan — Panel Admin Hesolvian',
+  title: 'Pusat Bantuan — Panel Admin Zayukodigistore',
   robots: { index: false, follow: false }
 };
 
@@ -46,12 +46,12 @@ export default async function HelpCenterPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-[#e7e5e4] bg-white shadow-[0_1px_2px_rgba(29,28,24,0.04)]">
+      <div className="rounded-2xl border border-[#dce8f0] bg-white shadow-[0_1px_2px_rgba(38,22,32,0.04)]">
         {rows.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <span className="material-symbols-outlined text-[38px] text-[#d6d3d1]">help</span>
-            <p className="mt-3 text-[14px] font-semibold text-[#1d1c18]">Belum ada FAQ</p>
-            <p className="mt-1 text-[12.5px] text-[#78716c]">
+            <span className="material-symbols-outlined text-[38px] text-[#cdd9e2]">help</span>
+            <p className="mt-3 text-[14px] font-semibold text-[#261620]">Belum ada FAQ</p>
+            <p className="mt-1 text-[12.5px] text-[#75686f]">
               Tambahkan pertanyaan pertama untuk pusat bantuan.
             </p>
             <div className="mt-5 flex justify-center">
@@ -62,7 +62,7 @@ export default async function HelpCenterPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[880px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0efed] text-[11px] font-bold uppercase tracking-wide text-[#a8a29e]">
+                <tr className="border-b border-[#e8f2fa] text-[11px] font-bold uppercase tracking-wide text-[#a39aa0]">
                   <th className="px-5 py-3 sm:px-6">Pertanyaan</th>
                   <th className="px-4 py-3">Kategori</th>
                   <th className="px-4 py-3">Status</th>
@@ -72,15 +72,15 @@ export default async function HelpCenterPage() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.id} className="border-b border-[#f7f6f4] last:border-0 hover:bg-[#fafaf9]">
+                  <tr key={row.id} className="border-b border-[#f0f7fd] last:border-0 hover:bg-[#f6fbff]">
                     <td className="px-5 py-3.5 sm:px-6">
-                      <p className="max-w-xl text-[13px] font-semibold text-[#1d1c18]">{row.question}</p>
-                      <p className="mt-0.5 max-w-xl truncate text-[11.5px] text-[#78716c]">
+                      <p className="max-w-xl text-[13px] font-semibold text-[#261620]">{row.question}</p>
+                      <p className="mt-0.5 max-w-xl truncate text-[11.5px] text-[#75686f]">
                         {row.answer || 'Tanpa jawaban'}
                       </p>
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="inline-flex rounded-full bg-[#f5f5f4] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-[#57534e]">
+                      <span className="inline-flex rounded-full bg-[#edf5fb] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-[#54474e]">
                         {CATEGORY_LABEL.get(row.category) ?? row.category}
                       </span>
                     </td>
@@ -93,14 +93,14 @@ export default async function HelpCenterPage() {
                         {row.is_published ? 'Tampil' : 'Disembunyikan'}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-[12.5px] text-[#57534e]">{row.sort_order}</td>
+                    <td className="px-4 py-3.5 text-[12.5px] text-[#54474e]">{row.sort_order}</td>
                     <td className="px-4 py-3.5 sm:px-6">
                       <div className="flex items-center justify-end gap-1">
                         <a
                           href={`/admin/pusat-bantuan/${row.id}`}
                           title={`Ubah ${row.question}`}
                           aria-label={`Ubah ${row.question}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#78716c] transition hover:bg-[#f5f5f4] hover:text-[#1d1c18]"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#75686f] transition hover:bg-[#edf5fb] hover:text-[#261620]"
                         >
                           <span className="material-symbols-outlined text-[18px]">edit</span>
                         </a>
@@ -114,11 +114,11 @@ export default async function HelpCenterPage() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#f0efed] px-5 py-3.5 sm:px-6">
-          <p className="text-[11.5px] text-[#a8a29e]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e8f2fa] px-5 py-3.5 sm:px-6">
+          <p className="text-[11.5px] text-[#a39aa0]">
             {formatNumber(rows.length)} FAQ • {formatNumber(published)} tampil
           </p>
-          <a href="/admin" className="text-[12px] font-bold text-[#9e3823] hover:underline">
+          <a href="/admin" className="text-[12px] font-bold text-[#4f2d3d] hover:underline">
             ← Kembali ke dasbor
           </a>
         </div>

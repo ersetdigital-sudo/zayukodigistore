@@ -247,9 +247,9 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         id: trxRef,
         status: 'processing',
         statusLabel: 'Diproses Provider',
-        badgeBg: 'bg-[#FCEAE5]',
-        badgeColor: 'text-[#B4432C]',
-        accentBg: 'bg-[#B4432C]',
+        badgeBg: 'bg-[#FFE6DF]',
+        badgeColor: 'text-[#C93412]',
+        accentBg: 'bg-[#C93412]',
         createdAt: dateStr,
         clearedAt: `Dikonfirmasi ${timeStr}`,
         durationText: 'Sedang Diproses',
@@ -271,7 +271,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         categoryCode: currentCategory.id.toUpperCase(),
         product: selectedItem?.l || currentCategory.name,
         custId: targetNumber,
-        custName: 'Pelanggan Hesolvian',
+        custName: 'Pelanggan Zayukodigistore',
         tarif: 'Reguler / Prabayar',
         refCode: `REF-${currentCategory.id.toUpperCase()}-${Math.floor(10000000 + Math.random() * 90000000)}`,
         priceBase: amountOf(),
@@ -283,7 +283,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             ? 'QRIS Dinamis 24 Jam'
             : activeMethod.id === 'transfer'
             ? 'Transfer Bank Manual'
-            : 'Tunai di Agen Hesolvian',
+            : 'Tunai di Agen Zayukodigistore',
         reconcileId: `#RC-${Math.floor(1000 + Math.random() * 9000)}-X`,
         billerName: 'Mitra Switching Nasional Host-to-Host'
       };
@@ -310,11 +310,11 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs font-['Plus_Jakarta_Sans',sans-serif]">
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#E8DDD2] flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#C3DFF3] flex flex-col max-h-[92vh]">
         {/* ======================================================== */}
         {/* MODAL HEADER: DEDICATED TO SELECTED CATEGORY ONLY */}
         {/* ======================================================== */}
-        <div className="px-5 sm:px-6 py-4 bg-[#FBF6EF] border-b border-[#E8DDD2] flex items-center justify-between sticky top-0 z-20 shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#EEF8FF] border-b border-[#C3DFF3] flex items-center justify-between sticky top-0 z-20 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div
               className="w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-xs"
@@ -325,7 +325,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               </span>
             </div>
             <div className="min-w-0">
-              <h3 className="text-[17px] sm:text-[18px] font-bold text-[#2C211D] leading-tight truncate">
+              <h3 className="text-[17px] sm:text-[18px] font-bold text-[#351E28] leading-tight truncate">
                 {step === 1
                   ? currentCategory.name
                   : step === 2
@@ -334,7 +334,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                   ? `Pembayaran ${activeMethod.label}`
                   : 'Status Transaksi'}
               </h3>
-              <p className="text-[11.5px] sm:text-[12px] text-[#6B5A53] truncate mt-0.5">
+              <p className="text-[11.5px] sm:text-[12px] text-[#66525E] truncate mt-0.5">
                 {step === 1
                   ? currentCategory.desc
                   : step === 2
@@ -344,7 +344,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     ? 'Scan kode QRIS melalui m-Banking atau E-Wallet'
                     : activeMethod.id === 'transfer'
                     ? 'Selesaikan transfer lalu konfirmasi pembayaran'
-                    : 'Bayar tunai di agen mitra Hesolvian'
+                    : 'Bayar tunai di agen mitra Zayukodigistore'
                   : 'Pembayaran diterima, transaksi sedang diproses'}
               </p>
             </div>
@@ -353,7 +353,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full hover:bg-[#F3EADF] flex items-center justify-center text-[#6B5A53] transition-colors cursor-pointer shrink-0 ml-2"
+            className="w-9 h-9 rounded-full hover:bg-[#DDF0FF] flex items-center justify-center text-[#66525E] transition-colors cursor-pointer shrink-0 ml-2"
             title="Tutup Modal"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
@@ -370,7 +370,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               {/* Field 1: Target Number Input */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[12.5px] sm:text-[13px] font-bold text-[#2C211D]">
+                  <label className="text-[12.5px] sm:text-[13px] font-bold text-[#351E28]">
                     {currentCategory.field.label}
                   </label>
                   {detectedOp && (
@@ -388,7 +388,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 </div>
 
                 <div className="relative flex items-center">
-                  <span className="material-symbols-outlined absolute left-3.5 text-[#9B8A82] text-[20px]">
+                  <span className="material-symbols-outlined absolute left-3.5 text-[#8E7B86] text-[20px]">
                     {currentCategory.id === 'pulsa' || currentCategory.id === 'data'
                       ? 'phone_iphone'
                       : currentCategory.id === 'pln'
@@ -405,16 +405,16 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                       setErrorTarget(false);
                     }}
                     placeholder={currentCategory.field.ph}
-                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-[#dec0ba] bg-[#FBF6EF] text-[14px] sm:text-[15px] font-mono font-bold text-[#2C211D] outline-hidden focus:border-[#B4432C] focus:bg-white focus:ring-2 focus:ring-[#B4432C]/20 transition-all placeholder:text-[#9B8A82] placeholder:font-normal"
+                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-[#b7d3e6] bg-[#EEF8FF] text-[14px] sm:text-[15px] font-mono font-bold text-[#351E28] outline-hidden focus:border-[#C93412] focus:bg-white focus:ring-2 focus:ring-[#C93412]/20 transition-all placeholder:text-[#8E7B86] placeholder:font-normal"
                   />
                 </div>
 
-                <div className="text-[11px] text-[#8a716c]">
+                <div className="text-[11px] text-[#7c6a74]">
                   {currentCategory.field.hint}
                 </div>
 
                 {errorTarget && (
-                  <div className="text-[12px] font-bold text-[#B4432C] flex items-center gap-1">
+                  <div className="text-[12px] font-bold text-[#C93412] flex items-center gap-1">
                     <span className="material-symbols-outlined text-[16px]">error</span>
                     <span>Nomor tujuan wajib diisi minimal 6 digit angka.</span>
                   </div>
@@ -423,7 +423,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
               {/* Internal Category Sub-group Tabs (only if category has internal groups like Prabayar vs Pascabayar) */}
               {currentCategory.groups.length > 1 && (
-                <div className="flex gap-2 border-b border-[#F3EADF] pb-2 overflow-x-auto scrollbar-none">
+                <div className="flex gap-2 border-b border-[#DDF0FF] pb-2 overflow-x-auto scrollbar-none">
                   {currentCategory.groups.map((gr, idx) => (
                     <button
                       key={gr.name}
@@ -434,8 +434,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                       }}
                       className={`text-[12px] font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                         groupIdx === idx
-                          ? 'bg-[#B4432C] text-white shadow-xs'
-                          : 'bg-[#FBF6EF] text-[#6B5A53] hover:bg-[#F3EADF]'
+                          ? 'bg-[#C93412] text-white shadow-xs'
+                          : 'bg-[#EEF8FF] text-[#66525E] hover:bg-[#DDF0FF]'
                       }`}
                     >
                       {gr.name}
@@ -446,7 +446,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
               {/* Field 2: Nominal Products Selection Grid */}
               <div className="space-y-2.5">
-                <div className="text-[13px] sm:text-[14px] font-bold text-[#2C211D]">
+                <div className="text-[13px] sm:text-[14px] font-bold text-[#351E28]">
                   {nominalSectionTitle}
                 </div>
 
@@ -463,27 +463,27 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                         }}
                         className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer relative flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-white border-[#B4432C] ring-2 ring-[#B4432C]/40 shadow-sm'
-                            : 'bg-[#FBF6EF] border-[#E8DDD2] hover:bg-white hover:border-[#dec0ba]'
+                            ? 'bg-white border-[#C93412] ring-2 ring-[#C93412]/40 shadow-sm'
+                            : 'bg-[#EEF8FF] border-[#C3DFF3] hover:bg-white hover:border-[#b7d3e6]'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="text-[13.5px] font-bold text-[#2C211D] leading-snug">
+                            <div className="text-[13.5px] font-bold text-[#351E28] leading-snug">
                               {it.l}
                             </div>
-                            <div className="text-[11px] text-[#6B5A53] mt-0.5 leading-normal">
+                            <div className="text-[11px] text-[#66525E] mt-0.5 leading-normal">
                               {it.d}
                             </div>
                           </div>
                           {isSelected && (
-                            <div className="w-5 h-5 rounded-full bg-[#B4432C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                            <div className="w-5 h-5 rounded-full bg-[#C93412] text-white flex items-center justify-center shrink-0 shadow-xs">
                               <span className="material-symbols-outlined text-[14px]">check</span>
                             </div>
                           )}
                         </div>
 
-                        <div className="text-[13.5px] font-extrabold text-[#B4432C] mt-2.5 pt-2 border-t border-[#E8DDD2]/60">
+                        <div className="text-[13.5px] font-extrabold text-[#C93412] mt-2.5 pt-2 border-t border-[#C3DFF3]/60">
                           {it.variable ? 'Sesuai Tagihan' : formatRupiah(it.p)}
                         </div>
                       </button>
@@ -492,7 +492,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 </div>
 
                 {errorItem && (
-                  <div className="text-[12px] font-bold text-[#B4432C] flex items-center gap-1 pt-1">
+                  <div className="text-[12px] font-bold text-[#C93412] flex items-center gap-1 pt-1">
                     <span className="material-symbols-outlined text-[16px]">error</span>
                     <span>Silakan pilih salah satu nominal terlebih dahulu.</span>
                   </div>
@@ -501,8 +501,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
               {/* Variable amount input for tagihan bulanan */}
               {selectedItem?.variable && (
-                <div className="space-y-1.5 p-3.5 bg-[#FBF6EF] rounded-2xl border border-[#dec0ba]">
-                  <label className="text-[12px] font-bold text-[#2C211D]">
+                <div className="space-y-1.5 p-3.5 bg-[#EEF8FF] rounded-2xl border border-[#b7d3e6]">
+                  <label className="text-[12px] font-bold text-[#351E28]">
                     Nominal Tagihan (Rp)
                   </label>
                   <input
@@ -512,9 +512,9 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     placeholder="Contoh: 150000"
                     value={variableAmount || ''}
                     onChange={(e) => setVariableAmount(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 bg-white rounded-xl border border-[#dec0ba] text-[14px] font-mono font-bold text-[#2C211D] outline-hidden focus:ring-2 focus:ring-[#B4432C]/20"
+                    className="w-full px-3.5 py-2.5 bg-white rounded-xl border border-[#b7d3e6] text-[14px] font-mono font-bold text-[#351E28] outline-hidden focus:ring-2 focus:ring-[#C93412]/20"
                   />
-                  <div className="text-[10.5px] text-[#8a716c]">
+                  <div className="text-[10.5px] text-[#7c6a74]">
                     Minimal pembayaran Rp10.000
                   </div>
                 </div>
@@ -525,40 +525,40 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
           {/* STEP 2: SUMMARY */}
           {step === 2 && (
             <div className="space-y-4">
-              <div className="bg-[#FBF6EF] rounded-2xl p-4 sm:p-5 border border-[#E8DDD2] space-y-3 text-[13.5px]">
-                <div className="flex justify-between items-center text-[#6B5A53]">
+              <div className="bg-[#EEF8FF] rounded-2xl p-4 sm:p-5 border border-[#C3DFF3] space-y-3 text-[13.5px]">
+                <div className="flex justify-between items-center text-[#66525E]">
                   <span>Kategori Layanan</span>
-                  <span className="font-bold text-[#2C211D]">{currentCategory.name}</span>
+                  <span className="font-bold text-[#351E28]">{currentCategory.name}</span>
                 </div>
-                <div className="flex justify-between items-center text-[#6B5A53]">
+                <div className="flex justify-between items-center text-[#66525E]">
                   <span>Produk / Nominal</span>
-                  <span className="font-bold text-[#2C211D]">{selectedItem?.l}</span>
+                  <span className="font-bold text-[#351E28]">{selectedItem?.l}</span>
                 </div>
-                <div className="flex justify-between items-center text-[#6B5A53]">
+                <div className="flex justify-between items-center text-[#66525E]">
                   <span>{currentCategory.field.label}</span>
-                  <span className="font-mono font-bold text-[#2C211D]">{targetNumber}</span>
+                  <span className="font-mono font-bold text-[#351E28]">{targetNumber}</span>
                 </div>
-                <div className="flex justify-between items-center text-[#6B5A53]">
+                <div className="flex justify-between items-center text-[#66525E]">
                   <span>Kode Transaksi</span>
-                  <span className="font-mono font-semibold text-[#8E3220]">{trxRef}</span>
+                  <span className="font-mono font-semibold text-[#A52A0C]">{trxRef}</span>
                 </div>
 
-                <div className="border-t border-dashed border-[#E8DDD2] my-2" />
+                <div className="border-t border-dashed border-[#C3DFF3] my-2" />
 
-                <div className="flex justify-between items-center text-[#6B5A53]">
+                <div className="flex justify-between items-center text-[#66525E]">
                   <span>Harga Pokok</span>
-                  <span className="font-semibold text-[#2C211D]">{formatRupiah(amountOf())}</span>
+                  <span className="font-semibold text-[#351E28]">{formatRupiah(amountOf())}</span>
                 </div>
-                <div className="flex justify-between items-center text-[#6B5A53]">
+                <div className="flex justify-between items-center text-[#66525E]">
                   <span>Biaya Layanan &amp; Admin</span>
-                  <span className="font-semibold text-[#2C211D]">
+                  <span className="font-semibold text-[#351E28]">
                     {currentCategory.admin ? formatRupiah(currentCategory.admin) : 'Gratis'}
                   </span>
                 </div>
 
-                <div className="border-t border-[#E8DDD2] pt-2 flex justify-between items-baseline">
-                  <span className="font-bold text-[#2C211D] text-[15px]">Total Bayar</span>
-                  <span className="font-extrabold text-2xl text-[#B4432C]">
+                <div className="border-t border-[#C3DFF3] pt-2 flex justify-between items-baseline">
+                  <span className="font-bold text-[#351E28] text-[15px]">Total Bayar</span>
+                  <span className="font-extrabold text-2xl text-[#C93412]">
                     {formatRupiah(totalOf())}
                   </span>
                 </div>
@@ -566,7 +566,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
               {payMethods.length > 1 && (
                 <div className="space-y-2.5">
-                  <div className="text-[13px] sm:text-[14px] font-bold text-[#2C211D]">
+                  <div className="text-[13px] sm:text-[14px] font-bold text-[#351E28]">
                     Metode Pembayaran
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -579,18 +579,18 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                           onClick={() => setPayMethod(m.id)}
                           className={`text-left p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-2.5 ${
                             isSelected
-                              ? 'bg-white border-[#B4432C] ring-2 ring-[#B4432C]/40 shadow-sm'
-                              : 'bg-[#FBF6EF] border-[#E8DDD2] hover:bg-white hover:border-[#dec0ba]'
+                              ? 'bg-white border-[#C93412] ring-2 ring-[#C93412]/40 shadow-sm'
+                              : 'bg-[#EEF8FF] border-[#C3DFF3] hover:bg-white hover:border-[#b7d3e6]'
                           }`}
                         >
                           <span
                             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-[#B4432C] text-white' : 'bg-[#F3EADF] text-[#6B5A53]'
+                              isSelected ? 'bg-[#C93412] text-white' : 'bg-[#DDF0FF] text-[#66525E]'
                             }`}
                           >
                             <span className="material-symbols-outlined text-[18px]">{m.icon}</span>
                           </span>
-                          <span className="text-[12.5px] font-bold text-[#2C211D]">{m.label}</span>
+                          <span className="text-[12.5px] font-bold text-[#351E28]">{m.label}</span>
                         </button>
                       );
                     })}
@@ -598,7 +598,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 </div>
               )}
 
-              <div className="text-[11.5px] text-[#6B5A53] text-center">
+              <div className="text-[11.5px] text-[#66525E] text-center">
                 Periksa kembali data nomor tujuan Anda. Pembayaran diverifikasi otomatis oleh sistem.
               </div>
 
@@ -606,14 +606,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-4 py-3 bg-[#F3EADF] hover:bg-[#E8DDD2] text-[#2C211D] rounded-xl font-bold text-[13px] transition-colors cursor-pointer min-h-[44px]"
+                  className="px-4 py-3 bg-[#DDF0FF] hover:bg-[#C3DFF3] text-[#351E28] rounded-xl font-bold text-[13px] transition-colors cursor-pointer min-h-[44px]"
                 >
                   Ubah
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="flex-1 bg-[#B4432C] hover:bg-[#8E3220] text-white py-3 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[44px]"
+                  className="flex-1 bg-[#C93412] hover:bg-[#A52A0C] text-white py-3 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[44px]"
                 >
                   <span>Bayar dengan {activeMethod.label}</span>
                   <span className="material-symbols-outlined text-[18px]">{activeMethod.icon}</span>
@@ -628,7 +628,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               {/* Pemilih metode pembayaran — pelanggan boleh ganti metode di sini. */}
               {payMethods.length > 1 && (
                 <div className="space-y-2">
-                  <div className="text-[12px] font-bold text-[#6B5A53] text-left">
+                  <div className="text-[12px] font-bold text-[#66525E] text-left">
                     Pilih Metode Pembayaran
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -641,18 +641,18 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                           onClick={() => setPayMethod(m.id)}
                           className={`text-left p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-2.5 ${
                             isSelected
-                              ? 'bg-white border-[#B4432C] ring-2 ring-[#B4432C]/40 shadow-sm'
-                              : 'bg-[#FBF6EF] border-[#E8DDD2] hover:bg-white hover:border-[#dec0ba]'
+                              ? 'bg-white border-[#C93412] ring-2 ring-[#C93412]/40 shadow-sm'
+                              : 'bg-[#EEF8FF] border-[#C3DFF3] hover:bg-white hover:border-[#b7d3e6]'
                           }`}
                         >
                           <span
                             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-[#B4432C] text-white' : 'bg-[#F3EADF] text-[#6B5A53]'
+                              isSelected ? 'bg-[#C93412] text-white' : 'bg-[#DDF0FF] text-[#66525E]'
                             }`}
                           >
                             <span className="material-symbols-outlined text-[18px]">{m.icon}</span>
                           </span>
-                          <span className="text-[12.5px] font-bold text-[#2C211D]">{m.label}</span>
+                          <span className="text-[12.5px] font-bold text-[#351E28]">{m.label}</span>
                         </button>
                       );
                     })}
@@ -661,31 +661,31 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               )}
 
               <div className="space-y-2">
-                <div className="text-[13px] text-[#6B5A53]">
+                <div className="text-[13px] text-[#66525E]">
                   {activeMethod.id === 'qris'
                     ? 'Pindai kode QRIS menggunakan m-Banking atau E-Wallet:'
                     : activeMethod.id === 'transfer'
                     ? 'Transfer tepat nominal ke rekening tujuan berikut:'
-                    : 'Bayar tunai di agen mitra Hesolvian terdekat:'}
+                    : 'Bayar tunai di agen mitra Zayukodigistore terdekat:'}
                 </div>
-                <div className="text-3xl font-extrabold text-[#B4432C] tracking-tight">
+                <div className="text-3xl font-extrabold text-[#C93412] tracking-tight">
                   {formatRupiah(totalOf())}
                 </div>
 
                 {/* No. Pesanan ditampilkan jelas untuk semua metode. */}
-                <div className="inline-flex items-center gap-2 bg-[#FBF6EF] border border-[#E8DDD2] rounded-xl px-3.5 py-2">
-                  <span className="material-symbols-outlined text-[16px] text-[#B4432C]">
+                <div className="inline-flex items-center gap-2 bg-[#EEF8FF] border border-[#C3DFF3] rounded-xl px-3.5 py-2">
+                  <span className="material-symbols-outlined text-[16px] text-[#C93412]">
                     receipt_long
                   </span>
-                  <span className="text-[12px] text-[#6B5A53]">No. Pesanan</span>
-                  <span className="font-mono text-[12.5px] font-bold text-[#2C211D]">{trxRef}</span>
+                  <span className="text-[12px] text-[#66525E]">No. Pesanan</span>
+                  <span className="font-mono text-[12.5px] font-bold text-[#351E28]">{trxRef}</span>
                 </div>
               </div>
 
               {activeMethod.id === 'qris' && (
                 <>
               {/* QR Box */}
-              <div className="w-[200px] h-[200px] sm:w-[220px] sm:h-[220px] mx-auto bg-white rounded-2xl border-2 border-[#E8DDD2] p-3 shadow-md flex flex-col items-center justify-center relative">
+              <div className="w-[200px] h-[200px] sm:w-[220px] sm:h-[220px] mx-auto bg-white rounded-2xl border-2 border-[#C3DFF3] p-3 shadow-md flex flex-col items-center justify-center relative">
                 {payments?.qris.imageUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
@@ -695,18 +695,18 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     className="h-full w-full rounded-lg bg-white object-contain"
                   />
                 ) : (
-                <svg viewBox="0 0 160 160" className="w-full h-full" fill="#2C211D">
-                  <rect x="10" y="10" width="40" height="40" rx="3" fill="#2C211D" />
+                <svg viewBox="0 0 160 160" className="w-full h-full" fill="#351E28">
+                  <rect x="10" y="10" width="40" height="40" rx="3" fill="#351E28" />
                   <rect x="16" y="16" width="28" height="28" rx="2" fill="white" />
-                  <rect x="22" y="22" width="16" height="16" rx="1" fill="#2C211D" />
+                  <rect x="22" y="22" width="16" height="16" rx="1" fill="#351E28" />
 
-                  <rect x="110" y="10" width="40" height="40" rx="3" fill="#2C211D" />
+                  <rect x="110" y="10" width="40" height="40" rx="3" fill="#351E28" />
                   <rect x="116" y="16" width="28" height="28" rx="2" fill="white" />
-                  <rect x="122" y="22" width="16" height="16" rx="1" fill="#2C211D" />
+                  <rect x="122" y="22" width="16" height="16" rx="1" fill="#351E28" />
 
-                  <rect x="10" y="110" width="40" height="40" rx="3" fill="#2C211D" />
+                  <rect x="10" y="110" width="40" height="40" rx="3" fill="#351E28" />
                   <rect x="16" y="116" width="28" height="28" rx="2" fill="white" />
-                  <rect x="22" y="122" width="16" height="16" rx="1" fill="#2C211D" />
+                  <rect x="22" y="122" width="16" height="16" rx="1" fill="#351E28" />
 
                   <rect x="56" y="22" width="6" height="6" />
                   <rect x="68" y="22" width="6" height="6" />
@@ -727,7 +727,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                   <rect x="74" y="110" width="18" height="6" />
                   <rect x="98" y="116" width="12" height="12" />
 
-                  <rect x="68" y="70" width="24" height="20" rx="3" fill="#B4432C" />
+                  <rect x="68" y="70" width="24" height="20" rx="3" fill="#C93412" />
                   <text x="80" y="84" fill="white" fontSize="9" fontWeight="bold" textAnchor="middle">
                     GPN
                   </text>
@@ -747,7 +747,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                   (logo) => (
                     <span
                       key={logo}
-                      className="text-[10px] font-bold text-[#6B5A53] bg-[#FBF6EF] px-2 py-1 rounded"
+                      className="text-[10px] font-bold text-[#66525E] bg-[#EEF8FF] px-2 py-1 rounded"
                     >
                       {logo}
                     </span>
@@ -762,16 +762,16 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                   {payments.transfer.accounts.map((acc) => (
                     <div
                       key={acc.id}
-                      className="bg-[#FBF6EF] border border-[#E8DDD2] rounded-2xl p-4 flex items-start justify-between gap-3"
+                      className="bg-[#EEF8FF] border border-[#C3DFF3] rounded-2xl p-4 flex items-start justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <div className="text-[11.5px] font-bold text-[#B4432C] uppercase tracking-wide">
+                        <div className="text-[11.5px] font-bold text-[#C93412] uppercase tracking-wide">
                           {acc.bank}
                         </div>
-                        <div className="text-[16px] font-mono font-extrabold text-[#2C211D] break-all">
+                        <div className="text-[16px] font-mono font-extrabold text-[#351E28] break-all">
                           {acc.accountNumber}
                         </div>
-                        <div className="text-[12px] text-[#6B5A53]">a.n. {acc.accountName}</div>
+                        <div className="text-[12px] text-[#66525E]">a.n. {acc.accountName}</div>
                       </div>
                       <button
                         type="button"
@@ -779,16 +779,16 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                           navigator.clipboard.writeText(acc.accountNumber);
                           showToast(`Nomor rekening ${acc.bank} disalin!`);
                         }}
-                        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-[#dec0ba] rounded-xl text-[12px] font-bold text-[#2C211D] hover:bg-[#F3EADF] cursor-pointer"
+                        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-[#b7d3e6] rounded-xl text-[12px] font-bold text-[#351E28] hover:bg-[#DDF0FF] cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[16px] text-[#B4432C]">
+                        <span className="material-symbols-outlined text-[16px] text-[#C93412]">
                           content_copy
                         </span>
                         <span>Salin</span>
                       </button>
                     </div>
                   ))}
-                  <div className="text-[11.5px] text-[#6B5A53] text-center">
+                  <div className="text-[11.5px] text-[#66525E] text-center">
                     Setelah transfer, tekan &quot;Saya Sudah Bayar&quot; — admin akan memverifikasi mutasi masuk.
                   </div>
                 </div>
@@ -796,21 +796,21 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
               {activeMethod.id === 'tunai' && (
                 <div className="space-y-3 text-left">
-                  <div className="bg-[#FBF6EF] border border-[#E8DDD2] rounded-2xl p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#2C211D]">
-                      <span className="material-symbols-outlined text-[18px] text-[#B4432C]">
+                  <div className="bg-[#EEF8FF] border border-[#C3DFF3] rounded-2xl p-4 space-y-2.5">
+                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#351E28]">
+                      <span className="material-symbols-outlined text-[18px] text-[#C93412]">
                         storefront
                       </span>
                       <span>Pembayaran di agen mitra</span>
                     </div>
-                    <p className="text-[12.5px] text-[#6B5A53] leading-relaxed">
+                    <p className="text-[12.5px] text-[#66525E] leading-relaxed">
                       {payments?.tunai.note?.trim()
                         ? payments.tunai.note
-                        : 'Bayar tunai di agen Hesolvian terdekat dengan menyebut kode transaksi di bawah.'}
+                        : 'Bayar tunai di agen Zayukodigistore terdekat dengan menyebut kode transaksi di bawah.'}
                     </p>
-                    <div className="flex items-center justify-between gap-2 bg-white border border-[#dec0ba]/60 rounded-xl px-3 py-2">
-                      <span className="text-[12px] text-[#6B5A53]">Kode Transaksi</span>
-                      <span className="font-mono font-bold text-[#2C211D]">{trxRef}</span>
+                    <div className="flex items-center justify-between gap-2 bg-white border border-[#b7d3e6]/60 rounded-xl px-3 py-2">
+                      <span className="text-[12px] text-[#66525E]">Kode Transaksi</span>
+                      <span className="font-mono font-bold text-[#351E28]">{trxRef}</span>
                     </div>
                   </div>
                 </div>
@@ -820,7 +820,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-4 py-3 bg-[#F3EADF] hover:bg-[#E8DDD2] text-[#2C211D] rounded-xl font-bold text-[13px] transition-colors cursor-pointer min-h-[44px]"
+                  className="px-4 py-3 bg-[#DDF0FF] hover:bg-[#C3DFF3] text-[#351E28] rounded-xl font-bold text-[13px] transition-colors cursor-pointer min-h-[44px]"
                 >
                   Kembali
                 </button>
@@ -849,44 +849,44 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
           {/* STEP 4: SUCCESS RECEIPT */}
           {step === 4 && (
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#FCEAE5] text-[#B4432C] mx-auto flex items-center justify-center shadow-xs">
+              <div className="w-16 h-16 rounded-full bg-[#FFE6DF] text-[#C93412] mx-auto flex items-center justify-center shadow-xs">
                 <span className="material-symbols-outlined text-[36px] animate-spin">
                   progress_activity
                 </span>
               </div>
 
               <div>
-                <h4 className="text-2xl font-extrabold text-[#2C211D] tracking-tight">
+                <h4 className="text-2xl font-extrabold text-[#351E28] tracking-tight">
                   Pembayaran Diterima!
                 </h4>
-                <p className="text-[13px] text-[#6B5A53] mt-1 max-w-sm mx-auto">
+                <p className="text-[13px] text-[#66525E] mt-1 max-w-sm mx-auto">
                   Pesanan Anda sedang diproses oleh server provider. Status akan diperbarui otomatis —
                   cek halaman Cek Transaksi untuk melihat hasil akhirnya.
                 </p>
               </div>
 
               {/* Receipt paper */}
-              <div className="bg-[#FBF6EF] border border-dashed border-[#E8DDD2] rounded-2xl p-4 sm:p-5 text-left space-y-2 text-[13px]">
+              <div className="bg-[#EEF8FF] border border-dashed border-[#C3DFF3] rounded-2xl p-4 sm:p-5 text-left space-y-2 text-[13px]">
                 <div className="flex justify-between">
-                  <span className="text-[#6B5A53]">Kode Transaksi:</span>
-                  <span className="font-mono font-bold text-[#2C211D]">{trxRef}</span>
+                  <span className="text-[#66525E]">Kode Transaksi:</span>
+                  <span className="font-mono font-bold text-[#351E28]">{trxRef}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B5A53]">Kategori:</span>
-                  <span className="font-semibold text-[#2C211D]">{currentCategory.name}</span>
+                  <span className="text-[#66525E]">Kategori:</span>
+                  <span className="font-semibold text-[#351E28]">{currentCategory.name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B5A53]">Produk:</span>
-                  <span className="font-semibold text-[#2C211D]">{selectedItem?.l}</span>
+                  <span className="text-[#66525E]">Produk:</span>
+                  <span className="font-semibold text-[#351E28]">{selectedItem?.l}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B5A53]">{currentCategory.field.label}:</span>
-                  <span className="font-mono font-bold text-[#2C211D]">{targetNumber}</span>
+                  <span className="text-[#66525E]">{currentCategory.field.label}:</span>
+                  <span className="font-mono font-bold text-[#351E28]">{targetNumber}</span>
                 </div>
-                <div className="border-t border-dashed border-[#E8DDD2] my-1" />
+                <div className="border-t border-dashed border-[#C3DFF3] my-1" />
                 <div className="flex justify-between font-bold text-[14px]">
                   <span>Total Pembayaran:</span>
-                  <span className="text-[#B4432C]">{formatRupiah(totalOf())}</span>
+                  <span className="text-[#C93412]">{formatRupiah(totalOf())}</span>
                 </div>
               </div>
 
@@ -898,7 +898,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     onClose();
                     onGoToTracker(trxRef);
                   }}
-                  className="flex-1 bg-[#B4432C] hover:bg-[#8E3220] text-white py-3 px-4 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 shadow-xs cursor-pointer min-h-[44px]"
+                  className="flex-1 bg-[#C93412] hover:bg-[#A52A0C] text-white py-3 px-4 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 shadow-xs cursor-pointer min-h-[44px]"
                 >
                   <span className="material-symbols-outlined text-[18px]">search_check</span>
                   <span>Lacak Status Transaksi</span>
@@ -910,7 +910,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     setStep(1);
                     setSelectedItem(null);
                   }}
-                  className="px-4 py-3 bg-[#F3EADF] hover:bg-[#E8DDD2] text-[#2C211D] rounded-xl font-bold text-[13px] transition-colors cursor-pointer min-h-[44px]"
+                  className="px-4 py-3 bg-[#DDF0FF] hover:bg-[#C3DFF3] text-[#351E28] rounded-xl font-bold text-[13px] transition-colors cursor-pointer min-h-[44px]"
                 >
                   Transaksi Lagi
                 </button>
@@ -923,11 +923,11 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         {/* STICKY BOTTOM ACTION BAR (STEP 1) - EASY REACH ON MOBILE */}
         {/* ======================================================== */}
         {step === 1 && (
-          <div className="p-4 sm:p-5 bg-white border-t border-[#E8DDD2] sticky bottom-0 z-20 shrink-0 shadow-[0_-4px_16px_rgba(44,33,29,0.05)]">
+          <div className="p-4 sm:p-5 bg-white border-t border-[#C3DFF3] sticky bottom-0 z-20 shrink-0 shadow-[0_-4px_16px_rgba(53,30,40,0.05)]">
             <button
               type="button"
               onClick={handleNextToSummary}
-              className="w-full bg-[#B4432C] hover:bg-[#8E3220] text-white py-3.5 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[48px]"
+              className="w-full bg-[#C93412] hover:bg-[#A52A0C] text-white py-3.5 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[48px]"
             >
               <span>Lanjut ke Ringkasan</span>
               <span className="material-symbols-outlined text-[18px]">arrow_forward</span>

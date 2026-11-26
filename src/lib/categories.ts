@@ -12,7 +12,7 @@ export interface CategoryMeta {
 }
 
 export const CATEGORY_META: Record<string, CategoryMeta> = {
-  pulsa: { name: 'Pulsa', short: 'Pulsa', icon: 'smartphone', color: '#E2694A', bg: '#FFEAE4' },
+  pulsa: { name: 'Pulsa', short: 'Pulsa', icon: 'smartphone', color: '#FF5C34', bg: '#FFE8E1' },
   data: { name: 'Paket Data', short: 'Data', icon: 'signal_cellular_alt', color: '#0891B2', bg: '#E3F4FC' },
   pln: { name: 'PLN', short: 'PLN', icon: 'bolt', color: '#F59E0B', bg: '#FFF8E1' },
   pdam: { name: 'PDAM', short: 'PDAM', icon: 'water_drop', color: '#0097A7', bg: '#E0F7FA' },
@@ -27,8 +27,8 @@ export const FALLBACK_CATEGORY: CategoryMeta = {
   name: 'Lainnya',
   short: 'Lainnya',
   icon: 'category',
-  color: '#78716c',
-  bg: '#f5f5f4'
+  color: '#75686f',
+  bg: '#edf5fb'
 };
 
 export function categoryMeta(id: string): CategoryMeta {

@@ -65,7 +65,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = ADMIN_NAV.flatMap((group) => grou
 
 /** Identitas operator yang tampil di footer sidebar. Ganti sesuai kebutuhan. */
 export const ADMIN_USER = {
-  name: 'Admin Hesolvian',
+  name: 'Admin Zayukodigistore',
   role: 'Super Admin'
 };
 

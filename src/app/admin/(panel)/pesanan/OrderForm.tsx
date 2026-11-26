@@ -69,7 +69,7 @@ export default function OrderForm({
             {row.token_label || 'Token / Serial Number'}
           </p>
           <p className="mt-1 font-mono text-[15px] font-bold tracking-wider text-[#166534]">{row.token_code}</p>
-          {row.token_sub && <p className="mt-1 text-[12px] text-[#57534e]">{row.token_sub}</p>}
+          {row.token_sub && <p className="mt-1 text-[12px] text-[#54474e]">{row.token_sub}</p>}
         </div>
       )}
 
@@ -163,17 +163,17 @@ export default function OrderForm({
         </Field>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#f0d9d2] bg-[#fdf3f0] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#ffd5c8] bg-[#fff3ef] px-4 py-3">
         <div>
-          <p className="text-[12px] font-semibold text-[#9e3823]">Total pesanan setelah diubah</p>
-          <p className="mt-1 text-[11.5px] text-[#8a716c]">
+          <p className="text-[12px] font-semibold text-[#4f2d3d]">Total pesanan setelah diubah</p>
+          <p className="mt-1 text-[11.5px] text-[#7c6a74]">
             ({formatNumber(unitPrice)} × {qty}) + {formatNumber(adminFee)} − {formatNumber(discount)}
           </p>
         </div>
-        <p className="text-[20px] font-bold leading-none tracking-[-0.02em] text-[#7e210e]">{formatRupiah(total)}</p>
+        <p className="text-[20px] font-bold leading-none tracking-[-0.02em] text-[#351e28]">{formatRupiah(total)}</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-[#f0efed] pt-5">
+      <div className="flex flex-wrap items-center gap-2 border-t border-[#e8f2fa] pt-5">
         <button type="submit" disabled={isPending} className={buttonClass('primary')}>
           {isPending ? (
             <>

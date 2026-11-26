@@ -41,15 +41,15 @@ export default function BankAccountsEditor({ initialAccounts }: { initialAccount
       <input type="hidden" name="banks_json" value={JSON.stringify(accounts)} />
 
       {accounts.length === 0 && (
-        <p className="rounded-lg border border-dashed border-[#e7e5e4] bg-[#fafaf9] px-4 py-6 text-center text-[12.5px] text-[#78716c]">
+        <p className="rounded-lg border border-dashed border-[#dce8f0] bg-[#f6fbff] px-4 py-6 text-center text-[12.5px] text-[#75686f]">
           Belum ada rekening. Klik &ldquo;Tambah rekening&rdquo; untuk menambahkan tujuan transfer.
         </p>
       )}
 
       {accounts.map((account, index) => (
-        <div key={account.id} className="rounded-xl border border-[#f0efed] p-4">
+        <div key={account.id} className="rounded-xl border border-[#e8f2fa] p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="text-[11.5px] font-bold uppercase tracking-wide text-[#a8a29e]">
+            <span className="text-[11.5px] font-bold uppercase tracking-wide text-[#a39aa0]">
               Rekening {index + 1}
             </span>
             <button
@@ -86,7 +86,7 @@ export default function BankAccountsEditor({ initialAccounts }: { initialAccount
                 id={`bank-holder-${account.id}`}
                 value={account.accountName}
                 onChange={(event) => patchAccount(account.id, { accountName: event.target.value })}
-                placeholder="PT Hesolvian Nusantara"
+                placeholder="Zayukodigistore"
               />
             </Field>
           </div>

@@ -1,3 +1,4 @@
+import { WA_DISPLAY } from '@/lib/site';
 import { TransactionRecord, formatRupiah } from '../types/ppob';
 
 export function downloadReceiptImage(data: TransactionRecord) {
@@ -20,18 +21,18 @@ export function downloadReceiptImage(data: TransactionRecord) {
   ctx.fillRect(0, 0, width, height);
 
   // Decorative border
-  ctx.strokeStyle = '#B4432C';
+  ctx.strokeStyle = '#C93412';
   ctx.lineWidth = 6;
   ctx.strokeRect(10, 10, width - 20, height - 20);
 
   // Header band
-  ctx.fillStyle = '#B4432C';
+  ctx.fillStyle = '#C93412';
   ctx.fillRect(16, 16, width - 32, 64);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 20px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('PT HESOLVIAN PEMBAYARAN NUSANTARA', width / 2, 44);
+  ctx.fillText('ZAYUKODIGISTORE', width / 2, 44);
 
   ctx.font = '600 11px sans-serif';
   ctx.letterSpacing = '1px';
@@ -39,7 +40,7 @@ export function downloadReceiptImage(data: TransactionRecord) {
 
   // Receipt title
   let y = 110;
-  ctx.fillStyle = '#2C211D';
+  ctx.fillStyle = '#351E28';
   ctx.font = 'bold 17px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('STRUK BUKTI TRANSAKSI PEMBAYARAN SAH', width / 2, y);
@@ -60,7 +61,7 @@ export function downloadReceiptImage(data: TransactionRecord) {
 
   ctx.textAlign = 'left';
   ctx.font = '13px monospace';
-  ctx.fillStyle = '#6B5A53';
+  ctx.fillStyle = '#66525E';
 
   const rows1 = [
     ['No. Transaksi', data.id],
@@ -76,12 +77,12 @@ export function downloadReceiptImage(data: TransactionRecord) {
 
   rows1.forEach(([k, v]) => {
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#6B5A53';
+    ctx.fillStyle = '#66525E';
     ctx.font = '12px sans-serif';
     ctx.fillText(k, leftX, y);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#2C211D';
+    ctx.fillStyle = '#351E28';
     ctx.font = 'bold 12px sans-serif';
     ctx.fillText(String(v), rightX, y);
     y += 22;
@@ -90,8 +91,8 @@ export function downloadReceiptImage(data: TransactionRecord) {
   // Token Box (if applicable)
   if (data.tokenCode) {
     y += 10;
-    ctx.fillStyle = '#FBF6EF';
-    ctx.strokeStyle = '#E8DDD2';
+    ctx.fillStyle = '#EEF8FF';
+    ctx.strokeStyle = '#C3DFF3';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(36, y, width - 72, 70, 10);
@@ -99,16 +100,16 @@ export function downloadReceiptImage(data: TransactionRecord) {
     ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#B4432C';
+    ctx.fillStyle = '#C93412';
     ctx.font = 'bold 11px sans-serif';
     ctx.fillText(data.tokenLabel || 'STROOM TOKEN PLN RESMI (20 DIGIT)', width / 2, y + 20);
 
-    ctx.fillStyle = '#2C211D';
+    ctx.fillStyle = '#351E28';
     ctx.font = 'bold 20px monospace';
     ctx.fillText(data.tokenCode, width / 2, y + 46);
 
     ctx.font = '10px sans-serif';
-    ctx.fillStyle = '#6B5A53';
+    ctx.fillStyle = '#66525E';
     ctx.fillText('Masukkan 20 digit di atas ke kWh meteran Anda lalu tekan Enter', width / 2, y + 62);
     y += 82;
   }
@@ -124,17 +125,17 @@ export function downloadReceiptImage(data: TransactionRecord) {
   ];
 
   if (data.discount > 0) {
-    rows2.push(['Diskon Promo (HESOLHEMAT)', '-' + formatRupiah(data.discount)]);
+    rows2.push(['Diskon Promo (ZAYUKOHEMAT)', '-' + formatRupiah(data.discount)]);
   }
 
   rows2.forEach(([k, v]) => {
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#6B5A53';
+    ctx.fillStyle = '#66525E';
     ctx.font = '12px sans-serif';
     ctx.fillText(k, leftX, y);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#2C211D';
+    ctx.fillStyle = '#351E28';
     ctx.font = 'bold 12px sans-serif';
     ctx.fillText(v, rightX, y);
     y += 22;
@@ -142,13 +143,13 @@ export function downloadReceiptImage(data: TransactionRecord) {
 
   // Total Bayar Highlight
   y += 6;
-  ctx.fillStyle = '#FCEAE5';
+  ctx.fillStyle = '#FFE6DF';
   ctx.beginPath();
   ctx.roundRect(36, y, width - 72, 46, 8);
   ctx.fill();
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#B4432C';
+  ctx.fillStyle = '#C93412';
   ctx.font = 'bold 14px sans-serif';
   ctx.fillText('TOTAL PEMBAYARAN', leftX + 10, y + 28);
 
@@ -162,18 +163,18 @@ export function downloadReceiptImage(data: TransactionRecord) {
   // Footer notes
   y += 20;
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#6B5A53';
+  ctx.fillStyle = '#66525E';
   ctx.font = '10px sans-serif';
   ctx.fillText('Struk ini merupakan bukti pelunasan sah elektronik yang diterbitkan otomatis.', width / 2, y);
 
   y += 16;
-  ctx.fillStyle = '#9B8A82';
+  ctx.fillStyle = '#8E7B86';
   ctx.font = '10px monospace';
   ctx.fillText(`Kanal: ${data.method} · Reconcile: ${data.reconcileId}`, width / 2, y);
 
   y += 16;
   ctx.font = '10px sans-serif';
-  ctx.fillText('Layanan CS 24 Jam WhatsApp: 0812-0011-0022 · www.hesolvian.com', width / 2, y);
+  ctx.fillText(`Layanan CS 24 Jam WhatsApp: ${WA_DISPLAY} · www.zayukodigistore.com`, width / 2, y);
 
   // Trigger Download
   canvas.toBlob((blob) => {
@@ -181,7 +182,7 @@ export function downloadReceiptImage(data: TransactionRecord) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `struk-hesolvian-${data.id}.png`;
+    a.download = `struk-zayukodigistore-${data.id}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -207,7 +208,7 @@ export function downloadQrisStandImage(data: TransactionRecord) {
   ctx.fillRect(0, 0, width, height);
 
   // Border card
-  ctx.strokeStyle = '#E8DDD2';
+  ctx.strokeStyle = '#C3DFF3';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(16, 16, width - 32, height - 32, 20);
@@ -230,12 +231,12 @@ export function downloadQrisStandImage(data: TransactionRecord) {
 
   // Merchant Name (NEVER CUT OFF!)
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#2C211D';
+  ctx.fillStyle = '#351E28';
   ctx.font = 'bold 14px sans-serif';
-  const merchantName = data.qrisData?.merchantName || 'Hesolvian Payment / PT Hesolvian Nusantara';
+  const merchantName = data.qrisData?.merchantName || 'Zayukodigistore';
   ctx.fillText(merchantName, width / 2, 102);
 
-  ctx.fillStyle = '#8A716C';
+  ctx.fillStyle = '#7C6A74';
   ctx.font = '11px monospace';
   ctx.fillText(`NMID: ${data.qrisData?.nmid || 'ID1020039281920'}`, width / 2, 120);
 
@@ -243,7 +244,7 @@ export function downloadQrisStandImage(data: TransactionRecord) {
   const qrX = (width - 280) / 2;
   const qrY = 135;
   ctx.fillStyle = '#FAFAFA';
-  ctx.strokeStyle = '#E8DDD2';
+  ctx.strokeStyle = '#C3DFF3';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.roundRect(qrX, qrY, 280, 280, 14);
@@ -265,13 +266,13 @@ export function downloadQrisStandImage(data: TransactionRecord) {
   ctx.font = 'bold 11px sans-serif';
   ctx.fillText('TOTAL PEMBAYARAN TEPAT (TERMASUK KODE UNIK)', width / 2, y + 25);
 
-  ctx.fillStyle = '#B4432C';
+  ctx.fillStyle = '#C93412';
   ctx.font = 'extrabold 26px sans-serif';
   ctx.fillText(formatRupiah(data.total), width / 2, y + 54);
 
   // Instruction & Footer
   y = 540;
-  ctx.fillStyle = '#6B5A53';
+  ctx.fillStyle = '#66525E';
   ctx.font = '11px sans-serif';
   ctx.fillText('Scan kode QR ini menggunakan BCA, Mandiri, BRI, GoPay, OVO, DANA', width / 2, y);
 
@@ -281,7 +282,7 @@ export function downloadQrisStandImage(data: TransactionRecord) {
   ctx.fillText('✓ Dicetak otomatis oleh Bank Indonesia & GPN', width / 2, y);
 
   y += 24;
-  ctx.fillStyle = '#9B8A82';
+  ctx.fillStyle = '#8E7B86';
   ctx.font = '10px monospace';
   ctx.fillText(`ID Transaksi: ${data.id}`, width / 2, y);
 
@@ -290,7 +291,7 @@ export function downloadQrisStandImage(data: TransactionRecord) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `qris-hesolvian-${data.id}.png`;
+    a.download = `qris-zayukodigistore-${data.id}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -306,7 +307,7 @@ function drawDashedLine(
   y2: number
 ) {
   ctx.save();
-  ctx.strokeStyle = '#D6C2BC';
+  ctx.strokeStyle = '#D0BEC8';
   ctx.lineWidth = 1;
   ctx.setLineDash([4, 4]);
   ctx.beginPath();
@@ -318,7 +319,7 @@ function drawDashedLine(
 
 function drawQrModules(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
   const cellSize = size / 25;
-  ctx.fillStyle = '#2C211D';
+  ctx.fillStyle = '#351E28';
 
   // 3 Corner Finders
   drawFinder(ctx, x, y, cellSize);
@@ -361,13 +362,13 @@ function drawQrModules(ctx: CanvasRenderingContext2D, x: number, y: number, size
 }
 
 function drawFinder(ctx: CanvasRenderingContext2D, x: number, y: number, cellSize: number) {
-  ctx.fillStyle = '#2C211D';
+  ctx.fillStyle = '#351E28';
   ctx.fillRect(x, y, cellSize * 7, cellSize * 7);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(x + cellSize, y + cellSize, cellSize * 5, cellSize * 5);
 
-  ctx.fillStyle = '#2C211D';
+  ctx.fillStyle = '#351E28';
   ctx.fillRect(x + cellSize * 2, y + cellSize * 2, cellSize * 3, cellSize * 3);
 }
 
@@ -409,7 +410,7 @@ export function printReceipt(data: TransactionRecord, onDone?: () => void) {
     <html lang="id">
       <head>
         <meta charset="utf-8" />
-        <title>Struk Pembayaran Hesolvian - ${data.id}</title>
+        <title>Struk Pembayaran Zayukodigistore - ${data.id}</title>
         <style>
           @page {
             size: auto;
@@ -510,7 +511,7 @@ export function printReceipt(data: TransactionRecord, onDone?: () => void) {
       <body>
         <div class="receipt">
           <div class="header">
-            <h1>PT HESOLVIAN PEMBAYARAN NUSANTARA</h1>
+            <h1>ZAYUKODIGISTORE</h1>
             <p>LOKET RESMI PPOB & MULTIASET TRANSAKSI</p>
             <p>SETTLEMENT GATEWAY SERVER ID: 103.14.88.21</p>
           </div>
@@ -544,8 +545,8 @@ export function printReceipt(data: TransactionRecord, onDone?: () => void) {
           <div class="footer">
             <p>STRUK INI MERUPAKAN BUKTI PEMBAYARAN SAH</p>
             <p>Kanal: ${data.method}</p>
-            <p>Layanan CS 24 Jam WhatsApp: 0812-0011-0022</p>
-            <p>Terima kasih atas transaksi Anda di Hesolvian</p>
+            <p>Layanan CS 24 Jam WhatsApp: ${WA_DISPLAY}</p>
+            <p>Terima kasih atas transaksi Anda di Zayukodigistore</p>
           </div>
         </div>
       </body>

@@ -12,7 +12,11 @@ if (!token) {
   process.exit(1);
 }
 
-const PROJECT = process.env.SUPABASE_PROJECT ?? 'khwmdxprniextbuzmpxp';
+const PROJECT = process.env.SUPABASE_PROJECT;
+if (!PROJECT) {
+  console.error('SUPABASE_PROJECT (ref project Supabase) wajib diisi.');
+  process.exit(1);
+}
 const url = `https://api.supabase.com/v1/projects/${PROJECT}/database/query`;
 
 for (const arg of process.argv.slice(2)) {

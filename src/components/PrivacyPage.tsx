@@ -1,3 +1,4 @@
+import { WA_DISPLAY } from '@/lib/site';
 import React from 'react';
 import { LegalPageShell, LegalSection } from './LegalPageShell';
 
@@ -10,7 +11,7 @@ const SECTIONS: LegalSection[] = [
     id: 'pp-pendahuluan',
     title: 'Pendahuluan',
     paragraphs: [
-      'Kebijakan Privasi ini menjelaskan bagaimana Hesolvian mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi Anda saat menggunakan layanan kami.',
+      'Kebijakan Privasi ini menjelaskan bagaimana Zayukodigistore mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi Anda saat menggunakan layanan kami.',
       'Kami berkomitmen menjaga kerahasiaan data pribadi sesuai peraturan perundang-undangan yang berlaku mengenai pelindungan data pribadi di Indonesia.'
     ]
   },
@@ -88,7 +89,7 @@ const SECTIONS: LegalSection[] = [
     id: 'pp-anak',
     title: 'Data Anak',
     paragraphs: [
-      'Layanan Hesolvian ditujukan untuk pengguna berusia dewasa. Kami tidak dengan sengaja mengumpulkan data pribadi anak di bawah usia 18 tahun tanpa persetujuan orang tua atau wali yang sah.'
+      'Layanan Zayukodigistore ditujukan untuk pengguna berusia dewasa. Kami tidak dengan sengaja mengumpulkan data pribadi anak di bawah usia 18 tahun tanpa persetujuan orang tua atau wali yang sah.'
     ]
   },
   {
@@ -96,7 +97,7 @@ const SECTIONS: LegalSection[] = [
     title: 'Perubahan Kebijakan dan Kontak',
     paragraphs: [
       'Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Versi terbaru akan dipublikasikan pada halaman ini beserta tanggal pembaruannya.',
-      'Untuk pertanyaan, permintaan akses, atau keluhan terkait data pribadi, Anda dapat menghubungi kami melalui WhatsApp 0812-0011-0022 atau email cs@hesolvian.com.'
+      `Untuk pertanyaan, permintaan akses, atau keluhan terkait data pribadi, Anda dapat menghubungi kami melalui WhatsApp ${WA_DISPLAY} atau email cs@zayukodigistore.com.`
     ]
   }
 ];
@@ -107,7 +108,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onGoHome }) => {
       eyebrow="Pelindungan Data Pribadi"
       icon="shield_lock"
       title="Kebijakan Privasi"
-      description="Bagaimana Hesolvian mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat menggunakan layanan loket pembayaran kami."
+      description="Bagaimana Zayukodigistore mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat menggunakan layanan loket pembayaran kami."
       updatedAt="1 Mei 2025"
       sections={SECTIONS}
       onGoHome={onGoHome}

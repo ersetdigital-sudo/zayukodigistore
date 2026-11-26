@@ -47,7 +47,7 @@ export default function AdminForm({
 
       <div className="space-y-5">{children}</div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-[#f0efed] pt-5">
+      <div className="flex flex-wrap items-center gap-3 border-t border-[#e8f2fa] pt-5">
         <button type="submit" disabled={pending} className={buttonClass('primary')}>
           {pending ? (
             <>

@@ -5,7 +5,7 @@ import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, siteUrl } from 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   // Sengaja tanpa `template`: halaman admin sudah memakai judul lengkapnya
-  // sendiri, jadi template akan membuatnya dobel ("… | Hesolvian").
+  // sendiri, jadi template akan membuatnya dobel ("… | Zayukodigistore").
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FBF6EF'
+  themeColor: '#EEF8FF'
 };
 
 export default function RootLayout({
@@ -63,7 +63,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#fef9f2] antialiased text-[#1d1c18]">{children}</body>
+      <body className="bg-[#eef8ff] antialiased text-[#261620]">{children}</body>
     </html>
   );
 }

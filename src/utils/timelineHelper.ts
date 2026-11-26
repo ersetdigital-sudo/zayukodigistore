@@ -280,8 +280,8 @@ export function buildDynamicTimeline(data: TransactionRecord) {
     dotBg = 'bg-[#1F7A54]';
   } else if (data.status === 'processing') {
     headerBadgeText = 'SEDANG DIPROSES';
-    headerBadgeBg = 'bg-[#FCEAE5] text-[#B4432C] border-[#B4432C]/20';
-    dotBg = 'bg-[#B4432C] animate-ping';
+    headerBadgeBg = 'bg-[#FFE6DF] text-[#C93412] border-[#C93412]/20';
+    dotBg = 'bg-[#C93412] animate-ping';
   } else if (data.status === 'pending') {
     headerBadgeText = 'MENUNGGU PEMBAYARAN';
     headerBadgeBg = 'bg-[#FFF8E1] text-[#D97706] border-[#D97706]/20';

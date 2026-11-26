@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hesolvian">
-  <rect width="64" height="64" rx="16" fill="#B4432C" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Zayukodigistore">
+  <rect width="64" height="64" rx="16" fill="#351E28" />
   <path
-    d="M21 17v30M43 17v30M21 32h22"
+    d="M20 19h24L20 45h24"
     fill="none"
-    stroke="#FBF6EF"
-    stroke-width="7"
+    stroke="#D7EFFF"
+    stroke-width="6"
     stroke-linecap="round"
+    stroke-linejoin="round"
   />
+  <rect x="42" y="42" width="8" height="8" rx="2" fill="#FF5C34" />
 </svg>

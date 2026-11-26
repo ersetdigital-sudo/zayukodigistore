@@ -6,7 +6,7 @@ import { formatDateTime } from '@/lib/format';
 import { getFlashSale, listCategoryLabels } from '@/lib/queries';
 
 export const metadata: Metadata = {
-  title: 'Ubah Flash Sale — Panel Admin Hesolvian',
+  title: 'Ubah Flash Sale — Panel Admin Zayukodigistore',
   robots: { index: false, follow: false }
 };
 
@@ -31,7 +31,7 @@ export default async function EditFlashSalePage({ params }: { params: Promise<{ 
         action={<ContentStatusPill status={row.status} />}
         description={`Terakhir disimpan ${formatDateTime(row.updated_at)}`}
       />
-      <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5 shadow-[0_1px_2px_rgba(29,28,24,0.04)] sm:p-6">
+      <div className="rounded-2xl border border-[#dce8f0] bg-white p-5 shadow-[0_1px_2px_rgba(38,22,32,0.04)] sm:p-6">
         <FlashSaleForm row={row} targetLabels={targetLabels} />
       </div>
     </div>

@@ -22,7 +22,7 @@ interface AdminShellProps {
 
 function Breadcrumb({ pathname }: { pathname: string }) {
   const item = findNavItem(pathname);
-  if (!item) return <span className="text-[13.5px] font-bold text-[#1d1c18]">Admin</span>;
+  if (!item) return <span className="text-[13.5px] font-bold text-[#261620]">Admin</span>;
 
   // Halaman anak (baru/edit) tetap memakai breadcrumb induknya.
   const isChild = pathname !== item.href;
@@ -30,9 +30,9 @@ function Breadcrumb({ pathname }: { pathname: string }) {
 
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13.5px]">
-      <span className="font-semibold text-[#78716c]">{item.label}</span>
-      <span className="text-[#d6d3d1]">/</span>
-      <span className="font-bold text-[#1d1c18]">{leaf}</span>
+      <span className="font-semibold text-[#75686f]">{item.label}</span>
+      <span className="text-[#cdd9e2]">/</span>
+      <span className="font-bold text-[#261620]">{leaf}</span>
     </nav>
   );
 }
@@ -42,7 +42,7 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
     <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
       {ADMIN_NAV.map((group) => (
         <div key={group.title}>
-          <p className="px-3 pb-2 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#a8a29e]">
+          <p className="px-3 pb-2 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#a39aa0]">
             {group.title}
           </p>
           <ul className="space-y-0.5">
@@ -56,12 +56,12 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
                     aria-current={isActive ? 'page' : undefined}
                     className={`group flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition ${
                       isActive
-                        ? 'bg-[#1d1c18] font-semibold text-white'
-                        : 'font-medium text-[#57534e] hover:bg-[#f5f5f4] hover:text-[#1d1c18]'
+                        ? 'bg-[#261620] font-semibold text-white'
+                        : 'font-medium text-[#54474e] hover:bg-[#edf5fb] hover:text-[#261620]'
                     }`}
                   >
                     <span
-                      className={`material-symbols-outlined text-[19px] ${isActive ? 'text-white' : 'text-[#a8a29e] group-hover:text-[#78716c]'}`}
+                      className={`material-symbols-outlined text-[19px] ${isActive ? 'text-white' : 'text-[#a39aa0] group-hover:text-[#75686f]'}`}
                     >
                       {item.icon}
                     </span>
@@ -69,7 +69,7 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
                     {!item.ready && (
                       <span
                         className={`ml-auto shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-                          isActive ? 'bg-white/20 text-white' : 'bg-[#f5f5f4] text-[#a8a29e]'
+                          isActive ? 'bg-white/20 text-white' : 'bg-[#edf5fb] text-[#a39aa0]'
                         }`}
                         title="Halaman penampung"
                       >
@@ -97,12 +97,12 @@ function BrandBlock({
   return (
     <div className="flex items-center gap-3 px-5 py-5">
       {/* Logo sengaja statis: kotak gelap berisi inisial nama situs. */}
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1d1c18]">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#261620]">
         <span className="text-[17px] font-bold leading-none text-white">{brandName.charAt(0).toUpperCase()}</span>
       </span>
       <div className="min-w-0">
-        <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#a8a29e]">{brandTagline}</p>
-        <p className="truncate text-[15px] font-bold leading-tight tracking-[-0.01em] text-[#1d1c18]">{brandName}</p>
+        <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#a39aa0]">{brandTagline}</p>
+        <p className="truncate text-[15px] font-bold leading-tight tracking-[-0.01em] text-[#261620]">{brandName}</p>
       </div>
     </div>
   );
@@ -110,9 +110,9 @@ function BrandBlock({
 
 function UserFooter({ userName, userRole }: { userName: string; userRole: string }) {
   return (
-    <div className="border-t border-[#f0efed] px-4 py-4">
+    <div className="border-t border-[#e8f2fa] px-4 py-4">
       <div className="flex items-center gap-3 rounded-xl px-1 py-1">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fde8e2] text-[12px] font-bold text-[#9e3823]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ffe6df] text-[12px] font-bold text-[#4f2d3d]">
           {userName
             .split(' ')
             .slice(0, 2)
@@ -120,15 +120,15 @@ function UserFooter({ userName, userRole }: { userName: string; userRole: string
             .join('')}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-semibold leading-tight text-[#1d1c18]">{userName}</p>
-          <p className="truncate text-[11.5px] leading-tight text-[#a8a29e]">{userRole}</p>
+          <p className="truncate text-[13px] font-semibold leading-tight text-[#261620]">{userName}</p>
+          <p className="truncate text-[11.5px] leading-tight text-[#a39aa0]">{userRole}</p>
         </div>
         <form action="/api/admin/logout" method="post">
           <button
             type="submit"
             title="Keluar"
             aria-label="Keluar dari panel admin"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#a8a29e] transition hover:bg-[#f5f5f4] hover:text-[#1d1c18]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#a39aa0] transition hover:bg-[#edf5fb] hover:text-[#261620]"
           >
             <span className="material-symbols-outlined text-[18px]">logout</span>
           </button>
@@ -174,9 +174,9 @@ export default function AdminShell({
   }, [drawerOpen]);
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-[#1d1c18]">
+    <div className="min-h-screen bg-[#f4faff] text-[#261620]">
       {/* ---------- Sidebar desktop: tetap 256px ---------- */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#f0efed] bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#e8f2fa] bg-white lg:flex">
         <BrandBlock brandName={brandName} brandTagline={brandTagline} />
         <NavList pathname={pathname} />
         <UserFooter userName={userName} userRole={userRole} />
@@ -192,12 +192,12 @@ export default function AdminShell({
           tabIndex={drawerOpen ? 0 : -1}
           aria-label="Tutup menu"
           onClick={() => setDrawerOpen(false)}
-          className={`absolute inset-0 bg-[#1d1c18]/40 transition-opacity duration-200 ${
+          className={`absolute inset-0 bg-[#261620]/40 transition-opacity duration-200 ${
             drawerOpen ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <div
-          className={`absolute inset-y-0 left-0 flex w-64 flex-col border-r border-[#f0efed] bg-white transition-transform duration-200 ${
+          className={`absolute inset-y-0 left-0 flex w-64 flex-col border-r border-[#e8f2fa] bg-white transition-transform duration-200 ${
             drawerOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -207,7 +207,7 @@ export default function AdminShell({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Tutup menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-[#78716c] hover:bg-[#f5f5f4]"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-[#75686f] hover:bg-[#edf5fb]"
             >
               <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
@@ -220,13 +220,13 @@ export default function AdminShell({
       {/* ---------- Area kerja ---------- */}
       <div className="lg:pl-64">
         {/* Topbar lengket */}
-        <header className="sticky top-0 z-20 border-b border-[#f0efed] bg-white/85 backdrop-blur-md">
+        <header className="sticky top-0 z-20 border-b border-[#e8f2fa] bg-white/85 backdrop-blur-md">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Buka menu"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#57534e] transition hover:bg-[#f5f5f4] lg:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#54474e] transition hover:bg-[#edf5fb] lg:hidden"
             >
               <span className="material-symbols-outlined text-[22px]">menu</span>
             </button>
@@ -236,7 +236,7 @@ export default function AdminShell({
             <div className="ml-auto flex items-center gap-2">
               {/* Pencarian: 256px, abu-abu, ikon kaca pembesar */}
               <form action="/admin/transaksi" method="get" className="relative hidden md:block">
-                <span className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-[#a8a29e]">
+                <span className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-[#a39aa0]">
                   search
                 </span>
                 <input
@@ -244,7 +244,7 @@ export default function AdminShell({
                   name="q"
                   placeholder="Cari transaksi…"
                   aria-label="Cari transaksi"
-                  className="h-10 w-64 rounded-lg border border-transparent bg-[#f5f5f4] pl-10 pr-3 text-[13px] text-[#1d1c18] outline-none transition placeholder:text-[#a8a29e] focus:border-[#E2694A] focus:bg-white focus:ring-2 focus:ring-[#E2694A]/20"
+                  className="h-10 w-64 rounded-lg border border-transparent bg-[#edf5fb] pl-10 pr-3 text-[13px] text-[#261620] outline-none transition placeholder:text-[#a39aa0] focus:border-[#FF5C34] focus:bg-white focus:ring-2 focus:ring-[#FF5C34]/20"
                 />
               </form>
 
@@ -255,10 +255,10 @@ export default function AdminShell({
                   onClick={() => setNotifOpen((open) => !open)}
                   aria-label="Notifikasi"
                   aria-expanded={notifOpen}
-                  className="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#57534e] transition hover:bg-[#f5f5f4]"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#54474e] transition hover:bg-[#edf5fb]"
                 >
                   <span className="material-symbols-outlined text-[20px]">notifications</span>
-                  <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#E2694A]" />
+                  <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#FF5C34]" />
                 </button>
                 {notifOpen && (
                   <>
@@ -268,14 +268,14 @@ export default function AdminShell({
                       onClick={() => setNotifOpen(false)}
                       className="fixed inset-0 z-10 cursor-default"
                     />
-                    <div className="absolute right-0 top-12 z-20 w-72 rounded-xl border border-[#e7e5e4] bg-white p-4 shadow-lg">
-                      <p className="text-[12.5px] font-bold text-[#1d1c18]">Notifikasi</p>
-                      <p className="mt-2 text-[12px] leading-relaxed text-[#78716c]">
+                    <div className="absolute right-0 top-12 z-20 w-72 rounded-xl border border-[#dce8f0] bg-white p-4 shadow-lg">
+                      <p className="text-[12.5px] font-bold text-[#261620]">Notifikasi</p>
+                      <p className="mt-2 text-[12px] leading-relaxed text-[#75686f]">
                         Belum ada notifikasi baru. Pemberitahuan transaksi berstatus menunggu akan muncul di sini.
                       </p>
                       <a
                         href="/admin/transaksi?status=pending"
-                        className="mt-3 inline-flex text-[12px] font-semibold text-[#9e3823] hover:underline"
+                        className="mt-3 inline-flex text-[12px] font-semibold text-[#4f2d3d] hover:underline"
                       >
                         Lihat transaksi menunggu →
                       </a>
@@ -288,12 +288,12 @@ export default function AdminShell({
                 href="/admin/transaksi"
                 title="Arsip transaksi"
                 aria-label="Arsip transaksi"
-                className="hidden h-10 w-10 items-center justify-center rounded-lg text-[#57534e] transition hover:bg-[#f5f5f4] sm:flex"
+                className="hidden h-10 w-10 items-center justify-center rounded-lg text-[#54474e] transition hover:bg-[#edf5fb] sm:flex"
               >
                 <span className="material-symbols-outlined text-[20px]">inventory_2</span>
               </a>
 
-              <span className="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#1d1c18] text-[11.5px] font-bold text-white">
+              <span className="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#261620] text-[11.5px] font-bold text-white">
                 {userName
                   .split(' ')
                   .slice(0, 2)

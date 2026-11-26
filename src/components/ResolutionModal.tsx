@@ -1,3 +1,4 @@
+import { waLink } from '@/lib/site';
 import React, { useState } from 'react';
 import { TransactionRecord } from '../types/ppob';
 
@@ -36,25 +37,25 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
 
   const handleWhatsAppContact = () => {
     const text = encodeURIComponent(
-      `Halo Layanan 24/7 Agent Desk Hesolvian,\n\nSaya ingin menanyakan resolusi status transaksi:\nNo. Transaksi: ${data.id}\nLayanan: ${data.category} (${data.product})\nID Pelanggan: ${data.custId}\nStatus Saat Ini: ${data.statusLabel}\n\nMohon bantuannya untuk pengecekan rekonsiliasi server. Terima kasih.`
+      `Halo Layanan 24/7 Agent Desk Zayukodigistore,\n\nSaya ingin menanyakan resolusi status transaksi:\nNo. Transaksi: ${data.id}\nLayanan: ${data.category} (${data.product})\nID Pelanggan: ${data.custId}\nStatus Saat Ini: ${data.statusLabel}\n\nMohon bantuannya untuk pengecekan rekonsiliasi server. Terima kasih.`
     );
-    window.open(`https://wa.me/6281200000000?text=${text}`, '_blank');
+    window.open(`${waLink()}?text=${text}`, '_blank');
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#ece7e1] flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#cde8fa] flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#f8f3ec] border-b border-[#ece7e1] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#e5f3ff] border-b border-[#cde8fa] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#7e210e] text-[22px]">
+            <span className="material-symbols-outlined text-[#351e28] text-[22px]">
               support_agent
             </span>
             <div>
-              <h3 className="font-['Newsreader'] text-xl font-bold text-[#1d1c18]">
+              <h3 className="font-['Newsreader'] text-xl font-bold text-[#261620]">
                 Pusat Resolusi Transaksi
               </h3>
-              <p className="font-['Manrope'] text-[11px] text-[#57423d]">
+              <p className="font-['Manrope'] text-[11px] text-[#4b3641]">
                 Tiket Rekonsiliasi &amp; Validasi Audit Ledger
               </p>
             </div>
@@ -62,7 +63,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-[#ece7e1] flex items-center justify-center text-[#57423d] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-[#cde8fa] flex items-center justify-center text-[#4b3641] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -71,8 +72,8 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
         {/* Content */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Diagnostic Checks Status Bar */}
-          <div className="bg-[#fef9f2] rounded-2xl p-4 border border-[#dec0ba]/50 space-y-2">
-            <div className="flex items-center justify-between text-[12px] font-bold text-[#1d1c18]">
+          <div className="bg-[#eef8ff] rounded-2xl p-4 border border-[#b7d3e6]/50 space-y-2">
+            <div className="flex items-center justify-between text-[12px] font-bold text-[#261620]">
               <span>DIAGNOSTIK SERVER &amp; MUTASI</span>
               <span className="text-[#1F7A54] flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-[#1F7A54] animate-ping" />
@@ -80,28 +81,28 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2 pt-1 text-[11px]">
-              <div className="p-2 bg-white rounded-lg border border-[#ece7e1] text-center">
-                <div className="text-[#57423d]">Gateway Hash</div>
+              <div className="p-2 bg-white rounded-lg border border-[#cde8fa] text-center">
+                <div className="text-[#4b3641]">Gateway Hash</div>
                 <div className="font-bold text-[#1F7A54] mt-0.5">VALID (SHA256)</div>
               </div>
-              <div className="p-2 bg-white rounded-lg border border-[#ece7e1] text-center">
-                <div className="text-[#57423d]">Biller Ping</div>
+              <div className="p-2 bg-white rounded-lg border border-[#cde8fa] text-center">
+                <div className="text-[#4b3641]">Biller Ping</div>
                 <div className="font-bold text-[#1F7A54] mt-0.5">14ms Respon</div>
               </div>
-              <div className="p-2 bg-white rounded-lg border border-[#ece7e1] text-center">
-                <div className="text-[#57423d]">Bank Kliring</div>
+              <div className="p-2 bg-white rounded-lg border border-[#cde8fa] text-center">
+                <div className="text-[#4b3641]">Bank Kliring</div>
                 <div className="font-bold text-[#1F7A54] mt-0.5">TERHUBUNG</div>
               </div>
             </div>
           </div>
 
           {/* Quick Resync Mutasi Button */}
-          <div className="p-4 bg-[#f8f3ec] rounded-2xl border border-[#ece7e1] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="p-4 bg-[#e5f3ff] rounded-2xl border border-[#cde8fa] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-              <h4 className="font-['Manrope'] text-[13px] font-bold text-[#1d1c18]">
+              <h4 className="font-['Manrope'] text-[13px] font-bold text-[#261620]">
                 Sinkronisasi Mutasi Ulang
               </h4>
-              <p className="font-['Manrope'] text-[11px] text-[#57423d]">
+              <p className="font-['Manrope'] text-[11px] text-[#4b3641]">
                 Panggil callback server provider untuk memeriksa status SN terkini.
               </p>
             </div>
@@ -111,7 +112,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
                 onSyncMutasi();
                 showToast('Sinkronisasi mutasi ledger ke provider sukses!');
               }}
-              className="bg-[#9e3823] hover:bg-[#7e210e] text-white px-4 py-2 rounded-xl font-['Manrope'] text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer shadow-xs"
+              className="bg-[#4f2d3d] hover:bg-[#351e28] text-white px-4 py-2 rounded-xl font-['Manrope'] text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer shadow-xs"
             >
               <span className="material-symbols-outlined text-[16px]">sync</span>
               <span>Sinkron Ulang</span>
@@ -124,37 +125,37 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
               <div className="w-12 h-12 rounded-full bg-[#1F7A54] text-white mx-auto flex items-center justify-center">
                 <span className="material-symbols-outlined text-[24px]">verified</span>
               </div>
-              <h4 className="font-['Newsreader'] text-xl font-bold text-[#1d1c18]">
+              <h4 className="font-['Newsreader'] text-xl font-bold text-[#261620]">
                 Tiket Berhasil Diterbitkan!
               </h4>
-              <p className="font-['Manrope'] text-[13px] text-[#57423d] max-w-sm mx-auto">
+              <p className="font-['Manrope'] text-[13px] text-[#4b3641] max-w-sm mx-auto">
                 Nomor Tiket Anda:{' '}
-                <strong className="text-[#1d1c18] font-mono text-base">{ticketCreated}</strong>.
+                <strong className="text-[#261620] font-mono text-base">{ticketCreated}</strong>.
                 Tim rekonsiliasi sedang memeriksa log ledger dan akan menyelesaikan dalam 5-15
                 menit.
               </p>
               <button
                 type="button"
                 onClick={() => setTicketCreated(null)}
-                className="mt-2 text-[12px] text-[#7e210e] font-bold hover:underline cursor-pointer"
+                className="mt-2 text-[12px] text-[#351e28] font-bold hover:underline cursor-pointer"
               >
                 Buat laporan baru
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmitTicket} className="space-y-4">
-              <h4 className="font-['Manrope'] text-[14px] font-bold text-[#1d1c18]">
+              <h4 className="font-['Manrope'] text-[14px] font-bold text-[#261620]">
                 Kirim Laporan Kendala Transaksi #{data.id}
               </h4>
 
               <div className="space-y-1">
-                <label className="font-['Manrope'] text-[12px] font-semibold text-[#57423d]">
+                <label className="font-['Manrope'] text-[12px] font-semibold text-[#4b3641]">
                   Jenis Kendala
                 </label>
                 <select
                   value={complaintType}
                   onChange={(e) => setComplaintType(e.target.value)}
-                  className="w-full bg-[#fef9f2] border border-[#ece7e1] rounded-xl px-3 py-2 text-[13px] font-medium text-[#1d1c18] outline-hidden focus:ring-2 focus:ring-[#9e3823]/30"
+                  className="w-full bg-[#eef8ff] border border-[#cde8fa] rounded-xl px-3 py-2 text-[13px] font-medium text-[#261620] outline-hidden focus:ring-2 focus:ring-[#4f2d3d]/30"
                 >
                   <option value="token_not_received">SN / Token Listrik belum terbit</option>
                   <option value="qris_deducted_not_success">Saldo QRIS terpotong tapi status belum sukses</option>
@@ -165,7 +166,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="font-['Manrope'] text-[12px] font-semibold text-[#57423d]">
+                <label className="font-['Manrope'] text-[12px] font-semibold text-[#4b3641]">
                   Catatan Tambahan (Opsional)
                 </label>
                 <textarea
@@ -173,7 +174,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
                   value={userNote}
                   onChange={(e) => setUserNote(e.target.value)}
                   placeholder="Ceritakan detail kendala atau jam mutasi pada aplikasi bank Anda..."
-                  className="w-full bg-[#fef9f2] border border-[#ece7e1] rounded-xl p-3 text-[13px] text-[#1d1c18] outline-hidden focus:ring-2 focus:ring-[#9e3823]/30"
+                  className="w-full bg-[#eef8ff] border border-[#cde8fa] rounded-xl p-3 text-[13px] text-[#261620] outline-hidden focus:ring-2 focus:ring-[#4f2d3d]/30"
                 />
               </div>
 
@@ -181,7 +182,7 @@ export const ResolutionModal: React.FC<ResolutionModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 bg-[#7e210e] hover:bg-[#9e3823] text-white py-2.5 px-4 rounded-xl font-['Manrope'] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  className="flex-1 bg-[#351e28] hover:bg-[#4f2d3d] text-white py-2.5 px-4 rounded-xl font-['Manrope'] text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>Memproses Tiket...</span>

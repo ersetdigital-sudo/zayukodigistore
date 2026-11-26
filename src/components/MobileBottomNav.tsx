@@ -36,14 +36,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   };
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DDD2] shadow-[0_-4px_16px_rgba(44,33,29,0.06)] font-['Plus_Jakarta_Sans',sans-serif]">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#C3DFF3] shadow-[0_-4px_16px_rgba(53,30,40,0.06)] font-['Plus_Jakarta_Sans',sans-serif]">
       <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-around relative">
         {/* Item 1: Beranda */}
         <button
           type="button"
           onClick={() => handleNavClick('beranda')}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors cursor-pointer ${
-            activeTab === 'beranda' ? 'text-[#B4432C]' : 'text-[#9B8A82] hover:text-[#2C211D]'
+            activeTab === 'beranda' ? 'text-[#C93412]' : 'text-[#8E7B86] hover:text-[#351E28]'
           }`}
         >
           <span className="material-symbols-outlined text-[22px]">
@@ -58,7 +58,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         <button
           type="button"
           onClick={() => handleNavClick('kategori')}
-          className="flex flex-col items-center justify-center flex-1 py-1 text-[#9B8A82] hover:text-[#2C211D] transition-colors cursor-pointer"
+          className="flex flex-col items-center justify-center flex-1 py-1 text-[#8E7B86] hover:text-[#351E28] transition-colors cursor-pointer"
         >
           <span className="material-symbols-outlined text-[22px]">grid_view</span>
           <span className="text-[10px] mt-0.5 font-medium">Kategori</span>
@@ -69,12 +69,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           <button
             type="button"
             onClick={onOpenNewTransaction}
-            className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#B4432C] via-[#E2694A] to-[#B4432C] text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer border-2 border-white ring-2 ring-[#B4432C]/20"
+            className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#C93412] via-[#FF5C34] to-[#C93412] text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer border-2 border-white ring-2 ring-[#C93412]/20"
             title="Mulai Transaksi Baru"
           >
             <span className="material-symbols-outlined text-[26px]">add</span>
           </button>
-          <span className="text-[10px] font-bold text-[#B4432C] mt-1">Beli / Bayar</span>
+          <span className="text-[10px] font-bold text-[#C93412] mt-1">Beli / Bayar</span>
         </div>
 
         {/* Item 4: Lacak Transaksi */}
@@ -82,7 +82,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           type="button"
           onClick={() => handleNavClick('cek-transaksi')}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors cursor-pointer ${
-            activeTab === 'cek-transaksi' ? 'text-[#B4432C]' : 'text-[#9B8A82] hover:text-[#2C211D]'
+            activeTab === 'cek-transaksi' ? 'text-[#C93412]' : 'text-[#8E7B86] hover:text-[#351E28]'
           }`}
         >
           <span className="material-symbols-outlined text-[22px]">search_check</span>
@@ -98,7 +98,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           type="button"
           onClick={() => handleNavClick('bantuan')}
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors cursor-pointer ${
-            activeTab === 'bantuan' ? 'text-[#B4432C]' : 'text-[#9B8A82] hover:text-[#2C211D]'
+            activeTab === 'bantuan' ? 'text-[#C93412]' : 'text-[#8E7B86] hover:text-[#351E28]'
           }`}
         >
           <span className="material-symbols-outlined text-[22px]">support_agent</span>

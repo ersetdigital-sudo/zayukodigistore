@@ -22,7 +22,7 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#FBF6EF',
+          backgroundColor: '#EEF8FF',
           padding: '64px 72px',
           fontFamily: 'sans-serif'
         }}
@@ -37,31 +37,31 @@ export default function OpengraphImage() {
               width: '72px',
               height: '72px',
               borderRadius: '20px',
-              backgroundColor: '#B4432C',
-              color: '#FBF6EF',
+              backgroundColor: '#C93412',
+              color: '#EEF8FF',
               fontSize: '42px',
               fontWeight: 700
             }}
           >
-            H
+            Z
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '22px', letterSpacing: '4px', color: '#8a716c' }}>
+            <span style={{ fontSize: '22px', letterSpacing: '4px', color: '#7c6a74' }}>
               {SITE_TAGLINE.toUpperCase()}
             </span>
-            <span style={{ fontSize: '38px', fontWeight: 700, color: '#2C211D' }}>{SITE_NAME}</span>
+            <span style={{ fontSize: '38px', fontWeight: 700, color: '#351E28' }}>{SITE_NAME}</span>
           </div>
         </div>
 
         {/* Judul utama */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <span style={{ fontSize: '66px', fontWeight: 700, lineHeight: 1.1, color: '#2C211D' }}>
+          <span style={{ fontSize: '66px', fontWeight: 700, lineHeight: 1.1, color: '#351E28' }}>
             Loket Digital PPOB
           </span>
-          <span style={{ fontSize: '30px', fontWeight: 700, color: '#B4432C' }}>
+          <span style={{ fontSize: '30px', fontWeight: 700, color: '#C93412' }}>
             Transaksi Mudah, Tagihan Beres.
           </span>
-          <span style={{ fontSize: '24px', lineHeight: 1.45, color: '#6B5A53', maxWidth: '940px' }}>
+          <span style={{ fontSize: '24px', lineHeight: 1.45, color: '#66525E', maxWidth: '940px' }}>
             {SITE_DESCRIPTION}
           </span>
         </div>
@@ -74,12 +74,12 @@ export default function OpengraphImage() {
               style={{
                 display: 'flex',
                 borderRadius: '999px',
-                border: '2px solid #E8DDD2',
+                border: '2px solid #C3DFF3',
                 backgroundColor: '#ffffff',
                 padding: '10px 22px',
                 fontSize: '22px',
                 fontWeight: 600,
-                color: '#6B5A53'
+                color: '#66525E'
               }}
             >
               {service}

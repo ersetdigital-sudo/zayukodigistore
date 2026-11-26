@@ -18,31 +18,31 @@ export default function SettingsForm({ settings }: { settings?: SiteSettings }) 
   return (
     <AdminForm action={saveSettingsAction} submitLabel="Simpan pengaturan" cancelHref="/admin">
       {/* ---------- Identitas merek ---------- */}
-      <section className="rounded-xl border border-[#f0efed] p-5">
+      <section className="rounded-xl border border-[#e8f2fa] p-5">
         <SectionHeading
           title="Identitas merek"
           subtitle="Nama situs tampil di blok brand panel operator."
         />
 
         <Field label="Nama situs" htmlFor="name">
-          <TextInput id="name" name="name" defaultValue={brand?.name ?? 'Hesolvian'} required />
+          <TextInput id="name" name="name" defaultValue={brand?.name ?? 'Zayukodigistore'} required />
         </Field>
 
-        <div className="mt-4 rounded-lg border border-[#f0efed] bg-[#fafaf9] px-4 py-3">
-          <p className="text-[11.5px] font-semibold uppercase tracking-wide text-[#a8a29e]">
+        <div className="mt-4 rounded-lg border border-[#e8f2fa] bg-[#f6fbff] px-4 py-3">
+          <p className="text-[11.5px] font-semibold uppercase tracking-wide text-[#a39aa0]">
             Tagline (diatur di kode)
           </p>
-          <p className="mt-1 text-[13px] font-semibold text-[#1d1c18]">{SITE_TAGLINE}</p>
+          <p className="mt-1 text-[13px] font-semibold text-[#261620]">{SITE_TAGLINE}</p>
         </div>
       </section>
 
       {/* ---------- Kontak ---------- */}
-      <section className="rounded-xl border border-[#f0efed] p-5">
+      <section className="rounded-xl border border-[#e8f2fa] p-5">
         <SectionHeading title="Kontak" subtitle="Dipakai di footer dan halaman Bantuan." />
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Field label="Email" htmlFor="email">
-            <TextInput id="email" name="email" type="email" defaultValue={contact?.email ?? ''} placeholder="cs@hesolvian.id" />
+            <TextInput id="email" name="email" type="email" defaultValue={contact?.email ?? ''} placeholder="cs@zayukodigistore.com" />
           </Field>
 
           <Field label="Telepon" htmlFor="phone">

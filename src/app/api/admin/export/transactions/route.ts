@@ -72,7 +72,7 @@ export async function GET() {
   return new Response(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="hesolvian-transaksi-${stamp}.csv"`,
+      'Content-Disposition': `attachment; filename="zayukodigistore-transaksi-${stamp}.csv"`,
       'Cache-Control': 'no-store'
     }
   });

@@ -15,7 +15,7 @@ export function supabaseAdmin(): SupabaseClient {
   if (!cached) {
     cached = createClient(env.supabaseUrl, env.supabaseServiceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-      global: { headers: { 'x-application-name': 'hesolvian-admin' } }
+      global: { headers: { 'x-application-name': 'zayukodigistore-admin' } }
     });
   }
   return cached;

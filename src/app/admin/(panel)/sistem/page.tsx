@@ -4,7 +4,7 @@ import { Alert, PageHeader } from '@/components/admin/ui';
 import { getSiteSettings } from '@/lib/queries';
 
 export const metadata: Metadata = {
-  title: 'Pengaturan Sistem — Panel Admin Hesolvian',
+  title: 'Pengaturan Sistem — Panel Admin Zayukodigistore',
   robots: { index: false, follow: false }
 };
 

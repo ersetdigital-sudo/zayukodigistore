@@ -132,14 +132,14 @@ export default function TransactionCreateForm({ productLabels = [] }: { productL
         </Field>
       </div>
 
-      <div className="flex items-center justify-between rounded-xl border border-[#f0d9d2] bg-[#fdf3f0] px-5 py-4">
+      <div className="flex items-center justify-between rounded-xl border border-[#ffd5c8] bg-[#fff3ef] px-5 py-4">
         <div>
-          <p className="text-[12px] font-semibold text-[#9e3823]">Total yang akan tercatat</p>
-          <p className="mt-1 text-[11.5px] text-[#8a716c]">
+          <p className="text-[12px] font-semibold text-[#4f2d3d]">Total yang akan tercatat</p>
+          <p className="mt-1 text-[11.5px] text-[#7c6a74]">
             ({formatNumber(unitPrice)} × {qty}) + {formatNumber(adminFee)} − {formatNumber(discount)}
           </p>
         </div>
-        <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-[#7e210e]">
+        <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-[#351e28]">
           {formatRupiah(total)}
         </p>
       </div>

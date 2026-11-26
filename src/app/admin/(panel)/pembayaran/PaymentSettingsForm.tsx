@@ -24,7 +24,7 @@ export default function PaymentSettingsForm({ settings }: { settings: PaymentSet
       cancelHref="/admin"
     >
       {/* ---------- QRIS ---------- */}
-      <section className="rounded-xl border border-[#f0efed] p-5">
+      <section className="rounded-xl border border-[#e8f2fa] p-5">
         <SectionHeading
           title="QRIS"
           subtitle="Cukup unggah gambar QRIS-nya — disimpan di Supabase Storage dan ditampilkan di kartu pembayaran pelanggan."
@@ -54,7 +54,7 @@ export default function PaymentSettingsForm({ settings }: { settings: PaymentSet
       </section>
 
       {/* ---------- Transfer bank ---------- */}
-      <section className="rounded-xl border border-[#f0efed] p-5">
+      <section className="rounded-xl border border-[#e8f2fa] p-5">
         <SectionHeading
           title="Transfer bank"
           subtitle="Rekening tujuan yang dapat dipilih pelanggan saat membayar lewat transfer manual."
@@ -72,10 +72,10 @@ export default function PaymentSettingsForm({ settings }: { settings: PaymentSet
       </section>
 
       {/* ---------- Tunai ---------- */}
-      <section className="rounded-xl border border-[#f0efed] p-5">
+      <section className="rounded-xl border border-[#e8f2fa] p-5">
         <SectionHeading
           title="Tunai / agen"
-          subtitle="Pembayaran langsung di agen mitra Hesolvian."
+          subtitle="Pembayaran langsung di agen mitra Zayukodigistore."
         />
 
         <div className="mb-5">
@@ -91,7 +91,7 @@ export default function PaymentSettingsForm({ settings }: { settings: PaymentSet
             id="tunai_note"
             name="tunai_note"
             defaultValue={tunai.note}
-            placeholder="Bayar tunai di agen Hesolvian terdekat dengan menyebut ID transaksi."
+            placeholder="Bayar tunai di agen Zayukodigistore terdekat dengan menyebut ID transaksi."
           />
         </Field>
       </section>

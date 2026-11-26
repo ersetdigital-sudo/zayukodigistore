@@ -32,8 +32,8 @@ export const CATEGORIES_DATA: CategoryData[] = [
     name: 'Pulsa',
     desc: 'Semua operator, harga terbaik',
     iconName: 'smartphone',
-    iconBg: '#FFEAE4',
-    iconColor: '#E2694A',
+    iconBg: '#FFE8E1',
+    iconColor: '#FF5C34',
     field: {
       label: 'Nomor Handphone',
       ph: '08xxxxxxxxxx',

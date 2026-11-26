@@ -37,9 +37,9 @@ const STATUS_META: Record<
   },
   processing: {
     label: 'Diproses Provider',
-    badgeBg: 'bg-[#FCEAE5]',
-    badgeColor: 'text-[#B4432C]',
-    accentBg: 'bg-[#B4432C]',
+    badgeBg: 'bg-[#FFE6DF]',
+    badgeColor: 'text-[#C93412]',
+    accentBg: 'bg-[#C93412]',
     activeStep: 3,
     progress: 'Sedang Diproses • 3 dari 4 tahap'
   },
@@ -140,7 +140,7 @@ export function toPublicRecord(row: TransactionRow): TransactionRecord {
     categoryCode: row.category_id.toUpperCase(),
     product: row.product_label || categoryName,
     custId: row.customer_id || '-',
-    custName: row.customer_name?.trim() || 'Pelanggan Hesolvian',
+    custName: row.customer_name?.trim() || 'Pelanggan Zayukodigistore',
     tarif: 'Reguler / Prabayar',
     refCode: `REF-${row.category_id.toUpperCase()}-${row.id}`,
     priceBase: row.unit_price * row.qty,

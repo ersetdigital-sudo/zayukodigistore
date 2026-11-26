@@ -22,7 +22,7 @@ delete from public.transactions;
 
 -- 4. Rapikan pengaturan situs: hanya `name` yang masih dipakai.
 update public.site_settings
-   set value = jsonb_build_object('name', coalesce(value->>'name', 'Hesolvian'))
+   set value = jsonb_build_object('name', coalesce(value->>'name', 'Zayukodigistore'))
  where key = 'brand';
 
 -- Metadata SEO, logo, favicon, dan tagline kini konstanta di src/lib/site.ts.

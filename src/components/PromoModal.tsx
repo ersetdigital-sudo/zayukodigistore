@@ -17,7 +17,7 @@ export const PromoModal: React.FC<PromoModalProps> = ({
 
   const promos = [
     {
-      code: 'HESOLHEMAT',
+      code: 'ZAYUKOHEMAT',
       title: 'Diskon Spesial Kliring Rp1.250',
       desc: 'Potongan langsung untuk transaksi Token PLN & PDAM dengan pembayaran QRIS Dinamis.',
       minTrx: 'Rp50.000',
@@ -41,19 +41,19 @@ export const PromoModal: React.FC<PromoModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#ece7e1] flex flex-col max-h-[85vh]">
+      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#cde8fa] flex flex-col max-h-[85vh]">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#f8f3ec] border-b border-[#ece7e1] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#e5f3ff] border-b border-[#cde8fa] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#7e210e] text-[22px]">sell</span>
-            <h3 className="font-['Newsreader'] text-xl font-bold text-[#1d1c18]">
+            <span className="material-symbols-outlined text-[#351e28] text-[22px]">sell</span>
+            <h3 className="font-['Newsreader'] text-xl font-bold text-[#261620]">
               Promo &amp; Voucher Ledger Aktif
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-[#ece7e1] flex items-center justify-center text-[#57423d] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-[#cde8fa] flex items-center justify-center text-[#4b3641] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -64,30 +64,30 @@ export const PromoModal: React.FC<PromoModalProps> = ({
           {promos.map((promo) => (
             <div
               key={promo.code}
-              className="p-4 rounded-2xl bg-[#fef9f2] border border-[#dec0ba]/60 space-y-3 relative overflow-hidden"
+              className="p-4 rounded-2xl bg-[#eef8ff] border border-[#b7d3e6]/60 space-y-3 relative overflow-hidden"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-['Newsreader'] text-lg font-bold text-[#1d1c18]">
+                    <span className="font-['Newsreader'] text-lg font-bold text-[#261620]">
                       {promo.title}
                     </span>
-                    <span className="text-[10px] uppercase font-bold text-[#7e210e] bg-[#ffdad3] px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] uppercase font-bold text-[#351e28] bg-[#ffdad0] px-2 py-0.5 rounded-full">
                       {promo.badge}
                     </span>
                   </div>
-                  <p className="font-['Manrope'] text-[12px] text-[#57423d] mt-1 leading-relaxed">
+                  <p className="font-['Manrope'] text-[12px] text-[#4b3641] mt-1 leading-relaxed">
                     {promo.desc}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#ece7e1] flex items-center justify-between">
-                <div className="font-['Manrope'] text-[11px] text-[#8a716c]">
-                  Min. Trx: <strong className="text-[#1d1c18]">{promo.minTrx}</strong>
+              <div className="pt-2 border-t border-[#cde8fa] flex items-center justify-between">
+                <div className="font-['Manrope'] text-[11px] text-[#7c6a74]">
+                  Min. Trx: <strong className="text-[#261620]">{promo.minTrx}</strong>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[13px] font-bold text-[#7e210e] bg-white px-2.5 py-1 rounded-lg border border-[#dec0ba]">
+                  <span className="font-mono text-[13px] font-bold text-[#351e28] bg-white px-2.5 py-1 rounded-lg border border-[#b7d3e6]">
                     {promo.code}
                   </span>
                   <button
@@ -98,7 +98,7 @@ export const PromoModal: React.FC<PromoModalProps> = ({
                       showToast(`Kode promo ${promo.code} disalin!`);
                       onClose();
                     }}
-                    className="bg-[#7e210e] hover:bg-[#9e3823] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer"
+                    className="bg-[#351e28] hover:bg-[#4f2d3d] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer"
                   >
                     Gunakan
                   </button>

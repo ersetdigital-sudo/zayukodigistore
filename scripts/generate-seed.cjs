@@ -16,7 +16,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const TMP = os.tmpdir();
-const GEN = path.join(TMP, 'hesolvian-seedgen');
+const GEN = path.join(TMP, 'zayukodigistore-seedgen');
 
 // Kompilasi sumber TypeScript ke JS agar bisa di-require dari script CJS ini.
 fs.rmSync(GEN, { recursive: true, force: true });
@@ -102,21 +102,21 @@ out.push(
 
 /* ---------------- site_settings ---------------- */
 const brand = {
-  name: 'Hesolvian',
-  tagline: 'PPOB Ledger',
+  name: 'Zayukodigistore',
+  tagline: 'Loket Digital Terpadu',
   logo_url: null,
   logo_public_id: null,
   favicon_url: null,
   favicon_public_id: null
 };
 const contact = {
-  email: 'cs@hesolvian.id',
-  phone: '0812-8829-4910',
-  whatsapp: '6281288294910',
-  address: 'Jl. Melati No. 42, Jakarta Selatan'
+  email: 'cs@zayukodigistore.com',
+  phone: '',
+  whatsapp: '',
+  address: ''
 };
 const seo = {
-  title: 'Hesolvian PPOB Ledger - Lacak Transaksi',
+  title: 'Zayukodigistore - Lacak Transaksi',
   description: 'Platform loket pembayaran multiaset dan PPOB terpadu.',
   og_image_url: null,
   og_image_public_id: null
@@ -258,7 +258,7 @@ const articles = [
   [
     'Panduan Lengkap Isi Token Listrik PLN',
     'panduan-isi-token-listrik',
-    'Langkah demi langkah mengisi token listrik prabayar lewat Hesolvian, dari input ID meter sampai token masuk.',
+    'Langkah demi langkah mengisi token listrik prabayar lewat Zayukodigistore, dari input ID meter sampai token masuk.',
     'published'
   ],
   [
@@ -318,7 +318,7 @@ const parts = ['seed_core.sql', 'seed_tx.sql', 'seed_content.sql'].map((f) =>
 );
 const banner = [
   '-- ============================================================',
-  '-- Hesolvian PPOB Ledger — seed data awal',
+  '-- Zayukodigistore — seed data awal',
   '-- Dibuat otomatis oleh scripts/generate-seed.cjs — jangan diedit manual.',
   '-- Jalankan setelah supabase/migrations/0001_admin_schema.sql.',
   '-- Semua statement bersifat idempotent (on conflict do nothing).',

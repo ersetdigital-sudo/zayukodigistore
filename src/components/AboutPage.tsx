@@ -1,3 +1,4 @@
+import { waLink } from '@/lib/site';
 import React from 'react';
 
 interface AboutPageProps {
@@ -39,8 +40,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
       title: 'Merakyat',
       desc: 'Harga kompetitif dengan promo rutin, supaya layanan pembayaran digital terjangkau siapa saja.',
       icon: 'volunteer_activism',
-      bg: '#FCEAE5',
-      color: '#B4432C'
+      bg: '#FFE6DF',
+      color: '#C93412'
     }
   ];
 
@@ -48,7 +49,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
     {
       year: 'Loket',
       title: 'Dimulai dari kebutuhan loket',
-      desc: 'Hesolvian tumbuh dari kebutuhan sederhana: satu tempat untuk membayar semua tagihan tanpa antre dan tanpa ribet registrasi berlapis.'
+      desc: 'Zayukodigistore tumbuh dari kebutuhan sederhana: satu tempat untuk membayar semua tagihan tanpa antre dan tanpa ribet registrasi berlapis.'
     },
     {
       year: 'Jaringan',
@@ -63,38 +64,38 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
   ];
 
   return (
-    <div className="w-full font-['Plus_Jakarta_Sans',sans-serif] text-[#2C211D] animate-in fade-in duration-200">
+    <div className="w-full font-['Plus_Jakarta_Sans',sans-serif] text-[#351E28] animate-in fade-in duration-200">
       {/* ======================================================== */}
       {/* 1. HERO SECTION */}
       {/* ======================================================== */}
-      <section className="bg-gradient-to-b from-[#F3EADF] via-[#FBF6EF] to-[#FBF6EF] border-b border-[#E8DDD2] pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12">
+      <section className="bg-gradient-to-b from-[#DDF0FF] via-[#EEF8FF] to-[#EEF8FF] border-b border-[#C3DFF3] pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12">
         <div className="max-w-[1200px] mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[12px] text-[#8a716c] font-medium mb-4">
+          <div className="flex items-center gap-2 text-[12px] text-[#7c6a74] font-medium mb-4">
             <button
               type="button"
               onClick={onGoHome}
-              className="hover:text-[#B4432C] transition-colors cursor-pointer"
+              className="hover:text-[#C93412] transition-colors cursor-pointer"
             >
               Beranda
             </button>
             <span>/</span>
-            <span className="text-[#2C211D] font-bold">Tentang Hesolvian</span>
+            <span className="text-[#351E28] font-bold">Tentang Zayukodigistore</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 bg-[#FCEAE5] text-[#B4432C] px-3.5 py-1.5 rounded-full text-[12px] font-bold border border-[#F5A896]/40 shadow-xs">
+              <div className="inline-flex items-center gap-2 bg-[#FFE6DF] text-[#C93412] px-3.5 py-1.5 rounded-full text-[12px] font-bold border border-[#FF9D85]/40 shadow-xs">
                 <span className="material-symbols-outlined text-[16px]">storefront</span>
                 <span>Tentang Kami</span>
               </div>
 
-              <h1 className="font-['Newsreader'] text-3xl sm:text-5xl font-extrabold text-[#2C211D] tracking-tight leading-[1.15]">
-                Semua Pembayaran <span className="text-[#B4432C]">Lebih Mudah.</span>
+              <h1 className="font-['Newsreader'] text-3xl sm:text-5xl font-extrabold text-[#351E28] tracking-tight leading-[1.15]">
+                Semua Pembayaran <span className="text-[#C93412]">Lebih Mudah.</span>
               </h1>
 
-              <p className="text-[14px] sm:text-[16px] text-[#6B5A53] leading-relaxed font-['Manrope'] max-w-xl">
-                Hesolvian adalah platform loket pembayaran multiaset dan PPOB terpadu. Kami
+              <p className="text-[14px] sm:text-[16px] text-[#66525E] leading-relaxed font-['Manrope'] max-w-xl">
+                Zayukodigistore adalah platform loket pembayaran multiaset dan PPOB terpadu. Kami
                 menghubungkan pelanggan dengan operator, PLN, PDAM, BPJS, penyedia internet, dan
                 dompet digital melalui satu alur transaksi yang cepat, aman, dan transparan.
               </p>
@@ -103,17 +104,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
                 <button
                   type="button"
                   onClick={onGoToCekTransaksi}
-                  className="inline-flex items-center justify-center gap-2 bg-[#B4432C] hover:bg-[#8E3220] text-white text-[13.5px] font-bold px-6 py-3 rounded-xl shadow-md transition-all active:scale-[0.985] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#C93412] hover:bg-[#A52A0C] text-white text-[13.5px] font-bold px-6 py-3 rounded-xl shadow-md transition-all active:scale-[0.985] cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[18px]">search_check</span>
                   <span>Lacak Transaksi</span>
                 </button>
 
                 <a
-                  href="https://wa.me/6281200110022"
+                  href={waLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#FCEAE5] text-[#B4432C] border-2 border-[#B4432C] text-[13.5px] font-bold px-6 py-3 rounded-xl transition-all"
+                  className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#FFE6DF] text-[#C93412] border-2 border-[#C93412] text-[13.5px] font-bold px-6 py-3 rounded-xl transition-all"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>
                   <span>Hubungi Kami</span>
@@ -123,39 +124,39 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
 
             {/* Right card */}
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#E8DDD2] shadow-[0_8px_30px_rgba(44,33,29,0.06)] space-y-5">
+              <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#C3DFF3] shadow-[0_8px_30px_rgba(53,30,40,0.06)] space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E2694A] to-[#B4432C] flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
-                    H
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF5C34] to-[#C93412] flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
+                    Z
                   </div>
                   <div>
-                    <div className="text-[17px] font-extrabold text-[#2C211D] tracking-tight">
-                      Hesolvian
+                    <div className="text-[17px] font-extrabold text-[#351E28] tracking-tight">
+                      Zayukodigistore
                     </div>
-                    <div className="text-[11px] text-[#9B8A82]">
+                    <div className="text-[11px] text-[#8E7B86]">
                       Loket Resmi PPOB &amp; Multiaset Transaksi
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2.5 text-[12.5px]">
-                  <div className="flex justify-between items-center gap-3 p-2.5 bg-[#FBF6EF] rounded-xl">
-                    <span className="text-[#6B5A53]">Badan Penyelenggara</span>
-                    <span className="font-bold text-[#2C211D] text-right">
-                      PT Hesolvian Pembayaran Nusantara
+                  <div className="flex justify-between items-center gap-3 p-2.5 bg-[#EEF8FF] rounded-xl">
+                    <span className="text-[#66525E]">Badan Penyelenggara</span>
+                    <span className="font-bold text-[#351E28] text-right">
+                      Zayukodigistore
                     </span>
                   </div>
-                  <div className="flex justify-between items-center gap-3 p-2.5 bg-[#FBF6EF] rounded-xl">
-                    <span className="text-[#6B5A53]">Metode Pembayaran</span>
+                  <div className="flex justify-between items-center gap-3 p-2.5 bg-[#EEF8FF] rounded-xl">
+                    <span className="text-[#66525E]">Metode Pembayaran</span>
                     <span className="font-bold text-[#1F7A54]">QRIS Otomatis 24 Jam</span>
                   </div>
-                  <div className="flex justify-between items-center gap-3 p-2.5 bg-[#FBF6EF] rounded-xl">
-                    <span className="text-[#6B5A53]">Kanal Dukungan</span>
-                    <span className="font-bold text-[#2C211D]">WhatsApp &amp; Email</span>
+                  <div className="flex justify-between items-center gap-3 p-2.5 bg-[#EEF8FF] rounded-xl">
+                    <span className="text-[#66525E]">Kanal Dukungan</span>
+                    <span className="font-bold text-[#351E28]">WhatsApp &amp; Email</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#9B8A82] leading-relaxed pt-1 border-t border-[#F2EDE6]">
+                <p className="text-[11px] text-[#8E7B86] leading-relaxed pt-1 border-t border-[#D7EFFF]">
                   Dokumen legalitas dan perizinan usaha tersedia atas permintaan melalui
                   Customer Care resmi kami.
                 </p>
@@ -168,21 +169,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
       {/* ======================================================== */}
       {/* 2. STATS */}
       {/* ======================================================== */}
-      <section className="bg-white border-b border-[#E8DDD2]">
+      <section className="bg-white border-b border-[#C3DFF3]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="bg-[#FBF6EF] border border-[#E8DDD2] rounded-2xl p-5 text-center"
+                className="bg-[#EEF8FF] border border-[#C3DFF3] rounded-2xl p-5 text-center"
               >
-                <div className="w-11 h-11 rounded-xl bg-white border border-[#E8DDD2] text-[#B4432C] flex items-center justify-center mx-auto mb-3">
+                <div className="w-11 h-11 rounded-xl bg-white border border-[#C3DFF3] text-[#C93412] flex items-center justify-center mx-auto mb-3">
                   <span className="material-symbols-outlined text-[22px]">{s.icon}</span>
                 </div>
-                <div className="font-['Newsreader'] text-2xl sm:text-3xl font-extrabold text-[#2C211D] tracking-tight">
+                <div className="font-['Newsreader'] text-2xl sm:text-3xl font-extrabold text-[#351E28] tracking-tight">
                   {s.value}
                 </div>
-                <div className="text-[11.5px] sm:text-[12px] text-[#6B5A53] font-semibold mt-1 leading-snug">
+                <div className="text-[11.5px] sm:text-[12px] text-[#66525E] font-semibold mt-1 leading-snug">
                   {s.label}
                 </div>
               </div>
@@ -196,10 +197,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
       {/* ======================================================== */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
         <div className="max-w-xl mb-8">
-          <div className="text-[11px] sm:text-[12px] font-bold uppercase tracking-wider text-[#B4432C]">
+          <div className="text-[11px] sm:text-[12px] font-bold uppercase tracking-wider text-[#C93412]">
             Perjalanan Kami
           </div>
-          <h2 className="font-['Newsreader'] text-2xl sm:text-3xl font-extrabold text-[#2C211D] tracking-tight mt-1">
+          <h2 className="font-['Newsreader'] text-2xl sm:text-3xl font-extrabold text-[#351E28] tracking-tight mt-1">
             Dari Loket Kecil ke Platform Terpadu
           </h2>
         </div>
@@ -208,13 +209,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
           {milestones.map((m) => (
             <div
               key={m.title}
-              className="bg-white border border-[#E8DDD2] rounded-2xl p-6 hover:shadow-md transition-shadow"
+              className="bg-white border border-[#C3DFF3] rounded-2xl p-6 hover:shadow-md transition-shadow"
             >
-              <div className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FCEAE5] text-[#B4432C] text-[11px] font-bold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FFE6DF] text-[#C93412] text-[11px] font-bold uppercase tracking-wider mb-3">
                 {m.year}
               </div>
-              <h3 className="text-[15px] font-bold text-[#2C211D] mb-2">{m.title}</h3>
-              <p className="text-[12.5px] text-[#6B5A53] leading-relaxed">{m.desc}</p>
+              <h3 className="text-[15px] font-bold text-[#351E28] mb-2">{m.title}</h3>
+              <p className="text-[12.5px] text-[#66525E] leading-relaxed">{m.desc}</p>
             </div>
           ))}
         </div>
@@ -223,13 +224,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
       {/* ======================================================== */}
       {/* 4. VALUES */}
       {/* ======================================================== */}
-      <section className="bg-[#FBF6EF] border-y border-[#E8DDD2]">
+      <section className="bg-[#EEF8FF] border-y border-[#C3DFF3]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <h2 className="font-['Newsreader'] text-2xl sm:text-3xl font-extrabold text-[#2C211D] tracking-tight">
+            <h2 className="font-['Newsreader'] text-2xl sm:text-3xl font-extrabold text-[#351E28] tracking-tight">
               Nilai yang Kami Pegang
             </h2>
-            <p className="text-[14px] text-[#6B5A53] mt-2 font-['Manrope']">
+            <p className="text-[14px] text-[#66525E] mt-2 font-['Manrope']">
               Prinsip yang kami jaga di setiap transaksi yang Anda percayakan.
             </p>
           </div>
@@ -238,7 +239,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
             {values.map((v) => (
               <div
                 key={v.title}
-                className="bg-white border border-[#E8DDD2] rounded-2xl p-6 text-center hover:shadow-md transition-shadow"
+                className="bg-white border border-[#C3DFF3] rounded-2xl p-6 text-center hover:shadow-md transition-shadow"
               >
                 <div
                   className="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center"
@@ -246,8 +247,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
                 >
                   <span className="material-symbols-outlined text-[28px]">{v.icon}</span>
                 </div>
-                <h3 className="text-[15px] font-bold text-[#2C211D] mb-2">{v.title}</h3>
-                <p className="text-[13px] text-[#6B5A53] leading-relaxed">{v.desc}</p>
+                <h3 className="text-[15px] font-bold text-[#351E28] mb-2">{v.title}</h3>
+                <p className="text-[13px] text-[#66525E] leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -258,7 +259,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
       {/* 5. CTA BANNER */}
       {/* ======================================================== */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
-        <div className="bg-gradient-to-r from-[#B4432C] via-[#943420] to-[#711700] rounded-3xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="bg-gradient-to-r from-[#C93412] via-[#A52A0C] to-[#351E28] rounded-3xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="font-['Newsreader'] text-2xl sm:text-3xl font-bold">
               Siap Bertransaksi Bersama Kami?
@@ -273,7 +274,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
             <button
               type="button"
               onClick={onGoHome}
-              className="w-full sm:w-auto bg-white hover:bg-[#FBF6EF] text-[#B4432C] px-6 py-3 rounded-xl font-bold text-[13.5px] transition-all cursor-pointer shadow-md active:scale-95"
+              className="w-full sm:w-auto bg-white hover:bg-[#EEF8FF] text-[#C93412] px-6 py-3 rounded-xl font-bold text-[13.5px] transition-all cursor-pointer shadow-md active:scale-95"
             >
               Mulai Transaksi
             </button>

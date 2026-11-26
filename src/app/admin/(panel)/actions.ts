@@ -423,7 +423,7 @@ export async function saveSettingsAction(
   // Hanya identitas minimum + kontak yang tersimpan. Logo, favicon, tagline,
   // dan metadata SEO adalah konstanta di src/lib/site.ts.
   const brand = {
-    name: text(formData, 'name', 'Hesolvian')
+    name: text(formData, 'name', 'Zayukodigistore')
   };
 
   const contact = {

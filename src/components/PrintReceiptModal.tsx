@@ -43,19 +43,19 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs font-['Plus_Jakarta_Sans',sans-serif]">
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#ece7e1] flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#cde8fa] flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="px-5 sm:px-6 py-4 bg-[#f8f3ec] border-b border-[#ece7e1] flex items-center justify-between sticky top-0 z-10">
+        <div className="px-5 sm:px-6 py-4 bg-[#e5f3ff] border-b border-[#cde8fa] flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[#7e210e] text-[22px]">receipt_long</span>
-            <h3 className="text-[17px] font-bold text-[#1d1c18]">
+            <span className="material-symbols-outlined text-[#351e28] text-[22px]">receipt_long</span>
+            <h3 className="text-[17px] font-bold text-[#261620]">
               Kuitansi / Struk Pembayaran Sah
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-[#ece7e1] flex items-center justify-center text-[#57423d] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-[#cde8fa] flex items-center justify-center text-[#4b3641] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -63,18 +63,18 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
 
         {/* Modal Printable Content */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-4" id="printable-receipt">
-          <div className="border border-dashed border-[#8a716c] p-4 sm:p-6 rounded-2xl bg-[#fef9f2] font-mono text-[12px] space-y-3">
+          <div className="border border-dashed border-[#7c6a74] p-4 sm:p-6 rounded-2xl bg-[#eef8ff] font-mono text-[12px] space-y-3">
             {/* Store brand */}
-            <div className="text-center pb-3 border-b border-dashed border-[#8a716c]/40">
-              <div className="text-base sm:text-lg font-bold text-[#7e210e] tracking-tight">
-                PT HESOLVIAN PEMBAYARAN NUSANTARA
+            <div className="text-center pb-3 border-b border-dashed border-[#7c6a74]/40">
+              <div className="text-base sm:text-lg font-bold text-[#351e28] tracking-tight">
+                ZAYUKODIGISTORE
               </div>
-              <div className="text-[11px] text-[#57423d]">LOKET RESMI PPOB & MULTIASET TRANSAKSI</div>
-              <div className="text-[10px] text-[#8a716c]">SETTLEMENT GATEWAY SERVER ID: 103.14.88.21</div>
+              <div className="text-[11px] text-[#4b3641]">LOKET RESMI PPOB & MULTIASET TRANSAKSI</div>
+              <div className="text-[10px] text-[#7c6a74]">SETTLEMENT GATEWAY SERVER ID: 103.14.88.21</div>
             </div>
 
             {/* Trx metadata */}
-            <div className="space-y-1 text-[#1d1c18]">
+            <div className="space-y-1 text-[#261620]">
               <div className="flex justify-between">
                 <span>NO. TRANSAKSI:</span>
                 <span className="font-bold">{data.id}</span>
@@ -97,10 +97,10 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
               </div>
             </div>
 
-            <div className="border-t border-dashed border-[#8a716c]/40 my-2" />
+            <div className="border-t border-dashed border-[#7c6a74]/40 my-2" />
 
             {/* Customer Details */}
-            <div className="space-y-1 text-[#1d1c18]">
+            <div className="space-y-1 text-[#261620]">
               <div className="flex justify-between">
                 <span>ID PELANGGAN:</span>
                 <span className="font-bold">{data.custId}</span>
@@ -125,21 +125,21 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
 
             {/* Special Token Display if applicable */}
             {data.tokenCode && (
-              <div className="p-3 bg-[#e6e2db]/50 rounded-xl my-3 text-center border border-[#dec0ba]">
-                <div className="text-[10px] uppercase font-bold text-[#7e210e]">
+              <div className="p-3 bg-[#c3e0f4]/50 rounded-xl my-3 text-center border border-[#b7d3e6]">
+                <div className="text-[10px] uppercase font-bold text-[#351e28]">
                   {data.tokenLabel}
                 </div>
-                <div className="text-[16px] sm:text-[18px] font-extrabold tracking-widest text-[#1d1c18] my-1 break-all">
+                <div className="text-[16px] sm:text-[18px] font-extrabold tracking-widest text-[#261620] my-1 break-all">
                   {data.tokenCode}
                 </div>
-                <div className="text-[10px] text-[#57423d]">{data.tokenSub}</div>
+                <div className="text-[10px] text-[#4b3641]">{data.tokenSub}</div>
               </div>
             )}
 
-            <div className="border-t border-dashed border-[#8a716c]/40 my-2" />
+            <div className="border-t border-dashed border-[#7c6a74]/40 my-2" />
 
             {/* Price breakdown */}
-            <div className="space-y-1 text-[#1d1c18]">
+            <div className="space-y-1 text-[#261620]">
               <div className="flex justify-between">
                 <span>HARGA POKOK:</span>
                 <span>{formatRupiah(data.priceBase)}</span>
@@ -149,31 +149,31 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
                 <span>{formatRupiah(data.adminFee)}</span>
               </div>
               {data.discount > 0 && (
-                <div className="flex justify-between text-[#7e210e]">
+                <div className="flex justify-between text-[#351e28]">
                   <span>DISKON PROMO:</span>
                   <span>-{formatRupiah(data.discount)}</span>
                 </div>
               )}
-              <div className="flex justify-between font-bold text-[14px] pt-1 border-t border-[#8a716c]/30">
+              <div className="flex justify-between font-bold text-[14px] pt-1 border-t border-[#7c6a74]/30">
                 <span>TOTAL BAYAR:</span>
-                <span className="text-[#7e210e]">{formatRupiah(data.total)}</span>
+                <span className="text-[#351e28]">{formatRupiah(data.total)}</span>
               </div>
             </div>
 
             {/* Footer security note */}
-            <div className="text-center pt-3 border-t border-dashed border-[#8a716c]/40 space-y-1 text-[10px] text-[#57423d]">
+            <div className="text-center pt-3 border-t border-dashed border-[#7c6a74]/40 space-y-1 text-[10px] text-[#4b3641]">
               <div>STRUK INI ADALAH BUKTI PEMBAYARAN YANG SAH</div>
-              <div>Terima kasih atas kepercayaan Anda menggunakan Hesolvian PPOB.</div>
+              <div>Terima kasih atas kepercayaan Anda menggunakan Zayukodigistore PPOB.</div>
             </div>
           </div>
         </div>
 
         {/* Modal Actions - Fully Responsive on Mobile */}
-        <div className="px-4 sm:px-6 py-3.5 bg-[#f8f3ec] border-t border-[#ece7e1] flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 no-print">
+        <div className="px-4 sm:px-6 py-3.5 bg-[#e5f3ff] border-t border-[#cde8fa] flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 no-print">
           <button
             type="button"
             onClick={onClose}
-            className="sm:order-1 px-4 py-2.5 rounded-xl text-[13px] font-semibold text-[#57423d] hover:bg-[#ece7e1] transition-colors cursor-pointer text-center"
+            className="sm:order-1 px-4 py-2.5 rounded-xl text-[13px] font-semibold text-[#4b3641] hover:bg-[#cde8fa] transition-colors cursor-pointer text-center"
           >
             Tutup
           </button>
@@ -191,7 +191,7 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
           <button
             type="button"
             onClick={handlePrint}
-            className="sm:order-3 bg-[#7e210e] hover:bg-[#9e3823] text-white px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer min-h-[42px]"
+            className="sm:order-3 bg-[#351e28] hover:bg-[#4f2d3d] text-white px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer min-h-[42px]"
           >
             <span className="material-symbols-outlined text-[18px]">print</span>
             <span>Cetak Struk</span>

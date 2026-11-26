@@ -23,7 +23,7 @@ type TabId = 'live' | 'upcoming';
  * COUNTDOWN
  * ============================================================ */
 const CountdownUnit: React.FC<{ value: string }> = ({ value }) => (
-  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-[#2C211D] text-white flex items-center justify-center font-mono font-extrabold text-[13px] sm:text-[14px] tabular-nums">
+  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-[#351E28] text-white flex items-center justify-center font-mono font-extrabold text-[13px] sm:text-[14px] tabular-nums">
     {value}
   </span>
 );
@@ -92,8 +92,8 @@ const ProductCard: React.FC<{
     <article
       className={`snap-start shrink-0 w-[65%] sm:w-[38%] lg:w-[23%] xl:w-[18.5%] bg-white rounded-2xl border p-2.5 sm:p-3 flex flex-col transition-all ${
         isActive
-          ? 'border-[#EFE3DA] shadow-[0_2px_10px_-4px_rgba(44,33,29,0.12)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(180,67,44,0.32)] hover:border-[#E2694A]'
-          : 'border-[#EFE3DA] shadow-[0_1px_4px_rgba(44,33,29,0.05)]'
+          ? 'border-[#D3EBFC] shadow-[0_2px_10px_-4px_rgba(53,30,40,0.12)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(201,52,18,0.32)] hover:border-[#FF5C34]'
+          : 'border-[#D3EBFC] shadow-[0_1px_4px_rgba(53,30,40,0.05)]'
       }`}
     >
       {/* Media area (pengganti foto produk) + badge diskon pojok */}
@@ -101,18 +101,18 @@ const ProductCard: React.FC<{
         className={`relative w-full h-[86px] sm:h-[104px] rounded-xl flex items-center justify-center mb-2.5 overflow-hidden ${
           isActive ? '' : 'grayscale-[35%]'
         }`}
-        style={{ backgroundColor: category?.iconBg ?? '#FBF6EF' }}
+        style={{ backgroundColor: category?.iconBg ?? '#EEF8FF' }}
       >
         <span
           className="material-symbols-outlined text-[36px] sm:text-[44px]"
-          style={{ color: category?.iconColor ?? '#6B5A53' }}
+          style={{ color: category?.iconColor ?? '#66525E' }}
         >
           {category?.iconName ?? 'sell'}
         </span>
 
         <span
           className={`absolute top-0 right-0 text-[10.5px] sm:text-[11.5px] font-extrabold leading-none px-1.5 py-[5px] rounded-bl-xl tabular-nums ${
-            isActive ? 'bg-[#FFD839] text-[#B4432C]' : 'bg-[#EFE3DA] text-[#8a716c]'
+            isActive ? 'bg-[#FFD839] text-[#C93412]' : 'bg-[#D3EBFC] text-[#7c6a74]'
           }`}
         >
           -{discount}%
@@ -122,10 +122,10 @@ const ProductCard: React.FC<{
       </div>
 
       {/* Nama + provider */}
-      <h3 className="text-[12.5px] sm:text-[13px] font-bold text-[#2C211D] leading-snug line-clamp-2 min-h-[33px]">
+      <h3 className="text-[12.5px] sm:text-[13px] font-bold text-[#351E28] leading-snug line-clamp-2 min-h-[33px]">
         {product.name}
       </h3>
-      <div className="text-[10.5px] text-[#9B8A82] mt-0.5 leading-snug line-clamp-1">
+      <div className="text-[10.5px] text-[#8E7B86] mt-0.5 leading-snug line-clamp-1">
         {product.provider}
       </div>
 
@@ -133,12 +133,12 @@ const ProductCard: React.FC<{
       <div className="mt-2">
         <div
           className={`text-[17px] sm:text-[19px] font-extrabold tracking-tight leading-none ${
-            isActive ? 'text-[#E2694A]' : 'text-[#8a716c]'
+            isActive ? 'text-[#FF5C34]' : 'text-[#7c6a74]'
           }`}
         >
           {formatRupiah(product.promoPrice)}
         </div>
-        <div className="text-[10.5px] text-[#9B8A82] line-through mt-1">
+        <div className="text-[10.5px] text-[#8E7B86] line-through mt-1">
           {formatRupiah(product.normalPrice)}
         </div>
       </div>
@@ -146,21 +146,21 @@ const ProductCard: React.FC<{
       {/* Kuota promo (bukan stok fisik) */}
       <div className="mt-2.5">
         <div className="flex items-center justify-between gap-2 text-[10px] mb-1">
-          <span className="text-[#9B8A82] font-semibold whitespace-nowrap">Kuota promo</span>
+          <span className="text-[#8E7B86] font-semibold whitespace-nowrap">Kuota promo</span>
           <span
             className={`font-extrabold tabular-nums whitespace-nowrap ${
-              soldOut ? 'text-[#8a716c]' : isActive ? 'text-[#E2694A]' : 'text-[#9B8A82]'
+              soldOut ? 'text-[#7c6a74]' : isActive ? 'text-[#FF5C34]' : 'text-[#8E7B86]'
             }`}
           >
             {soldOut ? 'Habis' : `${soldPct}%`}
           </span>
         </div>
-        <div className="h-2 w-full rounded-full bg-[#F7E7E0] overflow-hidden">
+        <div className="h-2 w-full rounded-full bg-[#FFE9E2] overflow-hidden">
           <div
             className="h-full rounded-full transition-[width] duration-500"
             style={{
               width: `${soldPct}%`,
-              backgroundColor: soldOut ? '#C9BDB5' : isActive ? '#E2694A' : '#D8CBC2'
+              backgroundColor: soldOut ? '#C4B5BE' : isActive ? '#FF5C34' : '#D3C3CC'
             }}
           />
         </div>
@@ -174,8 +174,8 @@ const ProductCard: React.FC<{
         aria-label={`${ctaLabel} — ${product.name}`}
         className={`mt-3 w-full min-h-[38px] rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 transition-all px-2 ${
           isActive
-            ? 'bg-[#B4432C] hover:bg-[#8E3220] text-white shadow-xs active:scale-[0.98] cursor-pointer'
-            : 'bg-[#FBF6EF] text-[#9B8A82] border border-[#EFE3DA] cursor-not-allowed'
+            ? 'bg-[#C93412] hover:bg-[#A52A0C] text-white shadow-xs active:scale-[0.98] cursor-pointer'
+            : 'bg-[#EEF8FF] text-[#8E7B86] border border-[#D3EBFC] cursor-not-allowed'
         }`}
       >
         <span className="truncate">{ctaLabel}</span>
@@ -281,10 +281,10 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
   if (allProducts.length === 0) return null;
 
   return (
-    <section id="flash-sale-section" className="w-full bg-[#FBF6EF] py-10 sm:py-14">
+    <section id="flash-sale-section" className="w-full bg-[#EEF8FF] py-10 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
         {/* ============ HEADER BAR ============ */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#B4432C] via-[#C2492F] to-[#E2694A] px-3.5 sm:px-5 py-3.5 sm:py-4 shadow-[0_10px_28px_-12px_rgba(180,67,44,0.6)]">
+        <div className="rounded-2xl bg-gradient-to-r from-[#C93412] via-[#D4401F] to-[#FF5C34] px-3.5 sm:px-5 py-3.5 sm:py-4 shadow-[0_10px_28px_-12px_rgba(201,52,18,0.6)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
               <span className="material-symbols-outlined text-[#FFD839] text-[24px] sm:text-[26px] shrink-0">
@@ -310,7 +310,7 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
           </div>
         </div>
 
-        <p className="text-[12.5px] sm:text-[13.5px] text-[#6B5A53] mt-3 font-['Manrope']">
+        <p className="text-[12.5px] sm:text-[13.5px] text-[#66525E] mt-3 font-['Manrope']">
           Promo terbatas, harga spesial untuk waktu terbatas.
         </p>
 
@@ -329,14 +329,14 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
                   }}
                   className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] sm:text-[12.5px] font-bold transition-all cursor-pointer ${
                     isOn
-                      ? 'bg-[#B4432C] text-white shadow-[0_4px_12px_-4px_rgba(180,67,44,0.5)]'
-                      : 'bg-white text-[#6B5A53] border border-[#EFE3DA] hover:text-[#2C211D] hover:bg-[#F3EADF]'
+                      ? 'bg-[#C93412] text-white shadow-[0_4px_12px_-4px_rgba(201,52,18,0.5)]'
+                      : 'bg-white text-[#66525E] border border-[#D3EBFC] hover:text-[#351E28] hover:bg-[#DDF0FF]'
                   }`}
                 >
                   <span className="whitespace-nowrap">{t.label}</span>
                   <span
                     className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums ${
-                      isOn ? 'bg-white/25 text-white' : 'bg-[#F2EDE6] text-[#6B5A53]'
+                      isOn ? 'bg-white/25 text-white' : 'bg-[#D7EFFF] text-[#66525E]'
                     }`}
                   >
                     {t.count}
@@ -359,8 +359,8 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
                     onClick={() => setSelectedSessionId(s.id)}
                     className={`shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11.5px] sm:text-[12px] font-bold transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-[#FCEAE5] border-[#B4432C] text-[#B4432C]'
-                        : 'bg-white border-[#EFE3DA] text-[#6B5A53] hover:text-[#2C211D]'
+                        ? 'bg-[#FFE6DF] border-[#C93412] text-[#C93412]'
+                        : 'bg-white border-[#D3EBFC] text-[#66525E] hover:text-[#351E28]'
                     }`}
                   >
                     {isLive && (
@@ -372,7 +372,7 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
                     </span>
                     <span
                       className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap ${
-                        isLive ? 'bg-[#1F7A54] text-white' : 'bg-[#F2EDE6] text-[#6B5A53]'
+                        isLive ? 'bg-[#1F7A54] text-white' : 'bg-[#D7EFFF] text-[#66525E]'
                       }`}
                     >
                       {isLive ? 'Berlangsung' : s.dayLabel}
@@ -382,7 +382,7 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
               })}
             </div>
           ) : (
-            <div className="bg-white border border-[#EFE3DA] rounded-2xl px-4 py-3.5 text-[12.5px] text-[#9B8A82]">
+            <div className="bg-white border border-[#D3EBFC] rounded-2xl px-4 py-3.5 text-[12.5px] text-[#8E7B86]">
               {effectiveTab === 'live'
                 ? 'Tidak ada sesi yang sedang berlangsung saat ini.'
                 : 'Belum ada sesi berikutnya yang terjadwal.'}
@@ -399,8 +399,8 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
             aria-label="Produk sebelumnya"
             className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
               canLeft
-                ? 'bg-white border-[#EFE3DA] text-[#2C211D] hover:bg-[#FCEAE5] hover:border-[#B4432C] hover:text-[#B4432C] cursor-pointer'
-                : 'bg-[#FBF6EF] border-[#EFE3DA]/70 text-[#C9BDB5] cursor-not-allowed'
+                ? 'bg-white border-[#D3EBFC] text-[#351E28] hover:bg-[#FFE6DF] hover:border-[#C93412] hover:text-[#C93412] cursor-pointer'
+                : 'bg-[#EEF8FF] border-[#D3EBFC]/70 text-[#C4B5BE] cursor-not-allowed'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">chevron_left</span>
@@ -412,8 +412,8 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
             aria-label="Produk berikutnya"
             className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
               canRight
-                ? 'bg-white border-[#EFE3DA] text-[#2C211D] hover:bg-[#FCEAE5] hover:border-[#B4432C] hover:text-[#B4432C] cursor-pointer'
-                : 'bg-[#FBF6EF] border-[#EFE3DA]/70 text-[#C9BDB5] cursor-not-allowed'
+                ? 'bg-white border-[#D3EBFC] text-[#351E28] hover:bg-[#FFE6DF] hover:border-[#C93412] hover:text-[#C93412] cursor-pointer'
+                : 'bg-[#EEF8FF] border-[#D3EBFC]/70 text-[#C4B5BE] cursor-not-allowed'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">chevron_right</span>
@@ -435,7 +435,7 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
               />
             ))
           ) : (
-            <div className="w-full bg-white border border-[#EFE3DA] rounded-2xl px-4 py-6 text-center text-[12.5px] text-[#9B8A82]">
+            <div className="w-full bg-white border border-[#D3EBFC] rounded-2xl px-4 py-6 text-center text-[12.5px] text-[#8E7B86]">
               Belum ada produk promo pada sesi ini.
             </div>
           )}

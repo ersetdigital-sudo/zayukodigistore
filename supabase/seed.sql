@@ -1,5 +1,5 @@
 -- ============================================================
--- Hesolvian PPOB Ledger — seed data awal
+-- Zayukodigistore — seed data awal
 -- Dibuat otomatis oleh scripts/generate-seed.cjs — jangan diedit manual.
 -- Jalankan setelah supabase/migrations/0001_admin_schema.sql.
 -- Semua statement bersifat idempotent (on conflict do nothing).
@@ -103,9 +103,9 @@ insert into public.flash_sales (name, provider, category_id, target_label, norma
 ('Top Up DANA 100.000', 'DANA', 'emoney', 'Top Up 100.000', 101000, 96000, null, 70, 0, 'flash-15', '15:00', '17:00', null, 'active', 14)
 on conflict (session_id, name, provider) do nothing;
 insert into public.site_settings (key, value) values
-('brand', '{"name":"Hesolvian","tagline":"PPOB Ledger","logo_url":null,"logo_public_id":null,"favicon_url":null,"favicon_public_id":null}'::jsonb),
-('contact', '{"email":"cs@hesolvian.id","phone":"0812-8829-4910","whatsapp":"6281288294910","address":"Jl. Melati No. 42, Jakarta Selatan"}'::jsonb),
-('seo', '{"title":"Hesolvian PPOB Ledger - Lacak Transaksi","description":"Platform loket pembayaran multiaset dan PPOB terpadu.","og_image_url":null,"og_image_public_id":null}'::jsonb)
+('brand', '{"name":"Zayukodigistore","tagline":"Loket Digital Terpadu","logo_url":null,"logo_public_id":null,"favicon_url":null,"favicon_public_id":null}'::jsonb),
+('contact', '{"email":"cs@zayukodigistore.com","phone":"","whatsapp":"","address":""}'::jsonb),
+('seo', '{"title":"Zayukodigistore - Lacak Transaksi","description":"Platform loket pembayaran multiaset dan PPOB terpadu.","og_image_url":null,"og_image_public_id":null}'::jsonb)
 on conflict (key) do nothing;
 
 insert into public.transactions (id, customer_name, customer_id, category_id, product_label, status, qty, unit_price, admin_fee, discount, total, method, created_at) values
@@ -1114,7 +1114,7 @@ insert into public.transactions (id, customer_name, customer_id, category_id, pr
 on conflict (id) do nothing;
 
 insert into public.articles (title, slug, excerpt, content, cover_image_url, author, status, published_at) values
-('Panduan Lengkap Isi Token Listrik PLN', 'panduan-isi-token-listrik', 'Langkah demi langkah mengisi token listrik prabayar lewat Hesolvian, dari input ID meter sampai token masuk.', '', null, 'Admin', 'published', '2026-09-20T09:00:00.000Z'),
+('Panduan Lengkap Isi Token Listrik PLN', 'panduan-isi-token-listrik', 'Langkah demi langkah mengisi token listrik prabayar lewat Zayukodigistore, dari input ID meter sampai token masuk.', '', null, 'Admin', 'published', '2026-09-20T09:00:00.000Z'),
 ('Cara Melacak Status Transaksi PPOB', 'cara-melacak-status-transaksi', 'Kenali empat tahap audit transaksi: diterima, diproses, dibayar, selesai.', '', null, 'Admin', 'published', '2026-09-20T09:00:00.000Z'),
 ('Tips Aman Bertransaksi di Loket Digital', 'tips-aman-bertransaksi', 'Ciri-ciri mitra resmi, pengecekan hash server, dan kebiasaan yang bikin transaksi aman.', '', null, 'Admin', 'published', '2026-09-20T09:00:00.000Z'),
 ('Jadwal Flash Sale Bulan Ini', 'jadwal-flash-sale-bulan-ini', 'Ringkasan sesi Flash Sale harian beserta kategori produk yang ikut promo.', '', null, 'Admin', 'draft', null)

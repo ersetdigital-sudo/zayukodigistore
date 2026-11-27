@@ -50,7 +50,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
       {/* Archival Sheet Wrapper */}
       <div className="bg-white rounded-3xl shadow-[0_16px_48px_-12px_rgba(53,30,40,0.08)] overflow-hidden transition-all border border-[#C3DFF3]">
         {/* Top Status Accent Bar */}
-        <div className={`h-2.5 w-full ${data.status === 'success' ? 'bg-[#1F7A54]' : data.status === 'processing' ? 'bg-[#C93412]' : 'bg-[#D97706]'}`} />
+        <div className={`h-2.5 w-full ${data.status === 'success' ? 'bg-[#1F7A54]' : data.status === 'processing' ? 'bg-[#FF5C34]' : 'bg-[#D97706]'}`} />
 
         <div className="p-4 sm:p-7 lg:p-10 space-y-6 sm:space-y-8">
           {/* ======================================================== */}
@@ -172,7 +172,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
                           isCompleted
                             ? 'bg-[#1F7A54] text-white ring-4 ring-[#E4F3EC]'
                             : isActive
-                            ? 'bg-[#C93412] text-white ring-4 ring-[#FFE6DF] animate-pulse'
+                            ? 'bg-[#FF5C34] text-[#351E28] ring-4 ring-[#FFE6DF] animate-pulse'
                             : 'bg-white text-[#8E7B86] border-2 border-[#C3DFF3]'
                         }`}
                       >
@@ -227,7 +227,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
                         isCompleted
                           ? 'bg-[#1F7A54] text-white ring-2 ring-[#E4F3EC]'
                           : isActive
-                          ? 'bg-[#C93412] text-white ring-2 ring-[#FFE6DF] animate-pulse'
+                          ? 'bg-[#FF5C34] text-[#351E28] ring-2 ring-[#FFE6DF] animate-pulse'
                           : 'bg-white text-[#8E7B86] border border-[#b7d3e6]'
                       }`}
                     >
@@ -363,7 +363,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
             <div className="bg-gradient-to-r from-[#FFE6DF]/60 via-[#EEF8FF] to-[#FFE6DF]/60 p-5 sm:p-6 rounded-2xl border-2 border-[#C93412]/30 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start sm:items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[#C93412] text-white flex items-center justify-center shrink-0 shadow-xs animate-spin">
+                  <div className="w-11 h-11 rounded-xl bg-[#FF5C34] text-[#351E28] flex items-center justify-center shrink-0 shadow-xs animate-spin">
                     <span className="material-symbols-outlined text-[24px]">sync</span>
                   </div>
                   <div>
@@ -380,7 +380,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
                 <button
                   type="button"
                   onClick={onSyncMutasi}
-                  className="bg-[#C93412] hover:bg-[#A52A0C] text-white px-5 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer self-start sm:self-auto shrink-0"
+                  className="bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] px-5 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer self-start sm:self-auto shrink-0"
                 >
                   <span className="material-symbols-outlined text-[18px]">refresh</span>
                   <span>Cek Status Sekarang</span>
@@ -426,7 +426,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
                   <button
                     type="button"
                     onClick={onCopyToken}
-                    className="w-full md:w-auto bg-[#C93412] hover:bg-[#A52A0C] text-white px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-[13px] sm:text-[14px] font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer min-h-[44px]"
+                    className="w-full md:w-auto bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-[13px] sm:text-[14px] font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer min-h-[44px]"
                   >
                     <span className="material-symbols-outlined text-[18px] sm:text-[20px]">content_copy</span>
                     <span>{data.hasCopyToken ? 'Salin 20 Digit' : 'Salin Serial'}</span>

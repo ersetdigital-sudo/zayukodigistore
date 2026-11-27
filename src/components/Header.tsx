@@ -195,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <span>Beranda Utama</span>
                   </div>
                   {activeTab === 'beranda' && (
-                    <span className="w-2 h-2 rounded-full bg-[#C93412]" />
+                    <span className="w-2 h-2 rounded-full bg-[#FF5C34]" />
                   )}
                 </button>
 
@@ -319,7 +319,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsMobileMenuOpen(false);
                   onOpenNewTransaction();
                 }}
-                className="w-full bg-[#C93412] hover:bg-[#A52A0C] text-white py-3 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer active:scale-95"
+                className="w-full bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] py-3 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer active:scale-95"
               >
                 <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
                 <span>Mulai Transaksi Baru</span>

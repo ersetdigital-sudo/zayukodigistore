@@ -39,7 +39,7 @@ const STATUS_META: Record<
     label: 'Menunggu Verifikasi Admin',
     badgeBg: 'bg-[#FFE6DF]',
     badgeColor: 'text-[#C93412]',
-    accentBg: 'bg-[#C93412]',
+    accentBg: 'bg-[#FF5C34]',
     activeStep: 3,
     progress: 'Sedang Diproses • 3 dari 4 tahap'
   },

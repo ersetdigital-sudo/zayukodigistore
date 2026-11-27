@@ -104,7 +104,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onGoHome, onGoToCekTransak
                 <button
                   type="button"
                   onClick={onGoToCekTransaksi}
-                  className="inline-flex items-center justify-center gap-2 bg-[#C93412] hover:bg-[#A52A0C] text-white text-[13.5px] font-bold px-6 py-3 rounded-xl shadow-md transition-all active:scale-[0.985] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] text-[13.5px] font-bold px-6 py-3 rounded-xl shadow-md transition-all active:scale-[0.985] cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[18px]">search_check</span>
                   <span>Lacak Transaksi</span>

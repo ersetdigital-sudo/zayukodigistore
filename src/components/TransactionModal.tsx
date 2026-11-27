@@ -250,7 +250,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         statusLabel: 'Menunggu Verifikasi Admin',
         badgeBg: 'bg-[#FFE6DF]',
         badgeColor: 'text-[#C93412]',
-        accentBg: 'bg-[#C93412]',
+        accentBg: 'bg-[#FF5C34]',
         createdAt: dateStr,
         clearedAt: `Dikonfirmasi ${timeStr}`,
         durationText: 'Sedang Diproses',
@@ -435,7 +435,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                       }}
                       className={`text-[12px] font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                         groupIdx === idx
-                          ? 'bg-[#C93412] text-white shadow-xs'
+                          ? 'bg-[#FF5C34] text-[#351E28] shadow-xs'
                           : 'bg-[#EEF8FF] text-[#66525E] hover:bg-[#DDF0FF]'
                       }`}
                     >
@@ -478,7 +478,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                             </div>
                           </div>
                           {isSelected && (
-                            <div className="w-5 h-5 rounded-full bg-[#C93412] text-white flex items-center justify-center shrink-0 shadow-xs">
+                            <div className="w-5 h-5 rounded-full bg-[#FF5C34] text-[#351E28] flex items-center justify-center shrink-0 shadow-xs">
                               <span className="material-symbols-outlined text-[14px]">check</span>
                             </div>
                           )}
@@ -586,7 +586,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                         >
                           <span
                             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-[#C93412] text-white' : 'bg-[#DDF0FF] text-[#66525E]'
+                              isSelected ? 'bg-[#FF5C34] text-[#351E28]' : 'bg-[#DDF0FF] text-[#66525E]'
                             }`}
                           >
                             <span className="material-symbols-outlined text-[18px]">{m.icon}</span>
@@ -614,7 +614,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="flex-1 bg-[#C93412] hover:bg-[#A52A0C] text-white py-3 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[44px]"
+                  className="flex-1 bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] py-3 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[44px]"
                 >
                   <span>Bayar dengan {activeMethod.label}</span>
                   <span className="material-symbols-outlined text-[18px]">{activeMethod.icon}</span>
@@ -648,7 +648,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                         >
                           <span
                             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-[#C93412] text-white' : 'bg-[#DDF0FF] text-[#66525E]'
+                              isSelected ? 'bg-[#FF5C34] text-[#351E28]' : 'bg-[#DDF0FF] text-[#66525E]'
                             }`}
                           >
                             <span className="material-symbols-outlined text-[18px]">{m.icon}</span>
@@ -877,7 +877,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     onClose();
                     onGoToTracker(trxRef);
                   }}
-                  className="flex-1 bg-[#C93412] hover:bg-[#A52A0C] text-white py-3 px-4 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 shadow-xs cursor-pointer min-h-[44px]"
+                  className="flex-1 bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] py-3 px-4 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 shadow-xs cursor-pointer min-h-[44px]"
                 >
                   <span className="material-symbols-outlined text-[18px]">search_check</span>
                   <span>Lacak Status Transaksi</span>
@@ -906,7 +906,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             <button
               type="button"
               onClick={handleNextToSummary}
-              className="w-full bg-[#C93412] hover:bg-[#A52A0C] text-white py-3.5 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[48px]"
+              className="w-full bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] py-3.5 px-4 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.985] cursor-pointer min-h-[48px]"
             >
               <span>Lanjut ke Ringkasan</span>
               <span className="material-symbols-outlined text-[18px]">arrow_forward</span>

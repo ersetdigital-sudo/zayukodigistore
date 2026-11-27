@@ -281,7 +281,7 @@ export function buildDynamicTimeline(data: TransactionRecord) {
   } else if (data.status === 'processing') {
     headerBadgeText = 'SEDANG DIPROSES';
     headerBadgeBg = 'bg-[#FFE6DF] text-[#C93412] border-[#C93412]/20';
-    dotBg = 'bg-[#C93412] animate-ping';
+    dotBg = 'bg-[#FF5C34] animate-ping';
   } else if (data.status === 'pending') {
     headerBadgeText = 'MENUNGGU PEMBAYARAN';
     headerBadgeBg = 'bg-[#FFF8E1] text-[#D97706] border-[#D97706]/20';

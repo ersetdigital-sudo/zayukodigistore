@@ -59,7 +59,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     const el = document.getElementById('kategori-section');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center justify-center gap-2 bg-[#C93412] hover:bg-[#A52A0C] text-white text-[14px] font-bold px-6 py-3.5 rounded-xl shadow-md transition-all active:scale-[0.985] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] text-[14px] font-bold px-6 py-3.5 rounded-xl shadow-md transition-all active:scale-[0.985] cursor-pointer"
                 >
                   <span>Mulai Transaksi</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -178,7 +178,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => setActiveFilter('all')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                 activeFilter === 'all'
-                  ? 'bg-[#C93412] text-white shadow-xs'
+                  ? 'bg-[#FF5C34] text-[#351E28] shadow-xs'
                   : 'bg-[#EEF8FF] text-[#66525E] hover:bg-[#FFE6DF] hover:text-[#C93412]'
               }`}
             >
@@ -193,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => setActiveFilter(cat.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                   activeFilter === cat.id
-                    ? 'bg-[#C93412] text-white shadow-xs'
+                    ? 'bg-[#FF5C34] text-[#351E28] shadow-xs'
                     : 'bg-[#EEF8FF] text-[#66525E] hover:bg-[#FFE6DF] hover:text-[#C93412]'
                 }`}
               >

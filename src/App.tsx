@@ -221,7 +221,7 @@ export default function App({ publicData = null, payments = null }: AppProps) {
       statusLabel: 'Menunggu Verifikasi Admin',
       badgeBg: 'bg-[#FFE6DF]',
       badgeColor: 'text-[#C93412]',
-      accentBg: 'bg-[#C93412]',
+      accentBg: 'bg-[#FF5C34]',
       clearedAt: 'Pembayaran diterima, menunggu verifikasi admin',
       durationText: 'Sedang Diproses',
       stepActive: 3,

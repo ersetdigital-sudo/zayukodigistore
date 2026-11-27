@@ -157,7 +157,7 @@ export const LegalPageShell: React.FC<LegalPageShellProps> = ({
               </div>
               <a
                 href="mailto:cs@zayukodigistore.com"
-                className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#C93412] hover:bg-[#A52A0C] text-white px-5 py-2.5 rounded-xl font-bold text-[13px] transition-all active:scale-95 shadow-xs"
+                className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] px-5 py-2.5 rounded-xl font-bold text-[13px] transition-all active:scale-95 shadow-xs"
               >
                 <span className="material-symbols-outlined text-[17px]">mail</span>
                 <span>Hubungi Kami</span>

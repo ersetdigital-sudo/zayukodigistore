@@ -438,7 +438,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto bg-[#C93412] hover:bg-[#A52A0C] disabled:opacity-50 text-white font-bold text-[13.5px] px-7 py-3 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                    className="w-full sm:w-auto bg-[#FF5C34] hover:bg-[#EC4A21] disabled:opacity-50 text-[#351E28] font-bold text-[13.5px] px-7 py-3 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
                   >
                     {isSubmitting ? (
                       <>
@@ -481,7 +481,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[11.5px] sm:text-[12.5px] font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-95 ${
                     selectedCategory === cat.id
-                      ? 'bg-[#C93412] text-white shadow-xs'
+                      ? 'bg-[#FF5C34] text-[#351E28] shadow-xs'
                       : 'bg-white hover:bg-[#DDF0FF] text-[#66525E] border border-[#C3DFF3]'
                   }`}
                 >

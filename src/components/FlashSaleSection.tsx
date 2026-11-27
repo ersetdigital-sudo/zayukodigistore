@@ -174,7 +174,7 @@ const ProductCard: React.FC<{
         aria-label={`${ctaLabel} — ${product.name}`}
         className={`mt-3 w-full min-h-[38px] rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 transition-all px-2 ${
           isActive
-            ? 'bg-[#C93412] hover:bg-[#A52A0C] text-white shadow-xs active:scale-[0.98] cursor-pointer'
+            ? 'bg-[#FF5C34] hover:bg-[#EC4A21] text-[#351E28] shadow-xs active:scale-[0.98] cursor-pointer'
             : 'bg-[#EEF8FF] text-[#8E7B86] border border-[#D3EBFC] cursor-not-allowed'
         }`}
       >
@@ -329,7 +329,7 @@ export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
                   }}
                   className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] sm:text-[12.5px] font-bold transition-all cursor-pointer ${
                     isOn
-                      ? 'bg-[#C93412] text-white shadow-[0_4px_12px_-4px_rgba(201,52,18,0.5)]'
+                      ? 'bg-[#FF5C34] text-[#351E28] shadow-[0_4px_12px_-4px_rgba(201,52,18,0.5)]'
                       : 'bg-white text-[#66525E] border border-[#D3EBFC] hover:text-[#351E28] hover:bg-[#DDF0FF]'
                   }`}
                 >

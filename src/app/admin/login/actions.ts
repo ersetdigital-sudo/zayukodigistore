@@ -28,6 +28,14 @@ export async function loginAction(_prevState: ActionState | null, formData: Form
     return { ok: false, message: 'Password salah.' };
   }
 
-  await startAdminSession();
+  try {
+    await startAdminSession();
+  } catch {
+    return {
+      ok: false,
+      message: 'ADMIN_SESSION_SECRET belum diisi di hosting. Tambahkan di Environment Variables lalu Redeploy.'
+    };
+  }
+  // redirect() melempar sinyal khusus, jadi harus di luar try/catch.
   redirect('/admin');
 }

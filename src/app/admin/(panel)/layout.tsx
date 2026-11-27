@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
 import AdminShell from '@/components/admin/AdminShell';
 import { AdminToaster } from '@/components/admin/Toaster';
+import ConfigProblemPanel from '@/components/admin/ConfigProblemPanel';
+import { diagnoseConfig } from '@/lib/health';
 import { ADMIN_USER } from '@/lib/adminNav';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
 import { getSiteSettings } from '@/lib/queries';
@@ -22,6 +24,9 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
     // diamkan: nilai default sudah dipakai
   }
 
+  // Konfigurasi/database bermasalah → tampilkan petunjuk, bukan "Application error".
+  const problem = await diagnoseConfig();
+
   return (
     <AdminShell
       brandName={brandName}
@@ -30,7 +35,7 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
       userRole={ADMIN_USER.role}
     >
       <AdminToaster />
-      {children}
+      {problem ? <ConfigProblemPanel problem={problem} /> : children}
     </AdminShell>
   );
 }

@@ -31,7 +31,13 @@ export function verifySessionToken(token: string | undefined | null, now = Date.
   const [role, expiresAt, signature] = parts;
   if (role !== 'admin') return false;
 
-  const expected = hmac(`${role}.${expiresAt}`);
+  let expected: string;
+  try {
+    expected = hmac(`${role}.${expiresAt}`);
+  } catch {
+    // ADMIN_SESSION_SECRET belum diisi: anggap sesi tidak valid (kembali ke halaman login).
+    return false;
+  }
   // Panjang harus sama sebelum timingSafeEqual, kalau tidak akan throw.
   if (signature.length !== expected.length) return false;
   if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return false;
